@@ -37,7 +37,7 @@ export default function HomePage() {
 
       {/* SECTION 2 — HOMEPAGE HERO */}
       <ScrollReveal delay={0.000}>
-      <section className="relative mx-auto w-full max-w-7xl px-4 pt-14 pb-16 sm:px-6 md:pt-20 md:pb-24 lg:pt-24">
+      <section className="relative mx-auto w-full max-w-7xl px-4 pt-14 pb-16 sm:px-6 md:pt-20 md:pb-24 lg:pt-24 lumea-hero-scene">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="relative z-10 space-y-6 text-left lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-graphite bg-charcoal/80 px-4 py-2 text-xs text-slate-300 shadow-glass">
@@ -49,7 +49,7 @@ export default function HomePage() {
 
             <div className="space-y-4">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cerulean">Four brands. One shared purpose.</p>
-              <h1 className="font-display text-5xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-6xl xl:text-7xl">
+              <h1 className="font-display text-5xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-6xl xl:text-7xl lumea-hero-title">
                 Securing the<br className="hidden sm:block" /> digital world.
                 <span className="mt-2 block bg-gradient-to-r from-cerulean via-sky-300 to-rose bg-clip-text text-transparent">
                   Enabling human progress.
@@ -65,7 +65,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#brands-section"
-                className="inline-flex items-center gap-2.5 rounded-full bg-cerulean px-6 py-3.5 text-sm font-semibold tracking-wide text-jet shadow-glow-blue transition-colors hover:bg-cerulean-400"
+                className="inline-flex items-center gap-2.5 rounded-full bg-cerulean px-6 py-3.5 text-sm font-semibold tracking-wide text-jet shadow-glow-blue transition-colors hover:bg-cerulean-400 lumea-cta-shine"
               >
                 <span>Explore Our Brands</span>
                 <ArrowRight className="h-4 w-4" />
@@ -89,7 +89,7 @@ export default function HomePage() {
           {/* A clear, visual map of the four operating brands */}
           <div className="relative mx-auto flex w-full max-w-[590px] items-center justify-center lg:col-span-7">
             <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(0,174,239,0.15),transparent_66%)]" />
-            <div className="relative aspect-square w-full max-w-[540px] lumea-orbit-stage">
+            <div className="relative aspect-square w-full max-w-[540px] lumea-orbit-stage lumea-orbit-scene">
               <div className="absolute inset-[8%] rounded-full border border-dashed border-cerulean/25 lumea-orbit-ring" />
               <div className="absolute inset-[20%] rounded-full border border-graphite/80 lumea-orbit-ring-reverse" />
               <div className="absolute inset-[32%] rounded-full border border-dashed border-rose/25 lumea-orbit-ring" />
