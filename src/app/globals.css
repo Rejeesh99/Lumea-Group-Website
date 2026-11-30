@@ -195,3 +195,120 @@ main :is(a, button):focus-visible {
     transform: none;
   }
 }
+
+
+/* Premium homepage motion: atmospheric light, orbit depth and tactile interactions. */
+@keyframes lumea-ambient-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(1.2%, -1.4%, 0) scale(1.035); }
+}
+
+@keyframes lumea-grid-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 40px 40px, -40px 40px; }
+}
+
+@keyframes lumea-title-rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes lumea-orbit-pulse {
+  0%, 100% { opacity: .28; transform: scale(.985); }
+  50% { opacity: .7; transform: scale(1.015); }
+}
+
+@keyframes lumea-orbit-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lumea-cta-glint {
+  0%, 65% { transform: translateX(-160%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+@keyframes lumea-card-enter {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.lumea-hero-scene::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(68vw, 760px);
+  aspect-ratio: 1;
+  top: -14%;
+  right: -16%;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(0,174,239,.105), rgba(45,212,191,.045) 36%, transparent 70%);
+  filter: blur(26px);
+  animation: lumea-ambient-drift 13s ease-in-out infinite;
+}
+
+.lumea-hero-title {
+  animation: lumea-title-rise .9s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: .12s;
+}
+
+.lumea-orbit-scene::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(from 20deg, transparent 0 68%, rgba(0,174,239,.28) 76%, rgba(45,212,191,.58) 79%, transparent 84% 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  opacity: .65;
+  animation: lumea-orbit-sweep 34s linear infinite;
+}
+
+.lumea-orbit-stage {
+  isolation: isolate;
+}
+
+.lumea-orbit-stage > svg {
+  animation: lumea-orbit-pulse 7s ease-in-out infinite;
+}
+
+.lumea-cta-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.lumea-cta-shine::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto -30% -30%;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+  pointer-events: none;
+  animation: lumea-cta-glint 5.8s ease-in-out infinite;
+}
+
+.lumea-depth-card {
+  animation: lumea-card-enter .7s cubic-bezier(.22,1,.36,1) both;
+}
+
+.lumea-depth-card:nth-child(2) { animation-delay: .08s; }
+.lumea-depth-card:nth-child(3) { animation-delay: .16s; }
+.lumea-depth-card:nth-child(4) { animation-delay: .24s; }
+
+.lumea-depth-card:hover {
+  border-color: rgba(0,174,239,.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumea-hero-scene::before,
+  .lumea-hero-title,
+  .lumea-orbit-scene::after,
+  .lumea-orbit-stage > svg,
+  .lumea-cta-shine::after,
+  .lumea-depth-card {
+    animation: none !important;
+  }
+}
