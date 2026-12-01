@@ -146,9 +146,12 @@ export function LumeaChatbot() {
   }, [isOpen]);
 
   const openChat = () => {
-    setIsOpen(true);
+    if (robotMood === 'greeting') return;
     setRobotMood('greeting');
-    window.setTimeout(() => setRobotMood((mood) => mood === 'greeting' ? 'idle' : mood), 1500);
+    window.setTimeout(() => {
+      setRobotMood((mood) => mood === 'greeting' ? 'idle' : mood);
+      setIsOpen(true);
+    }, 1600);
   };
 
   const selectAssistant = (id: AssistantId) => {
