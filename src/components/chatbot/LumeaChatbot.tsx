@@ -147,11 +147,11 @@ export function LumeaChatbot() {
 
   const openChat = () => {
     if (robotMood === 'greeting') return;
+    setIsOpen(true);
     setRobotMood('greeting');
     window.setTimeout(() => {
       setRobotMood((mood) => mood === 'greeting' ? 'idle' : mood);
-      setIsOpen(true);
-    }, 1600);
+    }, 2800);
   };
 
   const selectAssistant = (id: AssistantId) => {
@@ -307,6 +307,15 @@ export function LumeaChatbot() {
                 <div className="space-y-4">
                   <div className="flex justify-center pt-1">
                     <div className="relative flex h-[112px] w-[112px] items-center justify-center">
+                      {assistantId === 'lumi' && robotMood === 'greeting' && (
+                        <motion.span
+                          initial={{ opacity: 0, y: 8, scale: 0.85 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#45DCCB]/40 bg-[#10232D] px-3 py-1.5 text-[11px] font-bold text-white shadow-lg"
+                        >
+                          Hi! I’m LUMI 👋
+                        </motion.span>
+                      )}
                       <motion.span
                         aria-hidden="true"
                         className="absolute bottom-2 h-2.5 w-14 rounded-full bg-[#45DCCB]/25 blur-md"
@@ -315,8 +324,8 @@ export function LumeaChatbot() {
                       />
                       <motion.div
                         className="relative z-10 flex h-full w-full items-center justify-center"
-                        animate={{ y: [0, -5, 0] }}
-                        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                        animate={{ y: [0, -8, 0], rotate: robotMood === 'greeting' ? [0, -3, 3, -3, 0] : [0, 0] }}
+                        transition={{ y: { duration: 2.1, repeat: Infinity, ease: "easeInOut" }, rotate: { duration: 0.55, repeat: robotMood === 'greeting' ? 4 : 0, ease: "easeInOut" } }}
                       >
                         {assistantId === 'lumi' ? <LumiRobot mood={robotMood} /> : <AssistantIcon className="h-11 w-11" style={{ color: currentAssistant.accent }} />}
                       </motion.div>
