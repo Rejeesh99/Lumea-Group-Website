@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/Footer';
 import { CookieBanner } from '@/components/ui/CookieBanner';
 import { BackToTop } from '@/components/ui/BackToTop';
 import { LumeaChatbot } from '@/components/chatbot/LumeaChatbot';
+import { LumiRoamingCompanion } from '@/components/chatbot/LumiRoamingCompanion';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.lumeagroup.in'),
@@ -133,6 +134,7 @@ export default function RootLayout({
         <CookieBanner />
         <BackToTop />
         <LumeaChatbot />
+        <LumiRoamingCompanion />
       </body>
     </html>
   );
