@@ -189,8 +189,19 @@ export function LumeaChatbot() {
         aria-label={t.open}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        className="fixed bottom-5 right-5 z-[70] group flex items-center gap-2.5 rounded-full border border-white/15 bg-[#101923]/95 p-2 pr-4 text-white shadow-[0_10px_36px_rgba(0,0,0,.32),0_0_24px_rgba(0,174,239,.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#37DCCB]/50 hover:shadow-[0_14px_42px_rgba(0,174,239,.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00AEEF]"
+        className="fixed bottom-5 right-5 z-[70] group relative flex items-center gap-2.5 rounded-full border border-white/15 bg-[#101923]/95 p-2 pr-4 text-white shadow-[0_10px_36px_rgba(0,0,0,.32),0_0_24px_rgba(0,174,239,.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#37DCCB]/50 hover:shadow-[0_14px_42px_rgba(0,174,239,.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00AEEF]"
       >
+        {robotMood === 'greeting' && (
+          <motion.span
+            initial={{ opacity: 0, y: 6, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.96 }}
+            className="absolute -top-11 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#45DCCB]/30 bg-[#10232D] px-3 py-1.5 text-[11px] font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,.3)]"
+          >
+            Hi! Welcome to LUMEA 👋
+            <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-b border-r border-[#45DCCB]/30 bg-[#10232D]" />
+          </motion.span>
+        )}
         <span className="relative flex h-14 w-14 shrink-0 items-center justify-center text-[#43C5F5]">
           <span className="absolute bottom-1 h-1.5 w-8 rounded-full bg-[#45DCCB]/35 blur-md" />
           <motion.span animate={{ y: [0, -3, 0] }} transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }} className="relative z-10">
