@@ -49,7 +49,7 @@ function RobotModel({ mood }: { mood: RobotMood }) {
       THREE.MathUtils.damp(current, next, speed, delta);
 
     if (root.current) {
-      root.current.position.y = smooth(root.current.position.y, Math.sin(t * 1.25 + phase.current) * 0.018);
+      root.current.position.y = smooth(root.current.position.y, Math.sin(t * 1.8 + phase.current) * (mood === 'greeting' ? 0.045 : 0.028));
       root.current.rotation.z = smooth(root.current.rotation.z, Math.sin(t * 0.68 + phase.current) * 0.012, 2);
       root.current.rotation.y = smooth(root.current.rotation.y, Math.sin(t * 0.32) * 0.025, 2);
     }
@@ -83,7 +83,7 @@ function RobotModel({ mood }: { mood: RobotMood }) {
     const talk = mood === 'talking';
     if (leftArm.current) {
       // Lift the left arm high above the shoulder for a clearly visible hello.
-      const raise = greeting ? -2.55 : talk ? -0.28 + Math.sin(t * 4.2) * 0.09 : mood === 'listening' ? 0.12 : 0.04 + Math.sin(t * 0.9 + phase.current) * 0.018;
+      const raise = greeting ? -2.62 : talk ? -0.28 + Math.sin(t * 4.2) * 0.09 : mood === 'listening' ? 0.12 : 0.04 + Math.sin(t * 0.9 + phase.current) * 0.018;
       leftArm.current.rotation.z = smooth(leftArm.current.rotation.z, raise, 4.5);
     }
     if (rightArm.current) {
@@ -92,7 +92,7 @@ function RobotModel({ mood }: { mood: RobotMood }) {
     }
     if (leftForearm.current) {
       // Sweep the forearm side-to-side to create a distinct hand wave.
-      const bend = greeting ? 0.62 + Math.sin(t * 9.5) * 0.42 : talk ? -0.18 : 0.08;
+      const bend = greeting ? -0.55 + Math.sin(t * 10.5) * 0.58 : talk ? -0.18 : 0.08;
       leftForearm.current.rotation.z = smooth(leftForearm.current.rotation.z, bend, 5);
     }
     if (rightForearm.current) {
