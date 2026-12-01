@@ -51,7 +51,7 @@ function RobotModel({ mood }: { mood: RobotMood }) {
     if (root.current) {
       root.current.position.y = smooth(root.current.position.y, Math.sin(t * 1.25 + phase.current) * 0.018);
       root.current.rotation.z = smooth(root.current.rotation.z, Math.sin(t * 0.68 + phase.current) * 0.012, 2);
-      root.current.rotation.y = smooth(root.current.rotation.y, Math.sin(t * 0.32) * 0.025, 2);
+      root.current.rotation.y = smooth(root.current.rotation.y, Math.sin(t * 0.32) * 0.035 + pointer.current.x * 0.025, 2);
     }
     if (torso.current) {
       const breath = 1 + Math.sin(t * 1.7 + phase.current) * 0.009;
@@ -60,7 +60,7 @@ function RobotModel({ mood }: { mood: RobotMood }) {
     }
     if (head.current) {
       const tilt = mood === 'thinking' ? 0.22 : mood === 'greeting' ? -0.1 : mood === 'listening' ? -0.07 : 0;
-      const nod = mood === 'talking' ? Math.sin(t * 4.8) * 0.018 : mood === 'listening' ? Math.sin(t * 1.8) * 0.018 : 0;
+      const nod = mood === 'talking' ? Math.sin(t * 4.8) * 0.026 : mood === 'listening' ? Math.sin(t * 1.8) * 0.022 : Math.sin(t * 0.82 + phase.current) * 0.012;
       head.current.rotation.y = smooth(head.current.rotation.y, THREE.MathUtils.clamp(pointer.current.x, -1, 1) * 0.16, 2.6);
       head.current.rotation.x = smooth(head.current.rotation.x, -pointer.current.y * 0.055 + nod, 2.8);
       head.current.rotation.z = smooth(head.current.rotation.z, tilt + Math.sin(t * 0.5 + phase.current) * 0.014, 2.4);
@@ -82,11 +82,11 @@ function RobotModel({ mood }: { mood: RobotMood }) {
     const greeting = mood === 'greeting';
     const talk = mood === 'talking';
     if (leftArm.current) {
-      const raise = greeting ? -1.22 + Math.sin(t * 8.5) * 0.28 : talk ? -0.28 + Math.sin(t * 4.2) * 0.09 : mood === 'listening' ? 0.12 : 0.04 + Math.sin(t * 0.9 + phase.current) * 0.018;
+      const raise = greeting ? -1.22 + Math.sin(t * 8.5) * 0.28 : talk ? -0.28 + Math.sin(t * 4.2) * 0.09 : mood === 'listening' ? 0.12 : 0.04 + Math.sin(t * 1.15 + phase.current) * 0.045;
       leftArm.current.rotation.z = smooth(leftArm.current.rotation.z, raise, 4.5);
     }
     if (rightArm.current) {
-      const pose = mood === 'thinking' ? 0.72 : talk ? 0.32 + Math.sin(t * 4.2 + 1) * 0.1 : mood === 'listening' ? -0.12 : -0.04 + Math.sin(t * 0.9 + phase.current + 1) * 0.018;
+      const pose = mood === 'thinking' ? 0.72 : talk ? 0.32 + Math.sin(t * 4.2 + 1) * 0.1 : mood === 'listening' ? -0.12 : -0.04 + Math.sin(t * 1.05 + phase.current + 1) * 0.04;
       rightArm.current.rotation.z = smooth(rightArm.current.rotation.z, pose, 4.2);
     }
     if (leftForearm.current) {
@@ -191,6 +191,8 @@ function RobotModel({ mood }: { mood: RobotMood }) {
         <group ref={eyes} position={[0, 0.025, 0.59]}>
           <mesh ref={leftEye} position={[-0.17, 0, 0]} scale={[1, 1.55, 0.42]}><sphereGeometry args={[0.07, 32, 24]} /><meshBasicMaterial color={eyeColor} toneMapped={false} /></mesh>
           <mesh ref={rightEye} position={[0.17, 0, 0]} scale={[1, 1.55, 0.42]}><sphereGeometry args={[0.07, 32, 24]} /><meshBasicMaterial color={eyeColor} toneMapped={false} /></mesh>
+          <mesh position={[-0.19, 0.035, 0.035]}><sphereGeometry args={[0.018, 12, 10]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>
+          <mesh position={[0.15, 0.035, 0.035]}><sphereGeometry args={[0.018, 12, 10]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>
           <mesh ref={mouth} position={[0, -0.16, 0]} scale={[1, 1, 0.5]}><capsuleGeometry args={[0.012, 0.09, 4, 12]} /><meshBasicMaterial color={eyeColor} toneMapped={false} /></mesh>
         </group>
         {/* Side audio pods and illuminated signature strips */}

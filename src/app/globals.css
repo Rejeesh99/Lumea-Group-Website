@@ -312,3 +312,63 @@ main :is(a, button):focus-visible {
     animation: none !important;
   }
 }
+
+
+/* Refined navigation motion: a quiet, responsive premium interaction layer. */
+@keyframes lumea-nav-glow {
+  0%, 100% { opacity: .35; transform: scaleX(.72); }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes lumea-menu-arrive {
+  from { opacity: 0; transform: translateY(10px) scale(.985); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes lumea-header-sheen {
+  0% { transform: translateX(-120%); opacity: 0; }
+  25%, 70% { opacity: .45; }
+  100% { transform: translateX(220%); opacity: 0; }
+}
+header nav > a,
+header nav > div > button {
+  position: relative;
+  isolation: isolate;
+  transition: color .25s ease, background-color .25s ease, transform .25s ease;
+}
+header nav > a::after,
+header nav > div > button::after {
+  content: "";
+  position: absolute;
+  left: 13px; right: 13px; bottom: 4px;
+  height: 2px; border-radius: 99px;
+  background: linear-gradient(90deg, #00AEEF, #45e8d3);
+  transform: scaleX(0); transform-origin: center;
+  opacity: 0;
+  transition: transform .28s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+}
+header nav > a:hover,
+header nav > div > button:hover { transform: translateY(-2px); }
+header nav > a:hover::after,
+header nav > div > button:hover::after,
+header nav > a[aria-current="page"]::after { transform: scaleX(1); opacity: 1; }
+header nav > div > div[class*="absolute"] {
+  transform-origin: top center;
+  animation: lumea-menu-arrive .24s cubic-bezier(.22,1,.36,1) both;
+  box-shadow: 0 22px 60px rgba(0,0,0,.42), 0 0 32px rgba(0,174,239,.08);
+}
+header {
+  isolation: isolate;
+}
+header::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; width: 28%; height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(69,232,211,.7), transparent);
+  animation: lumea-header-sheen 8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  header::after { animation: none; }
+  header nav > a, header nav > div > button { transition: none; }
+  header nav > a:hover, header nav > div > button:hover { transform: none; }
+  header nav > div > div[class*="absolute"] { animation: none; }
+}
