@@ -191,9 +191,12 @@ export function LumeaChatbot() {
         aria-expanded={isOpen}
         className="fixed bottom-5 right-5 z-[70] group flex items-center gap-2.5 rounded-full border border-white/15 bg-[#101923]/95 p-2 pr-4 text-white shadow-[0_10px_36px_rgba(0,0,0,.32),0_0_24px_rgba(0,174,239,.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#37DCCB]/50 hover:shadow-[0_14px_42px_rgba(0,174,239,.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00AEEF]"
       >
-        <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-[#45DCCB]/25 bg-gradient-to-br from-[#153746] to-[#10212D] text-[#43C5F5]">
-          <LumiRobot compact mood={robotMood} />
-          <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-[#101722] bg-emerald-400" />
+        <span className="relative flex h-14 w-14 shrink-0 items-center justify-center text-[#43C5F5]">
+          <span className="absolute bottom-1 h-1.5 w-8 rounded-full bg-[#45DCCB]/35 blur-md" />
+          <motion.span animate={{ y: [0, -3, 0] }} transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }} className="relative z-10">
+            <LumiRobot compact mood={robotMood} />
+          </motion.span>
+          <span className="absolute right-0 top-1 h-3 w-3 rounded-full border-2 border-[#101722] bg-emerald-400" />
         </span>
         <span className="text-left">
           <span className="block text-sm font-bold tracking-wide">Chat with LUMI</span>
@@ -289,10 +292,21 @@ export function LumeaChatbot() {
               {messages.length === 0 ? (
                 <div className="space-y-4">
                   <div className="flex justify-center pt-1">
-                    <div className="relative flex h-[88px] w-[88px] items-center justify-center rounded-[26px] border border-[#42DCCB]/20 bg-[radial-gradient(circle,rgba(45,212,191,.14),rgba(0,174,239,.025)_72%)] shadow-[0_0_34px_rgba(45,212,191,.08)]">
-                      <div className="absolute inset-2 rounded-[24px] border border-white/5" />
-                      {assistantId === 'lumi' ? <LumiRobot mood={robotMood} /> : <AssistantIcon className="h-11 w-11" style={{ color: currentAssistant.accent }} />}
-                      <span className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-4 border-[#0B1018] bg-emerald-400" />
+                    <div className="relative flex h-[112px] w-[112px] items-center justify-center">
+                      <motion.span
+                        aria-hidden="true"
+                        className="absolute bottom-2 h-2.5 w-14 rounded-full bg-[#45DCCB]/25 blur-md"
+                        animate={{ scaleX: [0.88, 1.08, 0.88], opacity: [0.42, 0.7, 0.42] }}
+                        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                      />
+                      <motion.div
+                        className="relative z-10 flex h-full w-full items-center justify-center"
+                        animate={{ y: [0, -5, 0] }}
+                        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                      >
+                        {assistantId === 'lumi' ? <LumiRobot mood={robotMood} /> : <AssistantIcon className="h-11 w-11" style={{ color: currentAssistant.accent }} />}
+                      </motion.div>
+                      <span className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-[3px] border-[#0B1018] bg-emerald-400" />
                     </div>
                   </div>
                   <div className="text-center">
