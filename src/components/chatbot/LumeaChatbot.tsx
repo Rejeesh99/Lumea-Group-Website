@@ -137,6 +137,12 @@ export function LumeaChatbot() {
   }, [messages, isOpen]);
 
   useEffect(() => {
+    const openFromCompanion = () => openChat();
+    window.addEventListener('lumea:open-chat', openFromCompanion);
+    return () => window.removeEventListener('lumea:open-chat', openFromCompanion);
+  }, []);
+
+  useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setIsOpen(false);
