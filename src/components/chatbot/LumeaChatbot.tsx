@@ -146,9 +146,12 @@ export function LumeaChatbot() {
   }, [isOpen]);
 
   const openChat = () => {
+    if (robotMood === 'greeting') return;
     setIsOpen(true);
     setRobotMood('greeting');
-    window.setTimeout(() => setRobotMood((mood) => mood === 'greeting' ? 'idle' : mood), 1500);
+    window.setTimeout(() => {
+      setRobotMood((mood) => mood === 'greeting' ? 'idle' : mood);
+    }, 2800);
   };
 
   const selectAssistant = (id: AssistantId) => {
@@ -191,6 +194,17 @@ export function LumeaChatbot() {
         aria-expanded={isOpen}
         className="fixed bottom-5 right-5 z-[70] group flex items-center gap-2.5 rounded-full border border-white/15 bg-[#101923]/95 p-2 pr-4 text-white shadow-[0_10px_36px_rgba(0,0,0,.32),0_0_24px_rgba(0,174,239,.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#37DCCB]/50 hover:shadow-[0_14px_42px_rgba(0,174,239,.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00AEEF]"
       >
+        {robotMood === 'greeting' && (
+          <motion.span
+            initial={{ opacity: 0, y: 6, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.96 }}
+            className="absolute -top-11 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#45DCCB]/30 bg-[#10232D] px-3 py-1.5 text-[11px] font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,.3)]"
+          >
+            Hi! Welcome to LUMEA 👋
+            <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 border-b border-r border-[#45DCCB]/30 bg-[#10232D]" />
+          </motion.span>
+        )}
         <span className="relative flex h-14 w-14 shrink-0 items-center justify-center text-[#43C5F5]">
           <span className="absolute bottom-1 h-1.5 w-8 rounded-full bg-[#45DCCB]/35 blur-md" />
           <motion.span animate={{ y: [0, -3, 0] }} transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }} className="relative z-10">
@@ -293,6 +307,15 @@ export function LumeaChatbot() {
                 <div className="space-y-4">
                   <div className="flex justify-center pt-1">
                     <div className="relative flex h-[112px] w-[112px] items-center justify-center">
+                      {assistantId === 'lumi' && robotMood === 'greeting' && (
+                        <motion.span
+                          initial={{ opacity: 0, y: 8, scale: 0.85 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#45DCCB]/40 bg-[#10232D] px-3 py-1.5 text-[11px] font-bold text-white shadow-lg"
+                        >
+                          Hi! I’m LUMI 👋
+                        </motion.span>
+                      )}
                       <motion.span
                         aria-hidden="true"
                         className="absolute bottom-2 h-2.5 w-14 rounded-full bg-[#45DCCB]/25 blur-md"
@@ -301,8 +324,8 @@ export function LumeaChatbot() {
                       />
                       <motion.div
                         className="relative z-10 flex h-full w-full items-center justify-center"
-                        animate={{ y: [0, -5, 0] }}
-                        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                        animate={{ y: [0, -8, 0], rotate: robotMood === 'greeting' ? [0, -3, 3, -3, 0] : [0, 0] }}
+                        transition={{ y: { duration: 2.1, repeat: Infinity, ease: "easeInOut" }, rotate: { duration: 0.55, repeat: robotMood === 'greeting' ? 4 : 0, ease: "easeInOut" } }}
                       >
                         {assistantId === 'lumi' ? <LumiRobot mood={robotMood} /> : <AssistantIcon className="h-11 w-11" style={{ color: currentAssistant.accent }} />}
                       </motion.div>
