@@ -1,107 +1,61 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { Mail, Phone, MapPin, MessageSquare, ShieldAlert, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin, MessageSquare, Clock, Instagram, Youtube, Linkedin, Facebook, Globe2 } from 'lucide-react';
 import { CONTACT_INFO } from '@/data/brands';
 import { ContactForm } from '@/components/ui/ContactForm';
 
 export const metadata: Metadata = {
-  title: 'Contact Us — Multi-Brand Enquiries & Scoping',
-  description: 'Connect with LUMEA Group in Kochi, Kerala. Direct enquiry routing for LumeaCyber, LumeaNursing, LumeaSkill, and LumeaGo.',
+  title: 'Contact LUMEA Group — Kochi, Kerala, India',
+  description: 'Get in touch with LUMEA Group, SRB Elevates Private Limited, headquartered in Kochi, Kerala, India.',
 };
 
 export default function ContactPage() {
   return (
-    <div className="bg-jet text-silver py-16 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto space-y-16">
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-xs uppercase tracking-widest font-mono text-cerulean font-semibold">
-          Communications & Scoping
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight font-display">
-          Start with a Conversation
-        </h1>
-        <p className="text-base text-slate-300 leading-relaxed">
-          Tell us what your organisation or learning trajectory requires. Your enquiry is directly routed to our specialised brand coordinators in Kochi, Kerala.
-        </p>
-      </div>
+    <main className="bg-jet px-4 py-16 text-silver sm:px-6 md:py-24">
+      <div className="mx-auto max-w-7xl space-y-14">
+        <header className="mx-auto max-w-3xl space-y-4 text-center">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cerulean">Get in touch</span>
+          <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">LUMEA Group</h1>
+          <p className="text-lg font-semibold text-cerulean">Elevate Your Future</p>
+          <p className="text-base leading-relaxed text-slate-300">Have a question, an idea or an opportunity to discuss? Connect with our team in Kochi, Kerala, India.</p>
+        </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Left Column: Direct Directory & Information (4 cols) */}
-        <div className="lg:col-span-4 space-y-6">
-          <div className="p-6 sm:p-8 rounded-3xl bg-charcoal border border-graphite space-y-6 shadow-glass">
-            <h2 className="text-xl font-bold text-white font-display">Direct Directory</h2>
-
-            <div className="space-y-4 text-xs sm:text-sm">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-cerulean shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-white font-semibold">Registered Headquarters</strong>
-                  <span className="text-silver">{CONTACT_INFO.location}</span>
-                </div>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <section className="space-y-5 lg:col-span-4">
+            <div className="space-y-5 rounded-3xl border border-graphite bg-charcoal p-7 shadow-glass">
+              <div>
+                <p className="text-xs font-mono uppercase tracking-widest text-cerulean">Company</p>
+                <h2 className="mt-2 text-xl font-bold text-white">SRB Elevates Private Limited</h2>
+                <p className="mt-1 text-sm text-slate-300">{CONTACT_INFO.location}</p>
               </div>
-
-              <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-cerulean shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-white font-semibold">Central Inquiries</strong>
-                  <a href={`mailto:${CONTACT_INFO.email}`} className="text-cerulean font-mono hover:underline">
-                    {CONTACT_INFO.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-cerulean shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-white font-semibold">Voice Desk</strong>
-                  <a href={`tel:${CONTACT_INFO.phone}`} className="text-white font-mono hover:text-cerulean">
-                    {CONTACT_INFO.phone}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <MessageSquare className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="block text-white font-semibold">WhatsApp Desk</strong>
-                  <a
-                    href="https://wa.me/919037998981"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 font-mono hover:underline"
-                  >
-                    {CONTACT_INFO.whatsapp}
-                  </a>
-                </div>
+              <div className="space-y-4 border-t border-graphite pt-5 text-sm">
+                <div className="flex items-start gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-cerulean" /><div><strong className="block text-white">Location</strong><span>{CONTACT_INFO.location}</span></div></div>
+                <div className="flex items-start gap-3"><Mail className="mt-0.5 h-5 w-5 shrink-0 text-cerulean" /><div><strong className="block text-white">Email</strong><a className="text-cerulean hover:underline" href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a></div></div>
+                <div className="flex items-start gap-3"><Globe2 className="mt-0.5 h-5 w-5 shrink-0 text-cerulean" /><div><strong className="block text-white">Website</strong><a className="text-cerulean hover:underline" href={CONTACT_INFO.website} target="_blank" rel="noreferrer">www.lumeagroup.in</a></div></div>
+                <div className="flex items-start gap-3"><Phone className="mt-0.5 h-5 w-5 shrink-0 text-cerulean" /><div><strong className="block text-white">Phone</strong><a className="text-white hover:text-cerulean" href={`tel:${CONTACT_INFO.phone}`}>{CONTACT_INFO.phone}</a></div></div>
+                <div className="flex items-start gap-3"><MessageSquare className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" /><div><strong className="block text-white">WhatsApp</strong><a className="text-emerald-400 hover:underline" href="https://wa.me/919037998981" target="_blank" rel="noreferrer">90379 98981</a></div></div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-graphite/60 text-xs text-silver space-y-2">
-              <div className="flex items-center gap-2 text-slate-300 font-semibold">
-                <Clock className="w-4 h-4 text-cerulean" />
-                <span>Operating Hours</span>
+            <div className="rounded-3xl border border-graphite bg-charcoal/60 p-7">
+              <h2 className="text-lg font-bold text-white">Follow Us</h2>
+              <div className="mt-4 space-y-3 text-sm">
+                <a href="https://www.instagram.com/lumea_study/" target="_blank" rel="noreferrer" className="flex items-center gap-3 text-slate-300 transition hover:text-cerulean"><Instagram className="h-4 w-4" /> Instagram <span className="text-silver/60">@lumea_study</span></a>
+                <a href="https://www.youtube.com/@lumea_study" target="_blank" rel="noreferrer" className="flex items-center gap-3 text-slate-300 transition hover:text-cerulean"><Youtube className="h-4 w-4" /> YouTube <span className="text-silver/60">@lumea_study</span></a>
+                <div className="flex items-center gap-3 text-slate-300"><Linkedin className="h-4 w-4" /> LinkedIn <span className="text-silver/60">Lumea by SRBELEVATE Pvt. Ltd.</span></div>
+                <div className="flex items-center gap-3 text-slate-300"><Facebook className="h-4 w-4" /> Facebook <span className="text-silver/60">Lumea</span></div>
               </div>
-              <p>Monday – Friday: 09:30 – 18:00 IST</p>
-              <p>Saturday: 10:00 – 14:00 IST (By Appointment)</p>
+              <p className="mt-5 text-xs leading-relaxed text-silver/70">Find LUMEA Group updates, learning initiatives and product news on our social channels.</p>
             </div>
-          </div>
+          </section>
 
-          {/* Privacy & Defensive protocol */}
-          <div className="p-6 rounded-2xl bg-charcoal/50 border border-graphite text-xs text-silver space-y-2">
-            <h3 className="font-semibold text-white">Confidentiality Guarantee</h3>
-            <p className="leading-relaxed">
-              We uphold strict enterprise confidentiality standards. Initial scoping discussions are kept strictly confidential, and no technical assessments proceed without executed bilateral agreements.
-            </p>
-          </div>
-        </div>
-
-        {/* Right Column: Multi-brand Interactive Form (8 cols) */}
-        <div className="lg:col-span-8">
-          <Suspense fallback={<div className="p-12 text-center text-silver">Loading contact interface...</div>}>
-            <ContactForm />
-          </Suspense>
+          <section className="lg:col-span-8">
+            <Suspense fallback={<div className="rounded-3xl border border-graphite bg-charcoal p-12 text-center text-silver">Loading contact form...</div>}>
+              <ContactForm />
+            </Suspense>
+          </section>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
