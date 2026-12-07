@@ -20,7 +20,7 @@ import {
 
 type AssistantId = 'lumi' | 'cyber' | 'nurse' | 'skill' | 'go';
 type Language = 'en' | 'ml' | 'hi' | 'kn' | 'ta' | 'te';
-type ChatMessage = { id: number; role: 'assistant' | 'user'; text: string };
+type ChatMessage = { id: number; role: 'assistant' | 'user'; text: string; navigation?: { label: string; url: string }[] };
 type RobotMood = 'idle' | 'greeting' | 'listening' | 'thinking' | 'talking';
 
 const assistants: {
@@ -194,6 +194,7 @@ export function LumeaChatbot() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [assistantMenuOpen, setAssistantMenuOpen] = useState(false);
   const [input, setInput] = useState('');
+  const [isSending, setIsSending] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [robotMood, setRobotMood] = useState<RobotMood>('idle');
   const messageEndRef = useRef<HTMLDivElement>(null);
@@ -227,19 +228,32 @@ export function LumeaChatbot() {
     setRobotMood('idle');
   };
 
-  const sendMessage = (event?: FormEvent, suggestedText?: string) => {
+  const sendMessage = async (event?: FormEvent, suggestedText?: string) => {
     event?.preventDefault();
-    const text = (suggestedText ?? input).trim();
-    if (!text) return;
-    setRobotMood('thinking');
-    window.setTimeout(() => setRobotMood((mood) => mood === 'thinking' ? 'talking' : mood), 1400);
-    window.setTimeout(() => setRobotMood((mood) => mood === 'talking' ? 'idle' : mood), 5200);
-    setMessages((current) => [
-      ...current,
-      { id: Date.now(), role: 'user', text },
-      { id: Date.now() + 1, role: 'assistant', text: t.fallback },
-    ]);
+    const question = (suggestedText ?? input).trim();
+    if (!question || isSending) return;
+    const userMessageId = Date.now();
+    setMessages((current) => [...current, { id: userMessageId, role: 'user', text: question }]);
     setInput('');
+    setIsSending(true);
+    setRobotMood('thinking');
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, language, assistant: assistantId }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Please try again.');
+      setMessages((current) => [...current, { id: userMessageId + 1, role: 'assistant', text: data.answer || t.fallback, navigation: Array.isArray(data.navigation) ? data.navigation : [] }]);
+      setRobotMood('talking');
+      window.setTimeout(() => setRobotMood((mood) => mood === 'talking' ? 'idle' : mood), 3500);
+    } catch {
+      setMessages((current) => [...current, { id: userMessageId + 1, role: 'assistant', text: t.fallback, navigation: [{ label: 'Contact LUMEA', url: 'https://www.lumeagroup.in/contact' }] }]);
+      setRobotMood('idle');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const quickReplies = [
@@ -334,7 +348,7 @@ export function LumeaChatbot() {
                   {t.choose}
                   <ChevronDown className="h-3 w-3" />
                 </button>
-                <span className="text-[10px] text-slate-500">{t.preview}</span>
+                <span className="text-[10px] text-emerald-400">Knowledge base connected</span>
               </div>
 
               {assistantMenuOpen && (
@@ -400,10 +414,18 @@ export function LumeaChatbot() {
                   {messages.map((message) => (
                     <div key={message.id} className={'flex ' + (message.role === 'user' ? 'justify-end' : 'justify-start')}>
                       <div className={'max-w-[88%] rounded-2xl px-3.5 py-3 text-sm leading-6 ' + (message.role === 'user' ? 'rounded-br-md bg-[#087EAD] text-white' : 'rounded-bl-md border border-white/10 bg-[#151F2C] text-slate-300')}>
-                        {message.text}
+                        <p className="whitespace-pre-wrap">{message.text}</p>
+                        {message.navigation && message.navigation.length > 0 && (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {message.navigation.map((item) => (
+                              <a key={item.url + item.label} href={item.url} target={item.url.startsWith('https://www.lumeagroup.in') || item.url.startsWith('https://lumeagroup.in') ? undefined : '_blank'} rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-[#45DCCB]/25 bg-[#45DCCB]/[.07] px-2.5 py-1.5 text-[11px] font-semibold text-[#65E5D4] hover:bg-[#45DCCB]/[.14]">{item.label}<ArrowRight className="h-3 w-3" /></a>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
                   ))}
+                  {isSending && <div className="flex justify-start"><div className="rounded-2xl rounded-bl-md border border-white/10 bg-[#151F2C] px-3.5 py-3 text-xs text-slate-400">LUMI is thinking…</div></div>}
                   <div ref={messageEndRef} />
                 </div>
               )}
@@ -412,7 +434,7 @@ export function LumeaChatbot() {
             <footer className="border-t border-white/[.08] bg-[#0D151D] px-4 pb-3 pt-3">
               <div className="mb-2 flex items-start gap-2 rounded-lg border border-white/[.06] bg-white/[.025] px-2.5 py-1.5">
                 <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#45DCCB]" />
-                <p className="text-[10px] leading-4 text-slate-400">{t.previewNote}</p>
+                <p className="text-[10px] leading-4 text-slate-400">Answers use LUMEA’s approved FAQ. Gemini AI is optional; verified FAQ replies remain available without it.</p>
               </div>
               {assistantId !== 'lumi' && (
                 <button type="button" onClick={() => selectAssistant('lumi')} className="mb-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#43C5F5] hover:text-white">
@@ -429,7 +451,7 @@ export function LumeaChatbot() {
                   aria-label={t.placeholder}
                   className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none placeholder:text-slate-500"
                 />
-                <button type="submit" aria-label="Send message" disabled={!input.trim()} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#48E2CF] to-[#26B6D7] text-[#061018] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40">
+                <button type="submit" aria-label="Send message" disabled={!input.trim() || isSending} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#48E2CF] to-[#26B6D7] text-[#061018] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40">
                   <Send className="h-4 w-4" />
                 </button>
               </form>
