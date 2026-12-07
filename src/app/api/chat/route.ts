@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
     if (!apiKey) return NextResponse.json({ answer: source.answer, navigation, source: 'knowledge-base' });
 
     const languageNames: Record<Language,string> = { en:'English', ml:'Malayalam', hi:'Hindi', kn:'Kannada', ta:'Tamil', te:'Telugu' };
-    const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
     const prompt = [
       'You are LUMI, the official virtual information assistant for LUMEA Group.',
       'Answer only using the approved FAQ context below. Do not invent facts, prices, schedules, eligibility, vacancies, guarantees, or services.',
