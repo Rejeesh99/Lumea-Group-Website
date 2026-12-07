@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     if (question.length < 2) return NextResponse.json({ error: 'Please enter a question.' }, { status: 400 });
 
     const contactLink = [{ label: 'Contact LUMEA', url: 'https://www.lumeagroup.in/contact' }];
-    const inappropriate = /\\b(fuck|shit|bitch|asshole|porn|sex|nude|xxx|idiot|stupid|kill yourself)\\b/i.test(question);
+    const inappropriate = /\b(fuck|shit|bitch|asshole|porn|sex|nude|xxx|idiot|stupid|kill yourself)\b/i.test(question);
     if (inappropriate) {
       const refusals: Record<Language,string> = {
         en: "I'm here to help with LUMEA Group and its services. I can't assist with inappropriate or abusive requests. Please ask me a LUMEA-related question.",
