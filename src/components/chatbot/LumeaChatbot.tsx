@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 type AssistantId = 'lumi' | 'cyber' | 'nurse' | 'skill' | 'go';
-type Language = 'en' | 'ml' | 'hi';
+type Language = 'en' | 'ml' | 'hi' | 'kn' | 'ta' | 'te';
 type ChatMessage = { id: number; role: 'assistant' | 'user'; text: string };
 type RobotMood = 'idle' | 'greeting' | 'listening' | 'thinking' | 'talking';
 
@@ -33,10 +33,10 @@ const assistants: {
   icon: typeof Bot;
 }[] = [
   { id: 'lumi', name: 'LUMI', label: 'LUMEA Group', description: 'Your guide to the LUMEA Group', accent: '#00AEEF', softAccent: 'rgba(0,174,239,.14)', icon: Sparkles },
-  { id: 'cyber', name: 'CYBER', label: 'LUMEA Cyber', description: 'Cybersecurity information', accent: '#00AEEF', softAccent: 'rgba(0,174,239,.14)', icon: ShieldCheck },
-  { id: 'nurse', name: 'NURSE', label: 'LUMEA Nursing', description: 'Nursing education information', accent: '#2DD4BF', softAccent: 'rgba(45,212,191,.14)', icon: HeartPulse },
-  { id: 'skill', name: 'SKILL', label: 'LUMEASkill', description: 'Languages and professional skills', accent: '#FF2E88', softAccent: 'rgba(255,46,136,.14)', icon: GraduationCap },
-  { id: 'go', name: 'GO', label: 'LUMEA Go', description: 'Global education guidance', accent: '#F59E0B', softAccent: 'rgba(245,158,11,.14)', icon: Globe2 },
+  { id: 'cyber', name: 'CYBER', label: 'LUMEACYBER', description: 'Cybersecurity information', accent: '#00AEEF', softAccent: 'rgba(0,174,239,.14)', icon: ShieldCheck },
+  { id: 'nurse', name: 'NURSE', label: 'LUMEANURSING', description: 'Nursing education information', accent: '#2DD4BF', softAccent: 'rgba(45,212,191,.14)', icon: HeartPulse },
+  { id: 'skill', name: 'SKILL', label: 'LUMEASKILL', description: 'Languages and professional skills', accent: '#FF2E88', softAccent: 'rgba(255,46,136,.14)', icon: GraduationCap },
+  { id: 'go', name: 'GO', label: 'LUMEAGO', description: 'Global education guidance', accent: '#F59E0B', softAccent: 'rgba(245,158,11,.14)', icon: Globe2 },
 ];
 
 const copy = {
@@ -108,6 +108,75 @@ const copy = {
     suggestions: 'आप इनमें से कोई विषय चुन सकते हैं:',
     close: 'चैटबॉट बंद करें',
     open: 'LUMEA चैटबॉट खोलें',
+  },
+  kn: {
+    online: 'ಸಹಾಯಕ್ಕೆ ಸಿದ್ಧ',
+    welcome: 'ನಮಸ್ಕಾರ! LUMEA Group ಗೆ ಸ್ವಾಗತ.',
+    intro: 'ನಾನು LUMI, ನಿಮ್ಮ ವರ್ಚುವಲ್ ಮಾರ್ಗದರ್ಶಿ. ಇಂದು ನೀವು ಏನನ್ನು ತಿಳಿದುಕೊಳ್ಳಲು ಬಯಸುತ್ತೀರಿ?',
+    explore: 'ನಮ್ಮ ಬ್ರ್ಯಾಂಡ್‌ಗಳನ್ನು ಅನ್ವೇಷಿಸಿ',
+    group: 'LUMEA Group ಬಗ್ಗೆ',
+    cyber: 'ಸೈಬರ್ ಭದ್ರತೆ',
+    nurse: 'ನರ್ಸಿಂಗ್ ಶಿಕ್ಷಣ',
+    skill: 'ಕೋರ್ಸ್‌ಗಳು ಮತ್ತು ಕೌಶಲ್ಯಗಳು',
+    go: 'ವಿದೇಶದಲ್ಲಿ ಅಧ್ಯಯನ',
+    contact: 'ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ',
+    placeholder: 'ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಬರೆಯಿರಿ…',
+    choose: 'ಸಹಾಯಕನನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+    language: 'ಭಾಷೆ',
+    preview: 'ಇಂಟರ್ಫೇಸ್ ಪೂರ್ವವೀಕ್ಷಣೆ',
+    previewNote: 'ಇದು ಮಾದರಿ ಇಂಟರ್ಫೇಸ್. ಜ್ಞಾನಕೋಶದ ಸಂಪರ್ಕವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ.',
+    fallback: 'ನಿಮ್ಮ ಸಂದೇಶಕ್ಕೆ ಧನ್ಯವಾದಗಳು. LUMEA ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಲು Contact ಪುಟವನ್ನು ಬಳಸಿ.',
+    switchBack: 'LUMI ಗೆ ಹಿಂತಿರುಗಿ',
+    assistantIntro: 'ನೀವು ಈಗ ಅನ್ವೇಷಿಸುತ್ತಿರುವುದು',
+    suggestions: 'ಈ ವಿಷಯಗಳಲ್ಲಿ ಒಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ:',
+    close: 'ಚಾಟ್‌ಬಾಟ್ ಮುಚ್ಚಿ',
+    open: 'LUMEA ಚಾಟ್‌ಬಾಟ್ ತೆರೆಯಿರಿ',
+  },
+  ta: {
+    online: 'உதவத் தயாராக உள்ளது',
+    welcome: 'வணக்கம்! LUMEA Group-க்கு வரவேற்கிறோம்.',
+    intro: 'நான் LUMI, உங்கள் மெய்நிகர் வழிகாட்டி. இன்று எதைப் பற்றி அறிய விரும்புகிறீர்கள்?',
+    explore: 'எங்கள் பிராண்டுகளை ஆராயுங்கள்',
+    group: 'LUMEA Group பற்றி',
+    cyber: 'சைபர் பாதுகாப்பு',
+    nurse: 'செவிலியர் கல்வி',
+    skill: 'பாடநெறிகள் மற்றும் திறன்கள்',
+    go: 'வெளிநாட்டில் படிப்பு',
+    contact: 'குழுவைத் தொடர்புகொள்ளுங்கள்',
+    placeholder: 'உங்கள் செய்தியை உள்ளிடுங்கள்…',
+    choose: 'உதவியாளரைத் தேர்ந்தெடுக்கவும்',
+    language: 'மொழி',
+    preview: 'இடைமுக முன்னோட்டம்',
+    previewNote: 'இது மாதிரி இடைமுகம். அறிவுத் தள இணைப்பு தயாராகிக் கொண்டிருக்கிறது.',
+    fallback: 'உங்கள் செய்திக்கு நன்றி. LUMEA குழுவைத் தொடர்புகொள்ள Contact பக்கத்தைப் பயன்படுத்தவும்.',
+    switchBack: 'LUMI-க்கு திரும்பவும்',
+    assistantIntro: 'நீங்கள் தற்போது ஆராய்வது',
+    suggestions: 'இந்த தலைப்புகளில் ஒன்றை முயற்சிக்கலாம்:',
+    close: 'சாட்பாட்டை மூடவும்',
+    open: 'LUMEA சாட்பாட்டைத் திறக்கவும்',
+  },
+  te: {
+    online: 'సహాయం చేయడానికి సిద్ధంగా ఉంది',
+    welcome: 'నమస్కారం! LUMEA Group కు స్వాగతం.',
+    intro: 'నేను LUMI, మీ వర్చువల్ గైడ్. ఈ రోజు మీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?',
+    explore: 'మా బ్రాండ్‌లను అన్వేషించండి',
+    group: 'LUMEA Group గురించి',
+    cyber: 'సైబర్ భద్రత',
+    nurse: 'నర్సింగ్ విద్య',
+    skill: 'కోర్సులు మరియు నైపుణ్యాలు',
+    go: 'విదేశాల్లో చదువు',
+    contact: 'బృందాన్ని సంప్రదించండి',
+    placeholder: 'మీ సందేశాన్ని టైప్ చేయండి…',
+    choose: 'సహాయకుడిని ఎంచుకోండి',
+    language: 'భాష',
+    preview: 'ఇంటర్‌ఫేస్ ప్రివ్యూ',
+    previewNote: 'ఇది నమూనా ఇంటర్‌ఫేస్. నాలెడ్జ్ బేస్ కనెక్షన్ సిద్ధమవుతోంది.',
+    fallback: 'మీ సందేశానికి ధన్యవాదాలు. LUMEA బృందాన్ని సంప్రదించడానికి Contact పేజీని ఉపయోగించండి.',
+    switchBack: 'LUMI కి తిరిగి వెళ్ళండి',
+    assistantIntro: 'మీరు ప్రస్తుతం అన్వేషిస్తున్నది',
+    suggestions: 'ఈ అంశాలలో ఒకదాన్ని ప్రయత్నించండి:',
+    close: 'చాట్‌బాట్‌ను మూసివేయండి',
+    open: 'LUMEA చాట్‌బాట్‌ను తెరవండి',
   },
 };
 
@@ -245,7 +314,7 @@ export function LumeaChatbot() {
                     </button>
                     {languageOpen && (
                       <div className="absolute right-0 top-11 z-20 w-36 overflow-hidden rounded-xl border border-white/10 bg-[#17212E] p-1 shadow-xl">
-                        {([{ id: 'en', label: 'English' }, { id: 'ml', label: 'മലയാളം' }, { id: 'hi', label: 'हिन्दी' }] as const).map((item) => (
+                        {([{ id: 'en', label: 'English' }, { id: 'hi', label: 'हिन्दी' }, { id: 'ml', label: 'മലയാളം' }, { id: 'kn', label: 'ಕನ್ನಡ' }, { id: 'ta', label: 'தமிழ்' }, { id: 'te', label: 'తెలుగు' }] as const).map((item) => (
                           <button key={item.id} type="button" onClick={() => { setLanguage(item.id); setLanguageOpen(false); }} className={'block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-white/10 ' + (language === item.id ? 'bg-white/10 text-white' : 'text-slate-300')}>
                             {item.label}
                           </button>
