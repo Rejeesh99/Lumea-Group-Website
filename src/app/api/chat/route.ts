@@ -36,20 +36,37 @@ export async function POST(request: NextRequest) {
     const assistant = typeof body.assistant === 'string' ? body.assistant : 'lumi';
     if (question.length < 2) return NextResponse.json({ error: 'Please enter a question.' }, { status: 400 });
 
+    const contactLink = [{ label: 'Contact LUMEA', url: 'https://www.lumeagroup.in/contact' }];
+    const inappropriate = /\\b(fuck|shit|bitch|asshole|porn|sex|nude|xxx|idiot|stupid|kill yourself)\\b/i.test(question);
+    if (inappropriate) {
+      const refusals: Record<Language,string> = {
+        en: "I'm here to help with LUMEA Group and its services. I can't assist with inappropriate or abusive requests. Please ask me a LUMEA-related question.",
+        ml: 'LUMEA Group-നെക്കുറിച്ചും അതിന്റെ സേവനങ്ങളെക്കുറിച്ചും സഹായിക്കാനാണ് ഞാൻ ഇവിടെ ഉള്ളത്. അനുചിതമായതോ അധിക്ഷേപകരമായതോ ആയ അഭ്യർത്ഥനകളിൽ സഹായിക്കാനാവില്ല. ദയവായി LUMEA-യുമായി ബന്ധപ്പെട്ട ചോദ്യം ചോദിക്കുക.',
+        hi: 'मैं LUMEA Group और उसकी सेवाओं के बारे में मदद कर सकता हूँ। अनुचित या अपमानजनक अनुरोधों में सहायता नहीं कर सकता। कृपया LUMEA से संबंधित प्रश्न पूछें।',
+        kn: 'ನಾನು LUMEA Group ಮತ್ತು ಅದರ ಸೇವೆಗಳ ಕುರಿತು ಸಹಾಯ ಮಾಡಲು ಇಲ್ಲಿದ್ದೇನೆ. ಅನುಚಿತ ಅಥವಾ ಅವಹೇಳನಕಾರಿ ವಿನಂತಿಗಳಿಗೆ ಸಹಾಯ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು LUMEA ಕುರಿತು ಪ್ರಶ್ನೆ ಕೇಳಿ.',
+        ta: 'LUMEA Group மற்றும் அதன் சேவைகள் குறித்து உதவ நான் இருக்கிறேன். பொருத்தமற்ற அல்லது அவமதிப்பான கோரிக்கைகளுக்கு உதவ முடியாது. LUMEA தொடர்பான கேள்வியைக் கேளுங்கள்.',
+        te: 'LUMEA Group మరియు దాని సేవల గురించి సహాయం చేయడానికి నేను ఇక్కడ ఉన్నాను. అనుచితమైన లేదా దూషణాత్మక అభ్యర్థనలకు సహాయం చేయలేను. దయచేసి LUMEA సంబంధిత ప్రశ్న అడగండి.',
+      };
+      return NextResponse.json({ answer: refusals[language], navigation: contactLink, source: 'safety' });
+    }
+
     const ranked = faqs.map((faq) => ({ faq, score: score(question, faq) })).sort((a,b) => b.score - a.score);
     const best = ranked[0];
     const fallback = faqs.find((faq) => faq.id === 130) || faqs.find((faq) => /contact/i.test(faq.question));
     const hasMatch = !!best && best.score >= 0.12;
     const source = hasMatch ? best.faq : fallback;
     const navigation = safeNavigation(source?.navigation);
+    if (source?.id === 11) navigation.push({ label: 'Google Maps location', url: 'https://www.google.com/maps/search/?api=1&query=SRB+Elevates+Private+Limited%2C+Kochi%2C+Kerala%2C+India' });
     if (!hasMatch) {
-      return NextResponse.json({
-        answer: language === 'en'
-          ? (source?.answer || 'I do not have a verified answer for that yet. Please contact the LUMEA team.')
-          : 'I do not have a verified answer for that yet. Please contact the LUMEA team.',
-        navigation: navigation.length ? navigation : [{ label: 'Contact LUMEA', url: 'https://www.lumeagroup.in/contact' }],
-        source: 'fallback',
-      });
+      const unknown: Record<Language,string> = {
+        en: "I don't have a verified answer for that yet. Please contact the LUMEA team and they can help you.",
+        ml: 'ഇതിന് സ്ഥിരീകരിച്ച മറുപടി ഇപ്പോൾ ലഭ്യമല്ല. കൂടുതൽ സഹായത്തിനായി LUMEA ടീമുമായി ബന്ധപ്പെടുക.',
+        hi: 'इस प्रश्न का सत्यापित उत्तर अभी मेरे पास नहीं है। कृपया LUMEA टीम से संपर्क करें।',
+        kn: 'ಈ ಪ್ರಶ್ನೆಗೆ ಪರಿಶೀಲಿಸಿದ ಉತ್ತರ ನನ್ನ ಬಳಿ ಈಗಿಲ್ಲ. ದಯವಿಟ್ಟು LUMEA ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+        ta: 'இந்தக் கேள்விக்கான சரிபார்க்கப்பட்ட பதில் தற்போது என்னிடம் இல்லை. LUMEA குழுவைத் தொடர்புகொள்ளுங்கள்.',
+        te: 'ఈ ప్రశ్నకు ధృవీకరించిన సమాధానం ప్రస్తుతం నా వద్ద లేదు. దయచేసి LUMEA బృందాన్ని సంప్రదించండి.',
+      };
+      return NextResponse.json({ answer: unknown[language], navigation: contactLink, source: 'fallback' });
     }
 
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
