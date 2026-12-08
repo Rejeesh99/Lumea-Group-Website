@@ -31,8 +31,8 @@ export interface BrandData {
   logoUrl: string;
   logoWhiteUrl: string;
   markUrl: string;
-  headline: string;,
-  lede: string;,
+  headline: string;
+  lede: string;
   accentColor: string; // Tailwind class or hex
   glowColor: string;
   isFlagship?: boolean;
