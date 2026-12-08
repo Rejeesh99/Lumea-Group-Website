@@ -34,9 +34,9 @@ const assistants: {
 }[] = [
   { id: 'lumi', name: 'LUMI', label: 'LUMEA Group', description: 'Your guide to the LUMEA Group', accent: '#00AEEF', softAccent: 'rgba(0,174,239,.14)', icon: Sparkles },
   { id: 'cyber', name: 'CYBER', label: 'LUMEACYBER', description: 'Cybersecurity information', accent: '#00AEEF', softAccent: 'rgba(0,174,239,.14)', icon: ShieldCheck },
-  { id: 'nurse', name: 'NURSE', label: 'LUMEANURSING', description: 'Nursing education information', accent: '#2DD4BF', softAccent: 'rgba(45,212,191,.14)', icon: HeartPulse },
+  { id: 'nurse', name: 'NURSING', label: 'LUMEANURSING', description: 'Nursing education information', accent: '#2DD4BF', softAccent: 'rgba(45,212,191,.14)', icon: HeartPulse },
   { id: 'skill', name: 'SKILL', label: 'LUMEASKILL', description: 'Languages and professional skills', accent: '#FF2E88', softAccent: 'rgba(255,46,136,.14)', icon: GraduationCap },
-  { id: 'go', name: 'GO', label: 'LUMEAGO', description: 'Global education guidance', accent: '#F59E0B', softAccent: 'rgba(245,158,11,.14)', icon: Globe2 },
+  { id: 'go', name: 'STUDY ABROAD', label: 'LUMEAGO', description: 'Global education guidance', accent: '#F59E0B', softAccent: 'rgba(245,158,11,.14)', icon: Globe2 },
 ];
 
 const copy = {
@@ -44,7 +44,7 @@ const copy = {
     online: 'Here to help',
     welcome: 'Hello! Welcome to LUMEA Group.',
     intro: "I’m LUMI, your virtual guide. What would you like to explore today?",
-    explore: 'Explore our brands',
+    explore: 'Choose a LUMEA brand',
     group: 'About LUMEA Group',
     cyber: 'Cybersecurity',
     nurse: 'Nursing education',
@@ -67,7 +67,7 @@ const copy = {
     online: 'സഹായിക്കാൻ തയ്യാറാണ്',
     welcome: 'നമസ്കാരം! LUMEA Group-ലേക്ക് സ്വാഗതം.',
     intro: 'ഞാൻ LUMI, നിങ്ങളുടെ വെർച്വൽ സഹായി. ഇന്ന് എന്താണ് അറിയാൻ ആഗ്രഹിക്കുന്നത്?',
-    explore: 'ഞങ്ങളുടെ ബ്രാൻഡുകൾ കാണുക',
+    explore: 'ഒരു LUMEA ബ്രാൻഡ് തിരഞ്ഞെടുക്കുക',
     group: 'LUMEA Group-നെ കുറിച്ച്',
     cyber: 'സൈബർ സുരക്ഷ',
     nurse: 'നഴ്സിംഗ് വിദ്യാഭ്യാസം',
@@ -90,7 +90,7 @@ const copy = {
     online: 'मदद के लिए उपलब्ध',
     welcome: 'नमस्ते! LUMEA Group में आपका स्वागत है।',
     intro: 'मैं LUMI हूँ, आपका वर्चुअल गाइड। आज आप क्या जानना चाहेंगे?',
-    explore: 'हमारे ब्रांड देखें',
+    explore: 'LUMEA ब्रांड चुनें',
     group: 'LUMEA Group के बारे में',
     cyber: 'साइबर सुरक्षा',
     nurse: 'नर्सिंग शिक्षा',
@@ -113,7 +113,7 @@ const copy = {
     online: 'ಸಹಾಯಕ್ಕೆ ಸಿದ್ಧ',
     welcome: 'ನಮಸ್ಕಾರ! LUMEA Group ಗೆ ಸ್ವಾಗತ.',
     intro: 'ನಾನು LUMI, ನಿಮ್ಮ ವರ್ಚುವಲ್ ಮಾರ್ಗದರ್ಶಿ. ಇಂದು ನೀವು ಏನನ್ನು ತಿಳಿದುಕೊಳ್ಳಲು ಬಯಸುತ್ತೀರಿ?',
-    explore: 'ನಮ್ಮ ಬ್ರ್ಯಾಂಡ್‌ಗಳನ್ನು ಅನ್ವೇಷಿಸಿ',
+    explore: 'LUMEA ಬ್ರ್ಯಾಂಡ್ ಆಯ್ಕೆಮಾಡಿ',
     group: 'LUMEA Group ಬಗ್ಗೆ',
     cyber: 'ಸೈಬರ್ ಭದ್ರತೆ',
     nurse: 'ನರ್ಸಿಂಗ್ ಶಿಕ್ಷಣ',
@@ -136,7 +136,7 @@ const copy = {
     online: 'உதவத் தயாராக உள்ளது',
     welcome: 'வணக்கம்! LUMEA Group-க்கு வரவேற்கிறோம்.',
     intro: 'நான் LUMI, உங்கள் மெய்நிகர் வழிகாட்டி. இன்று எதைப் பற்றி அறிய விரும்புகிறீர்கள்?',
-    explore: 'எங்கள் பிராண்டுகளை ஆராயுங்கள்',
+    explore: 'LUMEA பிராண்டைத் தேர்ந்தெடுக்கவும்',
     group: 'LUMEA Group பற்றி',
     cyber: 'சைபர் பாதுகாப்பு',
     nurse: 'செவிலியர் கல்வி',
@@ -159,7 +159,7 @@ const copy = {
     online: 'సహాయం చేయడానికి సిద్ధంగా ఉంది',
     welcome: 'నమస్కారం! LUMEA Group కు స్వాగతం.',
     intro: 'నేను LUMI, మీ వర్చువల్ గైడ్. ఈ రోజు మీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?',
-    explore: 'మా బ్రాండ్‌లను అన్వేషించండి',
+    explore: 'LUMEA బ్రాండ్‌ను ఎంచుకోండి',
     group: 'LUMEA Group గురించి',
     cyber: 'సైబర్ భద్రత',
     nurse: 'నర్సింగ్ విద్య',
@@ -387,7 +387,7 @@ export function LumeaChatbot() {
                         animate={{ y: [0, -5, 0] }}
                         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
                       >
-                        {assistantId === 'lumi' ? <LumiRobot mood={robotMood} /> : <AssistantIcon className="h-11 w-11" style={{ color: currentAssistant.accent }} />}
+                        <LumiRobot mood={robotMood} />
                       </motion.div>
                       <span className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-[3px] border-[#0B1018] bg-emerald-400" />
                     </div>
@@ -396,18 +396,16 @@ export function LumeaChatbot() {
                     <p className="text-lg font-bold text-white">{assistantId === 'lumi' ? t.welcome : currentAssistant.label}</p>
                     <p className="mx-auto mt-2 max-w-[300px] text-sm leading-6 text-slate-400">{assistantId === 'lumi' ? t.intro : currentAssistant.description + '. ' + t.assistantIntro + ' ' + currentAssistant.name + '.'}</p>
                   </div>
-                  <div className="space-y-1.5">
-                    <p className="px-1 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">{t.explore}</p>
-                    {quickReplies.map((reply) => (
-                      <button key={reply.id} type="button" onClick={() => selectAssistant(reply.id)} className="group flex w-full items-center justify-between rounded-xl border border-white/[.07] bg-white/[.025] px-3.5 py-2.5 text-left text-[13px] text-slate-200 transition hover:border-[#45DCCB]/30 hover:bg-[#45DCCB]/[.05]">
-                        <span>{reply.label}</span>
-                        <ArrowRight className="h-4 w-4 text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-[#43C5F5]" />
-                      </button>
-                    ))}
-                    <a href="/contact" className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-white/10 px-3.5 py-3 text-xs font-semibold text-slate-400 transition hover:border-white/20 hover:text-white">
-                      {t.contact} <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
+                  {assistantId === 'lumi' ? (
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      {quickReplies.filter((reply) => reply.id !== 'lumi').map((reply) => (
+                        <button key={reply.id} type="button" onClick={() => selectAssistant(reply.id)} className="group flex min-h-12 items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[.04] px-3 py-3 text-left text-xs font-semibold text-white transition hover:border-[#45DCCB]/50 hover:bg-[#45DCCB]/[.08]">
+                          <span>{reply.label}</span>
+                          <ArrowRight className="h-4 w-4 shrink-0 text-[#43C5F5] transition group-hover:translate-x-0.5" />
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               ) : (
                 <div className="space-y-4">
