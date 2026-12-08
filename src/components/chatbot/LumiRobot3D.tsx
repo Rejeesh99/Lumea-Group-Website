@@ -16,6 +16,8 @@ function MasterLumea({ mood }: { mood: RobotMood }) {
   const rightArm = useRef<THREE.Group>(null);
   const leftForearm = useRef<THREE.Group>(null);
   const rightForearm = useRef<THREE.Group>(null);
+  const leftLeg = useRef<THREE.Group>(null);
+  const rightLeg = useRef<THREE.Group>(null);
   const eyes = useRef<THREE.Group>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const blink = useRef({ next: 2.5, start: -10 });
@@ -58,6 +60,8 @@ function MasterLumea({ mood }: { mood: RobotMood }) {
     if (rightArm.current) rightArm.current.rotation.z = damp(rightArm.current.rotation.z, mood === 'thinking' ? 0.35 : mood === 'talking' ? 0.16 : -0.08, 4);
     if (leftForearm.current) leftForearm.current.rotation.z = damp(leftForearm.current.rotation.z, wave ? -0.3 + Math.sin(t * 7 + 0.4) * 0.12 : -0.04, 4);
     if (rightForearm.current) rightForearm.current.rotation.z = damp(rightForearm.current.rotation.z, mood === 'thinking' ? -0.45 : 0.04, 4);
+    if (leftLeg.current) leftLeg.current.rotation.z = damp(leftLeg.current.rotation.z, Math.sin(t * 1.1) * 0.018, 2);
+    if (rightLeg.current) rightLeg.current.rotation.z = damp(rightLeg.current.rotation.z, -Math.sin(t * 1.1) * 0.018, 2);
   });
 
   const shell = <meshStandardMaterial color="#eef3f7" metalness={0.68} roughness={0.22} />;
@@ -151,14 +155,38 @@ function MasterLumea({ mood }: { mood: RobotMood }) {
           </group>
         </group>
       ))}
+
+      {/* Full articulated lower body: hip shells, thighs, knees, shins and complete feet */}
+      {([-1, 1] as const).map((s) => (
+        <group key={s} position={[s * 0.17, -0.53, 0]}>
+          <group ref={s === -1 ? leftLeg : rightLeg}>
+            <mesh position={[0, 0.015, 0]} scale={[0.145, 0.15, 0.16]}><sphereGeometry args={[1, 36, 24]} />{joint}</mesh>
+            <mesh position={[s * 0.035, -0.015, 0.085]} rotation={[0, 0, s * -0.12]} scale={[0.13, 0.16, 0.09]}><sphereGeometry args={[1, 36, 24]} />{shell}</mesh>
+            <mesh position={[0, -0.22, 0]}><capsuleGeometry args={[0.105, 0.25, 8, 24]} />{dark}</mesh>
+            <mesh position={[0, -0.205, 0.075]} rotation={[0, 0, s * -0.035]} scale={[1.05, 1.08, 0.78]}><capsuleGeometry args={[0.105, 0.245, 8, 24]} />{brightShell}</mesh>
+            <mesh position={[0, -0.22, 0.158]} scale={[0.018, 0.19, 0.012]}><boxGeometry args={[1, 1, 1]} />{glow}</mesh>
+            <mesh position={[0, -0.43, 0.005]}><sphereGeometry args={[0.105, 32, 24]} />{joint}</mesh>
+            <mesh position={[0, -0.43, 0.09]} scale={[0.105, 0.105, 0.055]}><sphereGeometry args={[1, 32, 24]} />{edge}</mesh>
+            <mesh position={[0, -0.43, 0.14]} scale={[0.06, 0.012, 0.012]}><sphereGeometry args={[1, 24, 16]} />{glow}</mesh>
+            <mesh position={[0, -0.68, -0.005]}><capsuleGeometry args={[0.09, 0.27, 8, 24]} />{dark}</mesh>
+            <mesh position={[0, -0.665, 0.065]} rotation={[0.025, 0, s * -0.025]} scale={[1.08, 1.08, 0.78]}><capsuleGeometry args={[0.09, 0.27, 8, 24]} />{shell}</mesh>
+            <mesh position={[0, -0.68, 0.139]} scale={[0.018, 0.22, 0.012]}><boxGeometry args={[1, 1, 1]} />{glow}</mesh>
+            <mesh position={[0, -0.89, 0.015]}><sphereGeometry args={[0.075, 28, 20]} />{joint}</mesh>
+            <mesh position={[0, -0.985, 0.105]} rotation={[0.08, 0, 0]} scale={[0.115, 0.075, 0.22]}><sphereGeometry args={[1, 36, 24]} />{dark}</mesh>
+            <mesh position={[0, -0.965, 0.135]} rotation={[0.08, 0, 0]} scale={[0.105, 0.065, 0.19]}><sphereGeometry args={[1, 36, 24]} />{brightShell}</mesh>
+            <mesh position={[0, -0.995, 0.28]} scale={[0.09, 0.018, 0.045]}><sphereGeometry args={[1, 24, 16]} />{edge}</mesh>
+            <mesh position={[0, -0.987, 0.19]}><boxGeometry args={[0.13, 0.012, 0.018]} />{glow}</mesh>
+          </group>
+        </group>
+      ))}
     </group>
   );
 }
 
 export default function LumiRobot3D({ mood = 'idle', compact = false }: { mood?: RobotMood; compact?: boolean }) {
   return (
-    <div className={compact ? 'h-12 w-12' : 'h-full w-full'} aria-label="Animated LUMEA master robot" role="img">
-      <Canvas camera={{ position: [0, 0.12, 3.15], fov: 39 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+    <div className={compact ? 'h-14 w-14' : 'h-full w-full'} aria-label="Animated full-body LUMEA master robot" role="img">
+      <Canvas camera={{ position: [0, -0.16, compact ? 4.9 : 4.65], fov: compact ? 39 : 42 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
         <hemisphereLight args={['#eaf8ff', '#101e32', 1.25]} />
         <ambientLight intensity={0.62} />
         <directionalLight position={[3, 4, 5]} intensity={2.15} />
