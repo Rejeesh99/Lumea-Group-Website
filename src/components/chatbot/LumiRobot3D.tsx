@@ -85,81 +85,76 @@ function LumeaRobot({ mood }: { mood: RobotMood }) {
     }
   });
 
-  const shellMat = <meshStandardMaterial color={C.shell} metalness={0.62} roughness={0.22} />;
-  const jointMat = <meshStandardMaterial color={C.joint} metalness={0.82} roughness={0.24} />;
-  const silverMat = <meshStandardMaterial color={C.silver} metalness={0.88} roughness={0.2} />;
+  const shellMat = <meshStandardMaterial color="#e9edf0" metalness={0.58} roughness={0.24} />;
+  const armorMat = <meshStandardMaterial color="#f7f8f7" metalness={0.48} roughness={0.2} />;
+  const darkMat = <meshStandardMaterial color="#090e15" metalness={0.38} roughness={0.48} />;
+  const jointMat = <meshStandardMaterial color="#171e27" metalness={0.72} roughness={0.3} />;
+  const cyanMat = <meshBasicMaterial color={C.blue} toneMapped={false} />;
 
   return (
-    <group ref={root}>
-      {/* Long, narrow legs and compact floating boots */}
-      <group position={[0, -0.48, 0]}>
-        <mesh position={[0, 0.02, 0]} scale={[0.22, 0.105, 0.16]}><sphereGeometry args={[1, 32, 24]} />{jointMat}</mesh>
+    <group ref={root} scale={0.94}>
+      {/* Black flexible undersuit and narrow waist */}
+      <mesh position={[0, -0.22, 0]} scale={[0.205, 0.43, 0.13]}><capsuleGeometry args={[0.5, 1, 8, 16]} />{darkMat}</mesh>
+      <mesh position={[0, -0.51, 0]} scale={[0.22, 0.13, 0.15]}><sphereGeometry args={[1, 40, 28]} />{jointMat}</mesh>
+      <mesh position={[0, -0.12, 0.01]} scale={[0.29, 0.23, 0.17]}><sphereGeometry args={[1, 40, 28]} />{darkMat}</mesh>
+
+      {/* Sculpted white chest armour, separate shoulder plates */}
+      <mesh position={[0, 0.12, 0.105]} scale={[0.285, 0.22, 0.12]}><sphereGeometry args={[1, 48, 32]} />{armorMat}</mesh>
+      <mesh position={[0, 0.015, 0.205]} rotation={[0.08, 0, 0]}><boxGeometry args={[0.025, 0.12, 0.012]} />{cyanMat}</mesh>
+      <mesh position={[0, 0.34, 0]}><cylinderGeometry args={[0.075, 0.09, 0.17, 32]} />{jointMat}</mesh>
+
+      {/* Pelvis armour and articulated slim legs */}
+      <mesh position={[0, -0.54, 0.025]} scale={[0.245, 0.16, 0.17]}><sphereGeometry args={[1, 40, 28]} />{armorMat}</mesh>
+      {[-1, 1].map((s) => (
+        <group key={s} position={[s * 0.135, -0.64, 0]}>
+          <mesh position={[0, -0.13, 0]}><capsuleGeometry args={[0.075, 0.22, 8, 16]} />{darkMat}</mesh>
+          <mesh position={[0, -0.12, 0.035]} scale={[0.09, 0.17, 0.105]}><sphereGeometry args={[1, 32, 24]} />{shellMat}</mesh>
+          <mesh position={[0, -0.34, 0]}><sphereGeometry args={[0.065, 24, 18]} />{jointMat}</mesh>
+          <mesh position={[0, -0.54, 0]}><capsuleGeometry args={[0.075, 0.29, 8, 16]} />{darkMat}</mesh>
+          <mesh position={[0, -0.53, 0.035]} scale={[0.09, 0.21, 0.09]}><sphereGeometry args={[1, 32, 24]} />{shellMat}</mesh>
+          <mesh position={[0, -0.54, 0.126]}><boxGeometry args={[0.018, 0.23, 0.009]} />{cyanMat}</mesh>
+          <mesh position={[0, -0.82, 0.055]}><boxGeometry args={[0.16, 0.09, 0.26]} />{armorMat}</mesh>
+          <mesh position={[0, -0.855, 0.14]}><boxGeometry args={[0.12, 0.012, 0.012]} />{jointMat}</mesh>
+        </group>
+      ))}
+
+      {/* Shoulder caps, black upper-arm links and white forearm guards */}
+      {([-1, 1] as const).map((s) => (
+        <group key={s} position={[s * 0.285, 0.17, 0]}>
+          <mesh scale={[0.13, 0.15, 0.14]}><sphereGeometry args={[1, 40, 28]} />{armorMat}</mesh>
+          <mesh position={[0, -0.19, 0]}><capsuleGeometry args={[0.073, 0.22, 8, 16]} />{darkMat}</mesh>
+          <mesh position={[0, -0.19, 0.045]} scale={[0.09, 0.14, 0.09]}><sphereGeometry args={[1, 32, 24]} />{shellMat}</mesh>
+          <mesh position={[0, -0.36, 0]}><sphereGeometry args={[0.066, 24, 18]} />{jointMat}</mesh>
+          <mesh position={[0, -0.51, 0]}><capsuleGeometry args={[0.066, 0.22, 8, 16]} />{darkMat}</mesh>
+          <mesh position={[0, -0.51, 0.045]} scale={[0.083, 0.17, 0.085]}><sphereGeometry args={[1, 32, 24]} />{armorMat}</mesh>
+          <mesh position={[0, -0.51, 0.13]}><boxGeometry args={[0.018, 0.2, 0.009]} />{cyanMat}</mesh>
+          <mesh position={[0, -0.68, 0.015]}><boxGeometry args={[0.12, 0.09, 0.12]} />{jointMat}</mesh>
+          <group position={[0, -0.73, 0.035]}>
+            <mesh><sphereGeometry args={[0.063, 24, 18]} />{jointMat}</mesh>
+            {[-1, 0, 1].map((f) => <mesh key={f} position={[f * 0.026, -0.045, 0.018]} rotation={[0, 0, f * -0.16]}><capsuleGeometry args={[0.012, 0.055, 4, 8]} />{darkMat}</mesh>)}
+          </group>
+        </group>
+      ))}
+
+      {/* Neck and compact aerodynamic helmet */}
+      <mesh position={[0, 0.47, 0]}><cylinderGeometry args={[0.085, 0.095, 0.2, 32]} />{darkMat}</mesh>
+      <group ref={head} position={[0, 0.79, 0]}>
+        <mesh scale={[0.34, 0.39, 0.29]}><sphereGeometry args={[1, 64, 48]} />{armorMat}</mesh>
+        {/* Smooth black face shield with a single continuous cyan eye-line */}
+        <mesh position={[0, -0.005, 0.245]} scale={[0.91, 0.84, 0.34]}><sphereGeometry args={[0.32, 64, 48]} /><meshPhysicalMaterial color="#02060c" metalness={0.42} roughness={0.1} clearcoat={1} clearcoatRoughness={0.04} /></mesh>
+        <mesh position={[0, 0.005, 0.357]} scale={[0.84, 0.045, 0.018]}><sphereGeometry args={[0.31, 48, 24]} />{cyanMat}</mesh>
+        <mesh position={[0, 0.005, 0.365]} scale={[0.92, 0.012, 0.012]}><sphereGeometry args={[0.31, 48, 24]} /><meshBasicMaterial color="#9cf4ff" toneMapped={false} /></mesh>
+        {/* White helmet brow and lower jaw rim */}
+        <mesh position={[0, 0.265, 0.12]} scale={[0.29, 0.11, 0.2]}><sphereGeometry args={[1, 48, 28]} />{shellMat}</mesh>
+        <mesh position={[0, -0.29, 0.12]} scale={[0.27, 0.09, 0.19]}><sphereGeometry args={[1, 48, 28]} />{shellMat}</mesh>
+        {/* Circular white side modules */}
         {[-1, 1].map((s) => (
-          <group key={s} position={[s * 0.135, -0.08, 0]}>
-            <mesh position={[0, -0.19, 0]}><capsuleGeometry args={[0.058, 0.28, 6, 12]} />{shellMat}</mesh>
-            <mesh position={[0, -0.34, 0.015]}><sphereGeometry args={[0.061, 24, 18]} />{silverMat}</mesh>
-            <mesh position={[0, -0.48, 0.07]}><boxGeometry args={[0.15, 0.075, 0.24]} />{shellMat}</mesh>
-            <mesh position={[0, -0.48, 0.194]}><boxGeometry args={[0.08, 0.009, 0.008]} /><meshBasicMaterial color={C.blue} toneMapped={false} /></mesh>
+          <group key={s} position={[s * 0.325, -0.015, 0]}>
+            <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.105, 0.105, 0.075, 40]} />{armorMat}</mesh>
+            <mesh position={[s * 0.045, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.072, 0.072, 0.018, 40]} />{jointMat}</mesh>
+            <mesh position={[s * 0.057, 0, 0]} rotation={[0, 0, Math.PI / 2]}><torusGeometry args={[0.078, 0.008, 8, 40]} />{cyanMat}</mesh>
           </group>
         ))}
-      </group>
-
-      {/* Athletic tapered torso: narrow waist, defined upper chest */}
-      <group>
-        <mesh position={[0, -0.12, 0]}><cylinderGeometry args={[0.145, 0.205, 0.48, 40, 1]} />{shellMat}</mesh>
-        <mesh position={[0, 0.095, 0]} scale={[1.18, 0.72, 1.05]}><sphereGeometry args={[0.19, 40, 24]} />{shellMat}</mesh>
-        <mesh position={[0, -0.12, 0.145]}><cylinderGeometry args={[0.11, 0.14, 0.32, 32]} /><meshStandardMaterial color="#dce8ef" metalness={0.72} roughness={0.2} /></mesh>
-        <mesh position={[0, -0.12, 0.258]}><circleGeometry args={[0.052, 40]} /><meshBasicMaterial color={C.blue} toneMapped={false} /></mesh>
-        <mesh position={[0, -0.12, 0.266]}><torusGeometry args={[0.078, 0.006, 8, 48]} /><meshBasicMaterial color={C.blue} toneMapped={false} /></mesh>
-        {/* Minimal L mark on the chest */}
-        <mesh position={[-0.035, 0.02, 0.26]}><boxGeometry args={[0.018, 0.105, 0.012]} /><meshBasicMaterial color={C.blue} toneMapped={false} /></mesh>
-        <mesh position={[0.012, -0.025, 0.26]}><boxGeometry args={[0.08, 0.018, 0.012]} /><meshBasicMaterial color={C.blue} toneMapped={false} /></mesh>
-        <mesh position={[0, 0.34, 0]}><cylinderGeometry args={[0.09, 0.11, 0.16, 32]} />{jointMat}</mesh>
-      </group>
-
-      {/* Slim articulated arms, with smaller shoulder armour */}
-      <group ref={leftArm} position={[-0.235, 0.12, 0]}>
-        <mesh scale={[0.105, 0.12, 0.105]}><sphereGeometry args={[1, 32, 24]} />{silverMat}</mesh>
-        <mesh position={[0, -0.17, 0]}><capsuleGeometry args={[0.052, 0.2, 6, 12]} />{shellMat}</mesh>
-        <mesh position={[0, -0.3, 0]}><sphereGeometry args={[0.052, 24, 18]} />{jointMat}</mesh>
-        <group ref={leftForearm} position={[0, -0.31, 0]}>
-          <mesh position={[0, -0.14, 0]}><capsuleGeometry args={[0.047, 0.2, 6, 12]} />{shellMat}</mesh>
-          <mesh position={[0, -0.29, 0.025]}><sphereGeometry args={[0.052, 24, 18]} />{silverMat}</mesh>
-          {[-1, 0, 1].map((f) => <mesh key={f} position={[f * 0.033, -0.34, 0.04]} rotation={[0, 0, f * -0.12]}><capsuleGeometry args={[0.014, 0.055, 4, 8]} />{shellMat}</mesh>)}
-        </group>
-      </group>
-      <group ref={rightArm} position={[0.235, 0.12, 0]}>
-        <mesh scale={[0.105, 0.12, 0.105]}><sphereGeometry args={[1, 32, 24]} />{silverMat}</mesh>
-        <mesh position={[0, -0.17, 0]}><capsuleGeometry args={[0.052, 0.2, 6, 12]} />{shellMat}</mesh>
-        <mesh position={[0, -0.3, 0]}><sphereGeometry args={[0.052, 24, 18]} />{jointMat}</mesh>
-        <group ref={rightForearm} position={[0, -0.31, 0]}>
-          <mesh position={[0, -0.14, 0]}><capsuleGeometry args={[0.047, 0.2, 6, 12]} />{shellMat}</mesh>
-          <mesh position={[0, -0.29, 0.025]}><sphereGeometry args={[0.052, 24, 18]} />{silverMat}</mesh>
-          {[-1, 0, 1].map((f) => <mesh key={f} position={[f * 0.033, -0.34, 0.04]} rotation={[0, 0, f * -0.12]}><capsuleGeometry args={[0.014, 0.055, 4, 8]} />{shellMat}</mesh>)}
-        </group>
-      </group>
-
-      {/* Large expressive helmet and panoramic dark glass face */}
-      <group ref={head} position={[0, 0.72, 0]}>
-        <mesh scale={[0.43, 0.39, 0.34]}><sphereGeometry args={[1, 64, 48]} />{shellMat}</mesh>
-        <mesh position={[0, 0.27, 0.075]} scale={[0.29, 0.14, 0.25]}><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color={C.white} metalness={0.55} roughness={0.18} /></mesh>
-        <mesh position={[0, 0.015, 0.278]} scale={[0.93, 0.78, 0.36]}><sphereGeometry args={[0.39, 64, 48]} /><meshPhysicalMaterial color={C.visor} metalness={0.35} roughness={0.12} clearcoat={1} clearcoatRoughness={0.06} /></mesh>
-        <mesh position={[0, -0.015, 0.29]} scale={[0.83, 0.68, 0.33]}><sphereGeometry args={[0.39, 64, 48]} /><meshPhysicalMaterial color="#061827" metalness={0.3} roughness={0.14} clearcoat={1} /></mesh>
-        {/* Side audio discs */}
-        {[-1, 1].map((s) => (
-          <group key={s} position={[s * 0.425, -0.015, 0.015]} rotation={[0, 0, Math.PI / 2]}>
-            <mesh><cylinderGeometry args={[0.105, 0.105, 0.105, 40]} />{silverMat}</mesh>
-            <mesh position={[0, 0.06, 0]}><torusGeometry args={[0.085, 0.012, 8, 40]} /><meshBasicMaterial color={s === -1 ? C.blue : C.rose} toneMapped={false} /></mesh>
-            <mesh position={[0, 0.061, 0]}><circleGeometry args={[0.045, 32]} /><meshBasicMaterial color={C.joint} /></mesh>
-          </group>
-        ))}
-        {/* Animated cyan eyes and small friendly smile */}
-        <group ref={eyes} position={[0, 0.025, 0.555]}>
-          <mesh position={[-0.145, 0, 0]} scale={[1, 1.55, 0.4]}><sphereGeometry args={[0.052, 32, 24]} /><meshBasicMaterial ref={eyeLeft} color={C.blue} toneMapped={false} /></mesh>
-          <mesh position={[0.145, 0, 0]} scale={[1, 1.55, 0.4]}><sphereGeometry args={[0.052, 32, 24]} /><meshBasicMaterial ref={eyeRight} color={C.blue} toneMapped={false} /></mesh>
-          <mesh ref={mouth} position={[0, -0.13, 0]} scale={[1, 1, 0.5]}><capsuleGeometry args={[0.009, 0.055, 4, 10]} /><meshBasicMaterial color={C.blue} toneMapped={false} /></mesh>
-        </group>
-        <mesh position={[0, -0.31, 0.25]}><boxGeometry args={[0.16, 0.012, 0.012]} /><meshBasicMaterial color={C.blue} toneMapped={false} /></mesh>
       </group>
     </group>
   );
