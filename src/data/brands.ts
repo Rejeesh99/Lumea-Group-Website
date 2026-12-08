@@ -31,8 +31,8 @@ export interface BrandData {
   logoUrl: string;
   logoWhiteUrl: string;
   markUrl: string;
-  headline: string;
-  lede: string;
+  headline: string;,
+  lede: string;,
   accentColor: string; // Tailwind class or hex
   glowColor: string;
   isFlagship?: boolean;
@@ -63,8 +63,8 @@ export const BRANDS: Record<string, BrandData> = {
     logoUrl: '/logos/lumea-cyber-crop.png',
     logoWhiteUrl: '/logos/lumea-cyber-white.png',
     markUrl: '/logos/lumea-cyber-mark.png',
-    headline: 'Securing Today. Empowering Tomorrow.'
-    lede: 'We deliver Cybersecurity, AI and data-science solutions for defence, fintech and enterprises. Building future-ready professionals through hands-on learning and real-world projects.'
+    headline: 'Securing Today. Empowering Tomorrow.',
+    lede: 'We deliver Cybersecurity, AI and data-science solutions for defence, fintech and enterprises. Building future-ready professionals through hands-on learning and real-world projects.',
     accentColor: '#00AEEF',
     glowColor: 'rgba(0, 174, 239, 0.25)',
     isFlagship: true,
@@ -178,8 +178,8 @@ export const BRANDS: Record<string, BrandData> = {
     logoUrl: '/logos/lumea-nursing-crop.png',
     logoWhiteUrl: '/logos/lumea-nursing-white.png',
     markUrl: '/logos/lumea-nursing-mark.png',
-    headline: 'Next-Gen Nursing Ecosystem'
-    lede: 'To transform nursing education and to support nurses through learning, AI features and VR simulations, skill development and career growth that prepare confident, competent nurses for global healthcare.'
+    headline: 'Next-Gen Nursing Ecosystem',
+    lede: 'To transform nursing education and to support nurses through learning, AI features and VR simulations, skill development and career growth that prepare confident, competent nurses for global healthcare.',
     accentColor: '#2DD4BF',
     glowColor: 'rgba(45, 212, 191, 0.25)',
     isFlagship: false,
@@ -277,8 +277,8 @@ export const BRANDS: Record<string, BrandData> = {
     logoUrl: '/logos/lumea-skill-crop.png',
     logoWhiteUrl: '/logos/lumea-skill-white.png',
     markUrl: '/logos/lumea-skill-mark.png',
-    headline: 'Learn Skills Today. Empower Tomorrow.'
-    lede: 'A core web and mobile skill learning platform (app) offering skill learning, language learning and exam preparation for German, IELTS and OET. We offer psychometric assessments for career guidance.'
+    headline: 'Learn Skills Today. Empower Tomorrow.',
+    lede: 'A core web and mobile skill learning platform (app) offering skill learning, language learning and exam preparation for German, IELTS and OET. We offer psychometric assessments for career guidance.',
     accentColor: '#FF2E88',
     glowColor: 'rgba(255, 46, 136, 0.25)',
     isFlagship: false,
@@ -380,8 +380,8 @@ export const BRANDS: Record<string, BrandData> = {
     logoUrl: '/logos/lumea-go-crop.png',
     logoWhiteUrl: '/logos/lumea-go-white.png',
     markUrl: '/logos/lumea-go-mark.png',
-    headline: 'Your Gateway to Global Education'
-    lede: 'A technology-enabled study-abroad guidance platform for the UK, Scotland, Georgia and more, backed by expert counsellors.'
+    headline: 'Your Gateway to Global Education',
+    lede: 'A technology-enabled study-abroad guidance platform for the UK, Scotland, Georgia and more, backed by expert counsellors.',
     accentColor: '#F59E0B',
     glowColor: 'rgba(245, 158, 11, 0.25)',
     isFlagship: false,
