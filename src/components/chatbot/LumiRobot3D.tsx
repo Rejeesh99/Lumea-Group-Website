@@ -125,12 +125,12 @@ function RobotModel({ mood }: { mood: RobotMood }) {
     <group ref={root}>
       {/* Floating hip assembly and articulated legs */}
       <group position={[0, -0.53, 0]}>
-        <mesh position={[0, 0, 0]} scale={[0.34, 0.19, 0.25]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color={material.titanium} metalness={0.8} roughness={0.24} /></mesh>
+        <mesh position={[0, 0, 0]} scale={[0.30, 0.17, 0.23]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color={material.titanium} metalness={0.8} roughness={0.24} /></mesh>
         {[-1, 1].map((side) => (
-          <group key={side} position={[side * 0.2, -0.13, 0]}>
-            <mesh position={[0, -0.17, 0]} castShadow><capsuleGeometry args={[0.095, 0.28, 6, 12]} /><meshStandardMaterial color={material.shell} metalness={0.68} roughness={0.25} /></mesh>
+          <group key={side} position={[side * 0.18, -0.13, 0]}>
+            <mesh position={[0, -0.17, 0]} castShadow><capsuleGeometry args={[0.082, 0.28, 6, 12]} /><meshStandardMaterial color={material.shell} metalness={0.68} roughness={0.25} /></mesh>
             <mesh position={[0, -0.34, 0.02]}><sphereGeometry args={[0.09, 20, 16]} /><meshStandardMaterial color={material.titanium} metalness={0.85} roughness={0.2} /></mesh>
-            <mesh position={[0, -0.49, 0.09]} castShadow><boxGeometry args={[0.25, 0.12, 0.36]} /><meshStandardMaterial color={material.shell} metalness={0.62} roughness={0.28} /></mesh>
+            <mesh position={[0, -0.49, 0.09]} castShadow><boxGeometry args={[0.22, 0.11, 0.33]} /><meshStandardMaterial color={material.shell} metalness={0.62} roughness={0.28} /></mesh>
             <mesh position={[0, -0.49, 0.275]}><boxGeometry args={[0.12, 0.018, 0.012]} /><meshBasicMaterial color={material.teal} toneMapped={false} /></mesh>
           </group>
         ))}
@@ -138,8 +138,8 @@ function RobotModel({ mood }: { mood: RobotMood }) {
 
       {/* Sculpted torso, layered ceramic breastplate and reactor */}
       <group ref={torso}>
-        <mesh position={[0, -0.19, 0]} scale={[0.39, 0.48, 0.29]} castShadow><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color={material.shell} metalness={0.68} roughness={0.23} /></mesh>
-        <mesh position={[0, -0.2, 0.245]} scale={[0.31, 0.37, 0.075]}><sphereGeometry args={[1, 40, 28]} /><meshStandardMaterial color="#f5fafb" metalness={0.52} roughness={0.2} /></mesh>
+        <mesh position={[0, -0.19, 0]} scale={[0.345, 0.48, 0.265]} castShadow><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color={material.shell} metalness={0.68} roughness={0.23} /></mesh>
+        <mesh position={[0, -0.2, 0.245]} scale={[0.275, 0.37, 0.07]}><sphereGeometry args={[1, 40, 28]} /><meshStandardMaterial color="#f5fafb" metalness={0.52} roughness={0.2} /></mesh>
         <mesh position={[0, -0.2, 0.315]}><circleGeometry args={[0.145, 48]} /><meshStandardMaterial color="#122c39" metalness={0.72} roughness={0.2} /></mesh>
         <mesh position={[0, -0.2, 0.329]}><circleGeometry args={[0.112, 48]} /><meshStandardMaterial color="#0a2633" metalness={0.35} roughness={0.18} /></mesh>
         <mesh position={[0, -0.2, 0.345]}><circleGeometry args={[0.073, 48]} /><meshStandardMaterial ref={chestCore} color={material.teal} emissive={material.teal} emissiveIntensity={2} /></mesh>
@@ -152,9 +152,9 @@ function RobotModel({ mood }: { mood: RobotMood }) {
       </group>
 
       {/* Shoulder shells, separate forearms and articulated hands */}
-      <group ref={leftArm} position={[-0.39, 0.02, 0]}>
-        <mesh position={[0, 0, 0]} scale={[0.17, 0.17, 0.16]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color={material.pearl} metalness={0.85} roughness={0.2} /></mesh>
-        <mesh position={[0, -0.19, 0]} castShadow><capsuleGeometry args={[0.105, 0.22, 6, 14]} /><meshStandardMaterial color={material.shell} metalness={0.72} roughness={0.24} /></mesh>
+      <group ref={leftArm} position={[-0.35, 0.02, 0]}>
+        <mesh position={[0, 0, 0]} scale={[0.15, 0.15, 0.145]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color={material.pearl} metalness={0.85} roughness={0.2} /></mesh>
+        <mesh position={[0, -0.19, 0]} castShadow><capsuleGeometry args={[0.078, 0.22, 6, 14]} /><meshStandardMaterial color={material.shell} metalness={0.72} roughness={0.24} /></mesh>
         <mesh position={[0, -0.34, 0.015]}><sphereGeometry args={[0.092, 24, 20]} /><meshStandardMaterial color={material.titanium} metalness={0.88} roughness={0.19} /></mesh>
         <group ref={leftForearm} position={[0, -0.36, 0]}>
           <mesh position={[0, -0.16, 0]} castShadow><capsuleGeometry args={[0.09, 0.22, 6, 14]} /><meshStandardMaterial color={material.shell} metalness={0.7} roughness={0.24} /></mesh>
@@ -163,7 +163,7 @@ function RobotModel({ mood }: { mood: RobotMood }) {
           <mesh position={[0, -0.18, 0.075]}><torusGeometry args={[0.092, 0.012, 8, 24]} /><meshBasicMaterial color={material.teal} toneMapped={false} /></mesh>
         </group>
       </group>
-      <group ref={rightArm} position={[0.39, 0.02, 0]}>
+      <group ref={rightArm} position={[0.35, 0.02, 0]}>
         <mesh scale={[0.17, 0.17, 0.16]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color={material.pearl} metalness={0.85} roughness={0.2} /></mesh>
         <mesh position={[0, -0.19, 0]} castShadow><capsuleGeometry args={[0.105, 0.22, 6, 14]} /><meshStandardMaterial color={material.shell} metalness={0.72} roughness={0.24} /></mesh>
         <mesh position={[0, -0.34, 0.015]}><sphereGeometry args={[0.092, 24, 20]} /><meshStandardMaterial color={material.titanium} metalness={0.88} roughness={0.19} /></mesh>
@@ -181,7 +181,7 @@ function RobotModel({ mood }: { mood: RobotMood }) {
 
       {/* New premium helmet: pearl shell, curved panoramic visor and cheek armour */}
       <group ref={head} position={[0, 0.61, 0]}>
-        <mesh scale={[0.53, 0.45, 0.39]} castShadow><sphereGeometry args={[1, 64, 48]} /><meshStandardMaterial color={material.shell} metalness={0.66} roughness={0.19} /></mesh>
+        <mesh scale={[0.50, 0.44, 0.37]} castShadow><sphereGeometry args={[1, 64, 48]} /><meshStandardMaterial color={material.shell} metalness={0.66} roughness={0.19} /></mesh>
         <mesh position={[0, 0.29, 0.12]} rotation={[-0.2, 0, 0]} scale={[1, 0.75, 1]}><sphereGeometry args={[0.34, 40, 24, 0, Math.PI * 2, 0, Math.PI * 0.5]} /><meshStandardMaterial color="#f8fbfc" metalness={0.58} roughness={0.18} /></mesh>
         <mesh position={[-0.36, -0.2, 0.245]} rotation={[0, -0.2, -0.15]} scale={[1, 1.2, 0.8]}><sphereGeometry args={[0.14, 32, 24]} /><meshStandardMaterial color={material.pearl} metalness={0.82} roughness={0.2} /></mesh>
         <mesh position={[0.36, -0.2, 0.245]} rotation={[0, 0.2, 0.15]} scale={[1, 1.2, 0.8]}><sphereGeometry args={[0.14, 32, 24]} /><meshStandardMaterial color={material.pearl} metalness={0.82} roughness={0.2} /></mesh>
