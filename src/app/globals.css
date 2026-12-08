@@ -312,3 +312,13 @@ main :is(a, button):focus-visible {
     animation: none !important;
   }
 }
+
+
+/* LUMI launcher: suppress browser focus/tap rectangles while keeping its own pill styling. */
+.lumi-launcher,
+.lumi-launcher:focus,
+.lumi-launcher:focus-visible,
+.lumi-launcher:active {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
