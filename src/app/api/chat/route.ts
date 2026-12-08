@@ -13,15 +13,34 @@ function terms(value: string) {
   return value.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
 }
 function score(question: string, faq: FAQ) {
-  const query = new Set(terms(question));
-  const q = new Set(terms(faq.question + ' ' + faq.answer.slice(0, 260)));
-  if (!query.size) return 0;
+  const queryTerms = terms(question);
+  const faqTerms = new Set(terms(faq.question + ' ' + faq.answer));
+  if (!queryTerms.length) return 0;
+  const query = new Set(queryTerms);
   let overlap = 0;
-  for (const term of query) if (q.has(term)) overlap++;
-  return overlap / Math.sqrt(query.size * Math.max(q.size, 1));
+  for (const term of query) if (faqTerms.has(term)) overlap++;
+  const coverage = overlap / query.size;
+  const phrase = question.toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+  const faqQuestion = faq.question.toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+  const phraseBonus = phrase && faqQuestion.includes(phrase) ? 1 : 0;
+  return coverage + phraseBonus;
+}
+function resolveDirectFAQ(question: string): FAQ | undefined {
+  const q = question.toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+  if (/^(hi|hello|hey|good morning|good afternoon|good evening|hai)$/.test(q)) return undefined;
+  if (/\\b(lumeanursing|lumea nursing|nursing brand)\\b/.test(q) && /\\b(what|whats|explain|about|tell|describe)\\b/.test(q)) return faqs.find(f => f.id === 48);
+  if (/\\b(lumeacyber|lumea cyber)\\b/.test(q) && /\\b(what|whats|explain|about|tell|describe)\\b/.test(q)) return faqs.find(f => f.id === 16);
+  if (/\\b(lumeaskill|lumea skill)\\b/.test(q) && /\\b(what|whats|explain|about|tell|describe)\\b/.test(q)) return faqs.find(f => f.id === 72);
+  if (/\\b(lumeago|lumea go)\\b/.test(q) && /\\b(what|whats|explain|about|tell|describe)\\b/.test(q)) return faqs.find(f => f.id === 94);
+  if (/\\b(contact|contact details|phone|email|reach|call|whatsapp)\\b/.test(q) && !/\\b(lumeanursing|lumeacyber|lumeaskill|lumeago)\\b/.test(q)) return faqs.find(f => f.id === 12);
+  if (/\\b(where|location|located|address)\\b/.test(q)) return faqs.find(f => f.id === 11);
+  if (/\\b(lumea group|about lumea|what is lumea)\\b/.test(q)) return faqs.find(f => f.id === 1);
+  if (/\\b(certificate|certificates|certification|certified|accreditation)\\b/.test(q) && /\\b(nursing|lumeanursing)\\b/.test(q)) return faqs.find(f => f.id === 62);
+  if (/\\b(certificate|certificates|certification|certified)\\b/.test(q) && /\\b(cyber|cybersecurity|lumeacyber)\\b/.test(q)) return faqs.find(f => f.id === 47);
+  return undefined;
 }
 function safeNavigation(items: FAQ['navigation']) {
-  return (items || []).filter((item) => {
+  return (items || []).map((item) => ({ ...item, url: item.url.startsWith('/') ? 'https://www.lumeagroup.in' + item.url : item.url })).filter((item) => {
     try { const url = new URL(item.url); return url.protocol === 'https:' && (url.hostname === 'www.lumeagroup.in' || url.hostname === 'lumeagroup.in' || url.hostname === 'www.google.com' || url.hostname === 'wa.me'); }
     catch { return false; }
   });
@@ -49,11 +68,25 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ answer: refusals[language], navigation: contactLink, source: 'safety' });
     }
 
+    const greeting = /^(hi|hello|hey|good morning|good afternoon|good evening|hai)[!. ]*$/i.test(question);
+    if (greeting) {
+      const greetings: Record<Language,string> = {
+        en: 'Hello! I am LUMI, the LUMEA Group assistant. How can I help you today?',
+        ml: 'നമസ്കാരം! ഞാൻ LUMEA Group അസിസ്റ്റന്റായ LUMI ആണ്. ഇന്ന് എങ്ങനെ സഹായിക്കാം?',
+        hi: 'नमस्ते! मैं LUMEA Group का सहायक LUMI हूँ। आज मैं आपकी कैसे मदद कर सकता हूँ?',
+        kn: 'ನಮಸ್ಕಾರ! ನಾನು LUMEA Group ಸಹಾಯಕ LUMI. ಇಂದು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?',
+        ta: 'வணக்கம்! நான் LUMEA Group உதவியாளர் LUMI. இன்று உங்களுக்கு எப்படி உதவலாம்?',
+        te: 'నమస్కారం! నేను LUMEA Group సహాయకుడు LUMI. ఈరోజు మీకు ఎలా సహాయపడగలను?',
+      };
+      return NextResponse.json({ answer: greetings[language], navigation: [{ label: 'Explore all brands', url: 'https://www.lumeagroup.in/brands' }], source: 'greeting' });
+    }
+    const direct = resolveDirectFAQ(question);
     const ranked = faqs.map((faq) => ({ faq, score: score(question, faq) })).sort((a,b) => b.score - a.score);
-    const best = ranked[0];
+    const best = direct || ranked[0]?.faq;
+    const bestScore = direct ? 1 : (ranked[0]?.score || 0);
     const fallback = faqs.find((faq) => faq.id === 130) || faqs.find((faq) => /contact/i.test(faq.question));
-    const hasMatch = !!best && best.score >= 0.12;
-    const source = hasMatch ? best.faq : fallback;
+    const hasMatch = !!best && (direct !== undefined || bestScore >= 0.35);
+    const source = hasMatch ? best : fallback;
     if (!source) {
       const unknown: Record<Language,string> = {
         en: "I don't have a verified answer for that yet. Please contact the LUMEA team and they can help you.",
