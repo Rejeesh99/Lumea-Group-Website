@@ -55,7 +55,18 @@ export async function POST(request: NextRequest) {
     const fallback = faqs.find((faq) => faq.id === 130) || faqs.find((faq) => /contact/i.test(faq.question));
     const hasMatch = !!best && best.score >= 0.12;
     const source = hasMatch ? best.faq : fallback;
-    const navigation = safeNavigation(source?.navigation);
+    if (!source) {
+      const unknown: Record<Language,string> = {
+        en: "I don't have a verified answer for that yet. Please contact the LUMEA team and they can help you.",
+        ml: 'ഇതിന് സ്ഥിരീകരിച്ച മറുപടി ഇപ്പോൾ ലഭ്യമല്ല. കൂടുതൽ സഹായത്തിനായി LUMEA ടീമുമായി ബന്ധപ്പെടുക.',
+        hi: 'इस प्रश्न का सत्यापित उत्तर अभी मेरे पास नहीं है। कृपया LUMEA टीम से संपर्क करें।',
+        kn: 'ಈ ಪ್ರಶ್ನೆಗೆ ಪರಿಶೀಲಿಸಿದ ಉತ್ತರ ನನ್ನ ಬಳಿ ಈಗಿಲ್ಲ. ದಯವಿಟ್ಟು LUMEA ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+        ta: 'இந்தக் கேள்விக்கான சரிபார்க்கப்பட்ட பதில் தற்போது என்னிடம் இல்லை. LUMEA குழுவைத் தொடர்புகொள்ளுங்கள்.',
+        te: 'ఈ ప్రశ్నకు ధృవీకరించిన సమాధానం ప్రస్తుతం నా వద్ద లేదు. దయచేసి LUMEA బృందాన్ని సంప్రదించండి.',
+      };
+      return NextResponse.json({ answer: unknown[language], navigation: contactLink, source: 'fallback' });
+    }
+    const navigation = safeNavigation(source.navigation);
     if (source?.id === 11) navigation.push({ label: 'Google Maps location', url: 'https://www.google.com/maps/search/?api=1&query=SRB+Elevates+Private+Limited%2C+Kochi%2C+Kerala%2C+India' });
     if (!hasMatch) {
       const unknown: Record<Language,string> = {
