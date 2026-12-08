@@ -58,13 +58,13 @@ export const BRANDS: Record<string, BrandData> = {
     fullName: 'LumeaCyber — Cybersecurity, AI & Data Science',
     category: 'Cybersecurity, AI & Data Science',
     kicker: 'Flagship Brand',
-    tagline: 'Clearer security. Smarter use of technology.',
+    tagline: 'Protect Your Digital World',
     officialTagline: 'Protect Your Digital World',
     logoUrl: '/logos/lumea-cyber-crop.png',
     logoWhiteUrl: '/logos/lumea-cyber-white.png',
     markUrl: '/logos/lumea-cyber-mark.png',
-    headline: 'Understand your digital risks. Make technology work smarter.',
-    lede: 'LumeaCyber helps organisations understand their security exposure, apply artificial intelligence and data responsibly, and build practical cybersecurity skills through hands-on learning.',
+    headline: 'Securing Today. Empowering Tomorrow.'
+    lede: 'We deliver Cybersecurity, AI and data-science solutions for defence, fintech and enterprises. Building future-ready professionals through hands-on learning and real-world projects.'
     accentColor: '#00AEEF',
     glowColor: 'rgba(0, 174, 239, 0.25)',
     isFlagship: true,
@@ -173,13 +173,13 @@ export const BRANDS: Record<string, BrandData> = {
     fullName: 'LumeaNursing — Nursing Education Technology',
     category: 'Nursing Education Technology',
     kicker: 'Healthcare Technology',
-    tagline: 'Care powered by technology. Learning anchored in humanity.',
+    tagline: 'Empowering those who care',
     officialTagline: 'Empowering those who care',
     logoUrl: '/logos/lumea-nursing-crop.png',
     logoWhiteUrl: '/logos/lumea-nursing-white.png',
     markUrl: '/logos/lumea-nursing-mark.png',
-    headline: 'Better nursing education, built with care and supported by technology.',
-    lede: 'Empowering nursing colleges, educators, practising clinicians, and ambitious nursing students with modern digital pedagogical tools, clinical skill support, and structured professional development.',
+    headline: 'Next-Gen Nursing Ecosystem'
+    lede: 'To transform nursing education and to support nurses through learning, AI features and VR simulations, skill development and career growth that prepare confident, competent nurses for global healthcare.'
     accentColor: '#2DD4BF',
     glowColor: 'rgba(45, 212, 191, 0.25)',
     isFlagship: false,
@@ -277,8 +277,8 @@ export const BRANDS: Record<string, BrandData> = {
     logoUrl: '/logos/lumea-skill-crop.png',
     logoWhiteUrl: '/logos/lumea-skill-white.png',
     markUrl: '/logos/lumea-skill-mark.png',
-    headline: 'Skills and languages that open the next door.',
-    lede: 'Comprehensive linguistic mastery, structured examination preparation, and practical digital skills engineered to bridge the talent divide between ambition and global career opportunities.',
+    headline: 'Learn Skills Today. Empower Tomorrow.'
+    lede: 'A core web and mobile skill learning platform (app) offering skill learning, language learning and exam preparation for German, IELTS and OET. We offer psychometric assessments for career guidance.'
     accentColor: '#FF2E88',
     glowColor: 'rgba(255, 46, 136, 0.25)',
     isFlagship: false,
@@ -380,8 +380,8 @@ export const BRANDS: Record<string, BrandData> = {
     logoUrl: '/logos/lumea-go-crop.png',
     logoWhiteUrl: '/logos/lumea-go-white.png',
     markUrl: '/logos/lumea-go-mark.png',
-    headline: 'Study abroad with clearer information and better preparation.',
-    lede: 'Ethical, transparent, and structured international education counselling helping students and families navigate overseas university selection, applications, and pre-departure readiness.',
+    headline: 'Your Gateway to Global Education'
+    lede: 'A technology-enabled study-abroad guidance platform for the UK, Scotland, Georgia and more, backed by expert counsellors.'
     accentColor: '#F59E0B',
     glowColor: 'rgba(245, 158, 11, 0.25)',
     isFlagship: false,
