@@ -300,8 +300,8 @@ export function LumeaChatbot() {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <div
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
-                    style={{ color: currentAssistant.accent, backgroundColor: currentAssistant.softAccent, borderColor: currentAssistant.accent + '55' }}
+                    className="flex h-12 w-12 shrink-0 items-center justify-center bg-transparent"
+                    style={{ color: currentAssistant.accent }}
                   >
                     {assistantId === 'lumi' ? <LumiRobot compact /> : <AssistantIcon className="h-6 w-6" />}
                   </div>
