@@ -9,34 +9,48 @@ type Language = 'en' | 'ml' | 'hi' | 'kn' | 'ta' | 'te';
 const faqs: FAQ[] = LUMEA_FAQS;
 
 const stopWords = new Set(['what','is','the','a','an','and','or','to','of','for','in','on','does','do','how','can','i','we','you','your','me','about','tell','please','with','are','be','at','from','it','this','that']);
+function normalize(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
 function terms(value: string) {
-  return value.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
+  return normalize(value).split(/\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
 }
 function score(question: string, faq: FAQ) {
-  const queryTerms = terms(question);
-  const faqTerms = new Set(terms(faq.question + ' ' + faq.answer));
-  if (!queryTerms.length) return 0;
-  const query = new Set(queryTerms);
+  const query = new Set(terms(question));
+  const faqTerms = new Set(terms(faq.question));
+  if (!query.size) return 0;
   let overlap = 0;
   for (const term of query) if (faqTerms.has(term)) overlap++;
-  const coverage = overlap / query.size;
-  const phrase = question.toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
-  const faqQuestion = faq.question.toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
-  const phraseBonus = phrase && faqQuestion.includes(phrase) ? 1 : 0;
-  return coverage + phraseBonus;
+  return overlap / query.size;
 }
 function resolveDirectFAQ(question: string): FAQ | undefined {
-  const q = question.toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
-  if (/^(hi|hello|hey|good morning|good afternoon|good evening|hai)$/.test(q)) return undefined;
-  if (/\\b(lumeanursing|lumea nursing|nursing brand)\\b/.test(q) && /\\b(what|whats|explain|about|tell|describe)\\b/.test(q)) return faqs.find(f => f.id === 48);
-  if (/\\b(lumeacyber|lumea cyber)\\b/.test(q) && /\\b(what|whats|explain|about|tell|describe)\\b/.test(q)) return faqs.find(f => f.id === 16);
-  if (/\\b(lumeaskill|lumea skill)\\b/.test(q) && /\\b(what|whats|explain|about|tell|describe)\\b/.test(q)) return faqs.find(f => f.id === 72);
-  if (/\\b(lumeago|lumea go)\\b/.test(q) && /\\b(what|whats|explain|about|tell|describe)\\b/.test(q)) return faqs.find(f => f.id === 94);
-  if (/\\b(contact|contact details|phone|email|reach|call|whatsapp)\\b/.test(q) && !/\\b(lumeanursing|lumeacyber|lumeaskill|lumeago)\\b/.test(q)) return faqs.find(f => f.id === 12);
-  if (/\\b(where|location|located|address)\\b/.test(q)) return faqs.find(f => f.id === 11);
-  if (/\\b(lumea group|about lumea|what is lumea)\\b/.test(q)) return faqs.find(f => f.id === 1);
-  if (/\\b(certificate|certificates|certification|certified|accreditation)\\b/.test(q) && /\\b(nursing|lumeanursing)\\b/.test(q)) return faqs.find(f => f.id === 62);
-  if (/\\b(certificate|certificates|certification|certified)\\b/.test(q) && /\\b(cyber|cybersecurity|lumeacyber)\\b/.test(q)) return faqs.find(f => f.id === 47);
+  const q = normalize(question);
+  const has = (...phrases: string[]) => phrases.some((phrase) => q.includes(phrase));
+  if (has('cybersecurity') && !has('lumeacyber','lumea cyber')) return faqs.find(f => f.id === 18);
+  if (has('lumeacyber','lumea cyber')) {
+    if (has('certificate','certificates','certification')) return faqs.find(f => f.id === 47);
+    if (has('what does','details','services','offer','do')) return faqs.find(f => f.id === 17);
+    return faqs.find(f => f.id === 16);
+  }
+  if (has('lumeanursing','lumea nursing')) {
+    if (has('certificate','certificates','certification','accreditation')) return faqs.find(f => f.id === 62);
+    if (has('what does','details','focus','offer','do')) return faqs.find(f => f.id === 49);
+    return faqs.find(f => f.id === 48);
+  }
+  if (has('lumeaskill','lumea skill')) {
+    if (has('what does','details','services','offer','do')) return faqs.find(f => f.id === 69);
+    return faqs.find(f => f.id === 68);
+  }
+  if (has('lumeago','lumea go')) {
+    if (has('country','countries','where','destination')) return faqs.find(f => f.id === 95);
+    if (has('what does','details','services','offer','do','study abroad','studyabroad')) return faqs.find(f => f.id === 93);
+    return faqs.find(f => f.id === 92);
+  }
+  if (has('study abroad','studyabroad','international education')) return faqs.find(f => f.id === 93);
+  if (has('contact','contact details','phone','email','reach','call','whatsapp')) return faqs.find(f => f.id === 125);
+  if (has('where is','location','located','address')) return faqs.find(f => f.id === 11);
+  if (has('what is cybersecurity')) return faqs.find(f => f.id === 18);
+  if (has('lumea group','about lumea','what is lumea')) return faqs.find(f => f.id === 1);
   return undefined;
 }
 function safeNavigation(items: FAQ['navigation']) {
@@ -85,7 +99,7 @@ export async function POST(request: NextRequest) {
     const best = direct || ranked[0]?.faq;
     const bestScore = direct ? 1 : (ranked[0]?.score || 0);
     const fallback = faqs.find((faq) => faq.id === 130) || faqs.find((faq) => /contact/i.test(faq.question));
-    const hasMatch = !!best && (direct !== undefined || bestScore >= 0.35);
+    const hasMatch = !!best && (direct !== undefined || bestScore >= 0.6);
     const source = hasMatch ? best : fallback;
     if (!source) {
       const unknown: Record<Language,string> = {
