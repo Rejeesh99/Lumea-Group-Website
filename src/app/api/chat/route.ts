@@ -84,7 +84,7 @@ async function translateWithGemini(text: string, languageName: string, apiKey: s
     return translated || null;
   } catch { return null; }
 }
-\nexport async function POST(request: NextRequest) {
+export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const question = typeof body.question === 'string' ? body.question.trim().slice(0, 1200) : '';
