@@ -375,7 +375,7 @@ export function LumeaChatbot() {
               {messages.length === 0 ? (
                 <div className="space-y-4">
                   <div className="flex justify-center pt-1">
-                    <div className="relative flex h-[112px] w-[112px] items-center justify-center">
+                    <div className="relative flex h-[220px] w-full max-w-[220px] items-center justify-center">
                       <motion.span
                         aria-hidden="true"
                         className="absolute bottom-2 h-2.5 w-14 rounded-full bg-[#45DCCB]/25 blur-md"
