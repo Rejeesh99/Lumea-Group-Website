@@ -30,7 +30,7 @@ export default function LumeaNursingPage() {
             <img
               src={brand.logoWhiteUrl}
               alt="LumeaNursing"
-              className="h-14 sm:h-16 w-auto mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(45,212,191,0.35)]"
+              className="h-16 sm:h-20 w-auto rounded-lg bg-white px-3 py-2 object-contain filter drop-shadow-[0_0_25px_rgba(45,212,191,0.35)]"
             />
           </div>
 
