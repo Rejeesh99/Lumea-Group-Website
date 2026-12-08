@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { gunzipSync } from 'node:zlib';
-import { LUMEA_FAQ_GZIP_BASE64 } from '@/data/lumea-faq-data';
+import { LUMEA_FAQS } from '@/data/lumea-faq-data';
 
 export const runtime = 'nodejs';
 
 type FAQ = { id: number; question: string; answer: string; navigation?: { label: string; url: string }[] };
 type Language = 'en' | 'ml' | 'hi' | 'kn' | 'ta' | 'te';
 
-const faqs: FAQ[] = JSON.parse(gunzipSync(Buffer.from(LUMEA_FAQ_GZIP_BASE64, 'base64')).toString('utf8'));
+const faqs: FAQ[] = LUMEA_FAQS;
 
 const stopWords = new Set(['what','is','the','a','an','and','or','to','of','for','in','on','does','do','how','can','i','we','you','your','me','about','tell','please','with','are','be','at','from','it','this','that']);
 function terms(value: string) {
