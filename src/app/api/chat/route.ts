@@ -75,7 +75,7 @@ async function translateWithGemini(text: string, languageName: string, apiKey: s
   try {
     const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(apiKey), {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: instruction + '\\n\\nText:\\n' + text }] }], generationConfig: { temperature: 0, maxOutputTokens: 300 } }),
+      body: JSON.stringify({ contents: [{ parts: [{ text: instruction + '\n\nText:\n' + text }] }], generationConfig: { temperature: 0, maxOutputTokens: 300 } }),
       signal: AbortSignal.timeout(12000),
     });
     if (!response.ok) return null;
@@ -139,8 +139,8 @@ export async function POST(request: NextRequest) {
     }
     const direct = resolveDirectFAQ(matchingQuestion);
     const normalizedQuestion = normalize(matchingQuestion);
-    const certificateOnly = /\\b(certificate|certificates|certification|certified)\\b/.test(normalizedQuestion) &&
-      !/\\b(lumeanursing|nursing|lumeacyber|cybersecurity|cyber|lumeaskill|skill|lumeago|study)\\b/.test(normalizedQuestion);
+    const certificateOnly = /\b(certificate|certificates|certification|certified)\b/.test(normalizedQuestion) &&
+      !/\b(lumeanursing|nursing|lumeacyber|cybersecurity|cyber|lumeaskill|skill|lumeago|study)\b/.test(normalizedQuestion);
     if (certificateOnly) {
       const clarification: Record<Language,string> = {
         en: 'Certificate availability depends on the specific LUMEA brand and programme. Which brand or programme are you asking about?',
@@ -185,7 +185,15 @@ export async function POST(request: NextRequest) {
 
     if (!apiKey) {
       if (language === 'en') return NextResponse.json({ answer: source.answer, navigation, source: 'knowledge-base' });
-      return NextResponse.json({ answer: 'Translation is temporarily unavailable. Please try again later or contact LUMEA.', navigation: contactLink, source: 'translation-unavailable' });
+      const unavailable: Record<Language,string> = {
+        en: "I don't have a verified answer for that yet. Please contact the LUMEA team and they can help you.",
+        ml: 'വിവർത്തന സൗകര്യം താൽക്കാലികമായി ലഭ്യമല്ല. ദയവായി പിന്നീട് ശ്രമിക്കുക അല്ലെങ്കിൽ LUMEA ടീമുമായി ബന്ധപ്പെടുക.',
+        hi: 'अनुवाद सेवा अस्थायी रूप से उपलब्ध नहीं है। कृपया बाद में प्रयास करें या LUMEA टीम से संपर्क करें।',
+        kn: 'ಅನುವಾದ ಸೇವೆ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ LUMEA ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+        ta: 'மொழிபெயர்ப்பு சேவை தற்காலிகமாக கிடைக்கவில்லை. பின்னர் முயற்சிக்கவும் அல்லது LUMEA குழுவைத் தொடர்புகொள்ளவும்.',
+        te: 'అనువాద సేవ తాత్కాలికంగా అందుబాటులో లేదు. దయచేసి తర్వాత ప్రయత్నించండి లేదా LUMEA బృందాన్ని సంప్రదించండి.',
+      };
+      return NextResponse.json({ answer: unavailable[language], navigation: contactLink, source: 'translation-unavailable' });
     }
     if (language !== 'en') {
       const translatedAnswer = await translateWithGemini(source.answer, languageNames[language], apiKey, model, 'fromEnglish');
