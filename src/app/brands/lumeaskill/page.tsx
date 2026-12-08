@@ -30,17 +30,17 @@ export default function LumeaSkillPage() {
             <img
               src={brand.logoWhiteUrl}
               alt="LumeaSkill"
-              className="h-14 sm:h-16 w-auto mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(255,46,136,0.35)]"
+              className="h-16 sm:h-20 w-auto mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(255,46,136,0.35)]"
             />
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-display">
-            Skills and languages<br />
-            <span className="text-rose">that open the next door.</span>
+            Learn Skills Today<br />
+            <span className="text-rose">Empower Tomorrow</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            {brand.lede}
+            <span className="block text-lg font-bold text-white">Language isn’t a limit.</span>{brand.lede}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
