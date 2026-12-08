@@ -47,6 +47,13 @@ function resolveDirectFAQ(question: string): FAQ | undefined {
     return faqs.find(f => f.id === 92);
   }
   if (has('study abroad','studyabroad','international education')) return faqs.find(f => f.id === 93);
+  if (has('career','careers','job','jobs','vacancy','vacancies','employment','hiring','opening','openings')) {
+    if (has('apply','application','vacancy','vacancies','job')) return faqs.find(f => f.id === 120);
+    return faqs.find(f => f.id === 14);
+  }
+  if (has('certificate','certificates','certification','certified')) {
+    return undefined;
+  }
   if (has('contact','contact details','phone','email','reach','call','whatsapp')) return faqs.find(f => f.id === 125);
   if (has('where is','location','located','address')) return faqs.find(f => f.id === 11);
   if (has('what is cybersecurity')) return faqs.find(f => f.id === 18);
@@ -95,6 +102,20 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ answer: greetings[language], navigation: [{ label: 'Explore all brands', url: 'https://www.lumeagroup.in/brands' }], source: 'greeting' });
     }
     const direct = resolveDirectFAQ(question);
+    const normalizedQuestion = normalize(question);
+    const certificateOnly = /\\b(certificate|certificates|certification|certified)\\b/.test(normalizedQuestion) &&
+      !/\\b(lumeanursing|nursing|lumeacyber|cybersecurity|cyber|lumeaskill|skill|lumeago|study)\\b/.test(normalizedQuestion);
+    if (certificateOnly) {
+      const clarification: Record<Language,string> = {
+        en: 'Certificate availability depends on the specific LUMEA brand and programme. Which brand or programme are you asking about?',
+        ml: 'സർട്ടിഫിക്കറ്റ് ലഭ്യത LUMEA ബ്രാൻഡിനെയും പ്രോഗ്രാമിനെയും ആശ്രയിച്ചിരിക്കുന്നു. ഏത് ബ്രാൻഡിനെയോ പ്രോഗ്രാമിനെയോ കുറിച്ചാണ് ചോദിക്കുന്നത്?',
+        hi: 'प्रमाणपत्र की उपलब्धता संबंधित LUMEA ब्रांड और कार्यक्रम पर निर्भर करती है। आप किस ब्रांड या कार्यक्रम के बारे में पूछ रहे हैं?',
+        kn: 'ಪ್ರಮಾಣಪತ್ರದ ಲಭ್ಯತೆ LUMEA ಬ್ರ್ಯಾಂಡ್ ಮತ್ತು ಕಾರ್ಯಕ್ರಮವನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ನೀವು ಯಾವ ಬ್ರ್ಯಾಂಡ್ ಅಥವಾ ಕಾರ್ಯಕ್ರಮದ ಬಗ್ಗೆ ಕೇಳುತ್ತಿದ್ದೀರಿ?',
+        ta: 'சான்றிதழ் கிடைப்பது LUMEA பிராண்ட் மற்றும் திட்டத்தைப் பொறுத்தது. எந்த பிராண்ட் அல்லது திட்டத்தைப் பற்றி கேட்கிறீர்கள்?',
+        te: 'సర్టిఫికేట్ లభ్యత LUMEA బ్రాండ్ మరియు ప్రోగ్రామ్‌పై ఆధారపడి ఉంటుంది. మీరు ఏ బ్రాండ్ లేదా ప్రోగ్రామ్ గురించి అడుగుతున్నారు?',
+      };
+      return NextResponse.json({ answer: clarification[language], navigation: [{ label: 'Explore all brands', url: 'https://www.lumeagroup.in/brands' }], source: 'clarification' });
+    }
     const ranked = faqs.map((faq) => ({ faq, score: score(question, faq) })).sort((a,b) => b.score - a.score);
     const best = direct || ranked[0]?.faq;
     const bestScore = direct ? 1 : (ranked[0]?.score || 0);
