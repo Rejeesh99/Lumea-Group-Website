@@ -10,7 +10,7 @@ const faqs: FAQ[] = LUMEA_FAQS;
 
 const stopWords = new Set(['what','is','the','a','an','and','or','to','of','for','in','on','does','do','how','can','i','we','you','your','me','about','tell','please','with','are','be','at','from','it','this','that']);
 function normalize(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return value.toLowerCase().replace(/\bend[\s-]+point\b/g, 'endpoint').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 function terms(value: string) {
   return normalize(value).split(/\s+/).filter((word) => word.length > 1 && !stopWords.has(word));
@@ -26,6 +26,7 @@ function score(question: string, faq: FAQ) {
 function resolveDirectFAQ(question: string): FAQ | undefined {
   const q = normalize(question);
   const has = (...phrases: string[]) => phrases.some((phrase) => q.includes(phrase));
+  if (has('endpoint', 'end point', 'endpoint protection', 'end point protection', 'device security', 'device protection')) return faqs.find(f => f.id === 36);
   if (has('cybersecurity') && !has('lumeacyber','lumea cyber')) return faqs.find(f => f.id === 18);
   if (has('lumeacyber','lumea cyber')) {
     if (has('certificate','certificates','certification')) return faqs.find(f => f.id === 47);
