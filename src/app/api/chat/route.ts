@@ -67,7 +67,24 @@ function safeNavigation(items: FAQ['navigation']) {
   });
 }
 
-export async function POST(request: NextRequest) {
+
+async function translateWithGemini(text: string, languageName: string, apiKey: string, model: string, mode: 'toEnglish' | 'fromEnglish'): Promise<string | null> {
+  const instruction = mode === 'toEnglish'
+    ? 'Translate the visitor question into clear English for FAQ matching. Return only the translation. Keep brand names such as LUMEACYBER, LUMEANURSING, LUMEASKILL, LUMEAGO and LUMEA unchanged.'
+    : 'Translate the approved answer into ' + languageName + '. Return only the translation. Preserve every fact, qualification, phone number, URL, brand name and meaning. Do not add, omit or infer information.';
+  try {
+    const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(apiKey), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: instruction + '\\n\\nText:\\n' + text }] }], generationConfig: { temperature: 0, maxOutputTokens: 300 } }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!response.ok) return null;
+    const result = await response.json();
+    const translated = result?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text || '').join('').trim();
+    return translated || null;
+  } catch { return null; }
+}
+\nexport async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const question = typeof body.question === 'string' ? body.question.trim().slice(0, 1200) : '';
@@ -101,8 +118,27 @@ export async function POST(request: NextRequest) {
       };
       return NextResponse.json({ answer: greetings[language], navigation: [{ label: 'Explore all brands', url: 'https://www.lumeagroup.in/brands' }], source: 'greeting' });
     }
-    const direct = resolveDirectFAQ(question);
-    const normalizedQuestion = normalize(question);
+    const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+    const languageNames: Record<Language,string> = { en:'English', ml:'Malayalam', hi:'Hindi', kn:'Kannada', ta:'Tamil', te:'Telugu' };
+    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
+    let matchingQuestion = question;
+    if (language !== 'en') {
+      const translatedQuestion = apiKey ? await translateWithGemini(question, 'English', apiKey, model, 'toEnglish') : null;
+      if (!translatedQuestion) {
+        const unavailable: Record<Language,string> = {
+          en: "I don't have a verified answer for that yet. Please contact the LUMEA team and they can help you.",
+          ml: 'ക്ഷമിക്കണം, ഈ ഭാഷയിലെ ചോദ്യം ഇപ്പോൾ ശരിയായി മനസ്സിലാക്കാൻ കഴിയുന്നില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ LUMEA ടീമുമായി ബന്ധപ്പെടുക.',
+          hi: 'क्षमा करें, मैं अभी इस भाषा में प्रश्न को ठीक से समझ नहीं पा रहा हूँ। कृपया दोबारा प्रयास करें या LUMEA टीम से संपर्क करें।',
+          kn: 'ಕ್ಷಮಿಸಿ, ಈ ಭಾಷೆಯಲ್ಲಿನ ಪ್ರಶ್ನೆಯನ್ನು ಈಗ ಸರಿಯಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ LUMEA ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ.',
+          ta: 'மன்னிக்கவும், இந்த மொழியில் உள்ள கேள்வியை இப்போது சரியாகப் புரிந்துகொள்ள முடியவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது LUMEA குழுவைத் தொடர்புகொள்ளவும்.',
+          te: 'క్షమించండి, ఈ భాషలోని ప్రశ్నను ప్రస్తుతం సరిగ్గా అర్థం చేసుకోలేకపోతున్నాను. దయచేసి మళ్లీ ప్రయత్నించండి లేదా LUMEA బృందాన్ని సంప్రదించండి.',
+        };
+        return NextResponse.json({ answer: unavailable[language], navigation: contactLink, source: 'translation-unavailable' });
+      }
+      matchingQuestion = translatedQuestion;
+    }
+    const direct = resolveDirectFAQ(matchingQuestion);
+    const normalizedQuestion = normalize(matchingQuestion);
     const certificateOnly = /\\b(certificate|certificates|certification|certified)\\b/.test(normalizedQuestion) &&
       !/\\b(lumeanursing|nursing|lumeacyber|cybersecurity|cyber|lumeaskill|skill|lumeago|study)\\b/.test(normalizedQuestion);
     if (certificateOnly) {
@@ -116,7 +152,7 @@ export async function POST(request: NextRequest) {
       };
       return NextResponse.json({ answer: clarification[language], navigation: [{ label: 'Explore all brands', url: 'https://www.lumeagroup.in/brands' }], source: 'clarification' });
     }
-    const ranked = faqs.map((faq) => ({ faq, score: score(question, faq) })).sort((a,b) => b.score - a.score);
+    const ranked = faqs.map((faq) => ({ faq, score: score(matchingQuestion, faq) })).sort((a,b) => b.score - a.score);
     const best = direct || ranked[0]?.faq;
     const bestScore = direct ? 1 : (ranked[0]?.score || 0);
     const fallback = faqs.find((faq) => faq.id === 130) || faqs.find((faq) => /contact/i.test(faq.question));
@@ -147,11 +183,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ answer: unknown[language], navigation: contactLink, source: 'fallback' });
     }
 
-    const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
-    if (!apiKey) return NextResponse.json({ answer: source.answer, navigation, source: 'knowledge-base' });
-
-    const languageNames: Record<Language,string> = { en:'English', ml:'Malayalam', hi:'Hindi', kn:'Kannada', ta:'Tamil', te:'Telugu' };
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
+    if (!apiKey) {
+      if (language === 'en') return NextResponse.json({ answer: source.answer, navigation, source: 'knowledge-base' });
+      return NextResponse.json({ answer: 'Translation is temporarily unavailable. Please try again later or contact LUMEA.', navigation: contactLink, source: 'translation-unavailable' });
+    }
+    if (language !== 'en') {
+      const translatedAnswer = await translateWithGemini(source.answer, languageNames[language], apiKey, model, 'fromEnglish');
+      if (!translatedAnswer) return NextResponse.json({ answer: 'Translation is temporarily unavailable. Please try again later or contact LUMEA.', navigation: contactLink, source: 'translation-unavailable' });
+      return NextResponse.json({ answer: translatedAnswer, navigation, source: 'translated-knowledge-base' });
+    }
     const prompt = [
       'You are LUMI, the official virtual information assistant for LUMEA Group.',
       'Answer only using the approved FAQ context below. Do not invent facts, prices, schedules, eligibility, vacancies, guarantees, or services.',
