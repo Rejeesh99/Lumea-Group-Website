@@ -274,7 +274,7 @@ export function LumeaChatbot() {
         aria-expanded={isOpen}
         className="lumi-launcher fixed bottom-5 right-5 z-[70] group flex items-center gap-2.5 rounded-full border border-white/15 bg-[#101923]/95 p-2 pr-4 text-white shadow-[0_10px_36px_rgba(0,0,0,.32),0_0_24px_rgba(0,174,239,.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#37DCCB]/50 hover:shadow-[0_14px_42px_rgba(0,174,239,.2)] focus:outline-none focus-visible:outline-none"
       >
-        <span className="relative flex h-14 w-14 shrink-0 items-center justify-center text-[#43C5F5]">
+        <span className="relative flex h-20 w-20 shrink-0 items-center justify-center text-[#43C5F5]">
           <span className="absolute bottom-1 h-1.5 w-8 rounded-full bg-[#45DCCB]/35 blur-md" />
           <motion.span animate={{ y: [0, -3, 0] }} transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }} className="relative z-10">
             <LumiRobot compact mood={robotMood} />
@@ -375,7 +375,7 @@ export function LumeaChatbot() {
               {messages.length === 0 ? (
                 <div className="space-y-4">
                   <div className="flex justify-center pt-1">
-                    <div className="relative flex h-[220px] w-full max-w-[220px] items-center justify-center">
+                    <div className="relative flex h-[270px] w-full max-w-[270px] items-center justify-center">
                       <motion.span
                         aria-hidden="true"
                         className="absolute bottom-2 h-2.5 w-14 rounded-full bg-[#45DCCB]/25 blur-md"
