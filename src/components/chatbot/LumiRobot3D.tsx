@@ -6,171 +6,166 @@ import * as THREE from 'three';
 
 type RobotMood = 'idle' | 'greeting' | 'listening' | 'thinking' | 'talking';
 
-const C = {
-  shell: '#edf4f8',
-  white: '#ffffff',
-  silver: '#9fb4c2',
-  joint: '#172b3a',
-  visor: '#020d19',
-  blue: '#12c9ff',
-  blueGlow: '#008dff',
-  rose: '#ff39bd',
-};
+const CYAN = '#08bfff';
+const BLUE = '#087cff';
 
-function LumeaRobot({ mood }: { mood: RobotMood }) {
+function MasterLumea({ mood }: { mood: RobotMood }) {
   const root = useRef<THREE.Group>(null);
   const head = useRef<THREE.Group>(null);
-  const eyes = useRef<THREE.Group>(null);
   const leftArm = useRef<THREE.Group>(null);
   const rightArm = useRef<THREE.Group>(null);
   const leftForearm = useRef<THREE.Group>(null);
   const rightForearm = useRef<THREE.Group>(null);
-  const mouth = useRef<THREE.Mesh>(null);
-  const eyeLeft = useRef<THREE.MeshBasicMaterial>(null);
-  const eyeRight = useRef<THREE.MeshBasicMaterial>(null);
-  const chestLight = useRef<THREE.MeshBasicMaterial>(null);
+  const eyes = useRef<THREE.Group>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const blink = useRef({ next: 2.5, start: -10 });
-  const phase = useRef(Math.random() * 6);
+  const eyeL = useRef<THREE.Mesh>(null);
+  const eyeR = useRef<THREE.Mesh>(null);
 
   useEffect(() => {
-    const move = (event: PointerEvent) => {
-      pointer.current.x = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
-      pointer.current.y = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+    const onMove = (e: PointerEvent) => {
+      pointer.current.x = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+      pointer.current.y = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
     };
-    window.addEventListener('pointermove', move, { passive: true });
-    return () => window.removeEventListener('pointermove', move);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
   useFrame(({ clock }, delta) => {
     const t = clock.elapsedTime;
-    const damp = (a: number, b: number, speed = 6) => THREE.MathUtils.damp(a, b, speed, delta);
+    const damp = (a: number, b: number, s = 5) => THREE.MathUtils.damp(a, b, s, delta);
     if (root.current) {
-      root.current.position.y = damp(root.current.position.y, Math.sin(t * 1.15 + phase.current) * 0.025, 2.4);
-      root.current.rotation.y = damp(root.current.rotation.y, pointer.current.x * 0.12, 2.5);
-      root.current.rotation.z = damp(root.current.rotation.z, Math.sin(t * 0.55 + phase.current) * 0.012, 2);
+      root.current.position.y = damp(root.current.position.y, Math.sin(t * 1.1) * 0.018, 2);
+      root.current.rotation.y = damp(root.current.rotation.y, pointer.current.x * 0.055, 2);
     }
     if (head.current) {
-      head.current.rotation.y = damp(head.current.rotation.y, THREE.MathUtils.clamp(pointer.current.x, -1, 1) * 0.2, 3);
-      head.current.rotation.x = damp(head.current.rotation.x, -pointer.current.y * 0.07 + (mood === 'talking' ? Math.sin(t * 4) * 0.018 : 0), 3);
-      head.current.rotation.z = damp(head.current.rotation.z, mood === 'thinking' ? 0.16 : mood === 'listening' ? -0.08 : 0, 3);
+      head.current.rotation.y = damp(head.current.rotation.y, pointer.current.x * 0.14, 3);
+      head.current.rotation.x = damp(head.current.rotation.x, -pointer.current.y * 0.06 + (mood === 'talking' ? Math.sin(t * 4) * 0.012 : 0), 3);
+      head.current.rotation.z = damp(head.current.rotation.z, mood === 'thinking' ? 0.1 : 0, 3);
     }
     if (eyes.current) {
-      eyes.current.position.x = damp(eyes.current.position.x, pointer.current.x * 0.035, 8);
-      eyes.current.position.y = damp(eyes.current.position.y, 0.015 - pointer.current.y * 0.02, 8);
       if (t > blink.current.next) {
         blink.current.start = t;
         blink.current.next = t + 2.8 + Math.random() * 3;
       }
       const age = t - blink.current.start;
-      const blinkScale = age >= 0 && age < 0.16 ? 0.08 + 0.92 * Math.abs(age / 0.16 * 2 - 1) : 1;
-      eyes.current.scale.y = damp(eyes.current.scale.y, blinkScale, 18);
+      const blinkY = age >= 0 && age < 0.14 ? 0.08 + 0.92 * Math.abs(age / 0.14 * 2 - 1) : 1;
+      eyes.current.scale.y = damp(eyes.current.scale.y, blinkY, 18);
+      eyes.current.position.x = damp(eyes.current.position.x, pointer.current.x * 0.012, 7);
     }
     const wave = mood === 'greeting';
-    const talk = mood === 'talking';
-    if (leftArm.current) leftArm.current.rotation.z = damp(leftArm.current.rotation.z, wave ? -1.0 + Math.sin(t * 8) * 0.24 : talk ? -0.24 + Math.sin(t * 4) * 0.08 : 0.06, 5);
-    if (rightArm.current) rightArm.current.rotation.z = damp(rightArm.current.rotation.z, mood === 'thinking' ? 0.55 : talk ? 0.28 + Math.sin(t * 4 + 1) * 0.08 : -0.06, 5);
-    if (leftForearm.current) leftForearm.current.rotation.z = damp(leftForearm.current.rotation.z, wave ? -0.35 + Math.sin(t * 8 + 0.5) * 0.14 : -0.04, 5);
-    if (rightForearm.current) rightForearm.current.rotation.z = damp(rightForearm.current.rotation.z, mood === 'thinking' ? -0.75 : talk ? -0.2 : 0.05, 5);
-
-    const glow = mood === 'thinking' ? '#b99aff' : mood === 'listening' ? '#48e8d5' : mood === 'greeting' ? '#8df3c1' : C.blue;
-    if (eyeLeft.current) eyeLeft.current.color.lerp(new THREE.Color(glow), 1 - Math.exp(-delta * 8));
-    if (eyeRight.current) eyeRight.current.color.lerp(new THREE.Color(glow), 1 - Math.exp(-delta * 8));
-    if (chestLight.current) {
-      chestLight.current.color.lerp(new THREE.Color(glow), 1 - Math.exp(-delta * 6));
-      chestLight.current.opacity = 0.8 + Math.sin(t * 2.5) * 0.18;
-    }
-    if (mouth.current) {
-      mouth.current.scale.y = damp(mouth.current.scale.y, talk ? 1 + Math.abs(Math.sin(t * 10)) * 2.5 : 1, 12);
-    }
+    if (leftArm.current) leftArm.current.rotation.z = damp(leftArm.current.rotation.z, wave ? -0.8 + Math.sin(t * 7) * 0.18 : mood === 'talking' ? -0.12 + Math.sin(t * 3) * 0.06 : 0.08, 4);
+    if (rightArm.current) rightArm.current.rotation.z = damp(rightArm.current.rotation.z, mood === 'thinking' ? 0.35 : mood === 'talking' ? 0.16 : -0.08, 4);
+    if (leftForearm.current) leftForearm.current.rotation.z = damp(leftForearm.current.rotation.z, wave ? -0.3 + Math.sin(t * 7 + 0.4) * 0.12 : -0.04, 4);
+    if (rightForearm.current) rightForearm.current.rotation.z = damp(rightForearm.current.rotation.z, mood === 'thinking' ? -0.45 : 0.04, 4);
   });
 
-  const shellMat = <meshStandardMaterial color="#e9edf0" metalness={0.58} roughness={0.24} />;
-  const armorMat = <meshStandardMaterial color="#f7f8f7" metalness={0.48} roughness={0.2} />;
-  const darkMat = <meshStandardMaterial color="#090e15" metalness={0.38} roughness={0.48} />;
-  const jointMat = <meshStandardMaterial color="#171e27" metalness={0.72} roughness={0.3} />;
-  const cyanMat = <meshBasicMaterial color={C.blue} toneMapped={false} />;
+  const shell = <meshStandardMaterial color="#eef3f7" metalness={0.68} roughness={0.22} />;
+  const brightShell = <meshStandardMaterial color="#ffffff" metalness={0.52} roughness={0.19} />;
+  const edge = <meshStandardMaterial color="#a9bdcc" metalness={0.78} roughness={0.24} />;
+  const dark = <meshStandardMaterial color="#080f1b" metalness={0.62} roughness={0.31} />;
+  const joint = <meshStandardMaterial color="#182738" metalness={0.76} roughness={0.28} />;
+  const glow = <meshBasicMaterial color={CYAN} toneMapped={false} />;
+  const visor = <meshPhysicalMaterial color="#010713" metalness={0.48} roughness={0.08} clearcoat={1} clearcoatRoughness={0.025} />;
 
   return (
-    <group ref={root} scale={0.94}>
-      {/* Black flexible undersuit and narrow waist */}
-      <mesh position={[0, -0.22, 0]} scale={[0.205, 0.43, 0.13]}><capsuleGeometry args={[0.5, 1, 8, 16]} />{darkMat}</mesh>
-      <mesh position={[0, -0.51, 0]} scale={[0.22, 0.13, 0.15]}><sphereGeometry args={[1, 40, 28]} />{jointMat}</mesh>
-      <mesh position={[0, -0.12, 0.01]} scale={[0.29, 0.23, 0.17]}><sphereGeometry args={[1, 40, 28]} />{darkMat}</mesh>
+    <group ref={root} scale={0.94} position={[0, -0.04, 0]}>
+      {/* Compact waist and layered black mechanical abdomen */}
+      <mesh position={[0, -0.27, 0]} scale={[0.255, 0.38, 0.16]}><capsuleGeometry args={[0.5, 1, 8, 20]} />{dark}</mesh>
+      <mesh position={[0, -0.23, 0.125]} scale={[0.22, 0.25, 0.055]}><sphereGeometry args={[1, 40, 24]} />{joint}</mesh>
+      {[-1, 1].map(s => <mesh key={s} position={[s * 0.105, -0.28, 0.18]} rotation={[0, 0, s * -0.12]} scale={[0.105, 0.18, 0.035]}><sphereGeometry args={[1, 32, 20]} />{edge}</mesh>)}
+      <mesh position={[0, -0.49, 0.015]} scale={[0.27, 0.14, 0.17]}><sphereGeometry args={[1, 40, 24]} />{dark}</mesh>
+      <mesh position={[0, -0.53, 0.17]} scale={[0.19, 0.075, 0.035]}><sphereGeometry args={[1, 32, 20]} />{shell}</mesh>
 
-      {/* Sculpted white chest armour, separate shoulder plates */}
-      <mesh position={[0, 0.12, 0.105]} scale={[0.285, 0.22, 0.12]}><sphereGeometry args={[1, 48, 32]} />{armorMat}</mesh>
-      <mesh position={[0, 0.015, 0.205]} rotation={[0.08, 0, 0]}><boxGeometry args={[0.025, 0.12, 0.012]} />{cyanMat}</mesh>
-      <mesh position={[0, 0.34, 0]}><cylinderGeometry args={[0.075, 0.09, 0.17, 32]} />{jointMat}</mesh>
+      {/* Broad, sculpted chest cuirass and LUMEA emblem */}
+      <mesh position={[0, 0.075, 0.045]} scale={[0.37, 0.29, 0.19]}><sphereGeometry args={[1, 56, 36]} />{dark}</mesh>
+      <mesh position={[0, 0.115, 0.16]} scale={[0.34, 0.245, 0.115]}><sphereGeometry args={[1, 56, 36]} />{brightShell}</mesh>
+      <mesh position={[0, 0.11, 0.267]} scale={[0.29, 0.195, 0.018]}><sphereGeometry args={[1, 48, 28]} /><meshBasicMaterial color="#eaf8ff" toneMapped={false} /></mesh>
+      {/* Three flowing blue petals evoke the LUMEA mark */}
+      <mesh position={[-0.035, 0.105, 0.292]} rotation={[0, 0, 0.28]} scale={[0.085, 0.12, 0.012]}><sphereGeometry args={[1, 32, 24]} /><meshBasicMaterial color="#087dce" toneMapped={false} /></mesh>
+      <mesh position={[0.045, 0.105, 0.294]} rotation={[0, 0, -0.38]} scale={[0.075, 0.115, 0.012]}><sphereGeometry args={[1, 32, 24]} /><meshBasicMaterial color="#19c9ff" toneMapped={false} /></mesh>
+      <mesh position={[0.005, 0.035, 0.296]} rotation={[0, 0, 0.12]} scale={[0.06, 0.085, 0.012]}><sphereGeometry args={[1, 32, 24]} /><meshBasicMaterial color="#36a9f5" toneMapped={false} /></mesh>
 
-      {/* Pelvis armour and articulated slim legs */}
-      <mesh position={[0, -0.54, 0.025]} scale={[0.245, 0.16, 0.17]}><sphereGeometry args={[1, 40, 28]} />{armorMat}</mesh>
-      {[-1, 1].map((s) => (
-        <group key={s} position={[s * 0.135, -0.64, 0]}>
-          <mesh position={[0, -0.13, 0]}><capsuleGeometry args={[0.075, 0.22, 8, 16]} />{darkMat}</mesh>
-          <mesh position={[0, -0.12, 0.035]} scale={[0.09, 0.17, 0.105]}><sphereGeometry args={[1, 32, 24]} />{shellMat}</mesh>
-          <mesh position={[0, -0.34, 0]}><sphereGeometry args={[0.065, 24, 18]} />{jointMat}</mesh>
-          <mesh position={[0, -0.54, 0]}><capsuleGeometry args={[0.075, 0.29, 8, 16]} />{darkMat}</mesh>
-          <mesh position={[0, -0.53, 0.035]} scale={[0.09, 0.21, 0.09]}><sphereGeometry args={[1, 32, 24]} />{shellMat}</mesh>
-          <mesh position={[0, -0.54, 0.126]}><boxGeometry args={[0.018, 0.23, 0.009]} />{cyanMat}</mesh>
-          <mesh position={[0, -0.82, 0.055]}><boxGeometry args={[0.16, 0.09, 0.26]} />{armorMat}</mesh>
-          <mesh position={[0, -0.855, 0.14]}><boxGeometry args={[0.12, 0.012, 0.012]} />{jointMat}</mesh>
+      {/* Shoulder shells: wide, angular silhouette of the master robot */}
+      {([-1, 1] as const).map(s => (
+        <group key={s} position={[s * 0.355, 0.22, 0.015]} rotation={[0, 0, s * -0.13]}>
+          <mesh scale={[0.19, 0.17, 0.19]}><sphereGeometry args={[1, 40, 28]} />{dark}</mesh>
+          <mesh position={[0, 0.025, 0.045]} scale={[0.185, 0.13, 0.17]} rotation={[0, 0, s * 0.08]}><sphereGeometry args={[1, 40, 28]} />{brightShell}</mesh>
+          <mesh position={[s * 0.015, 0.105, 0.045]} rotation={[0, 0, s * -0.2]} scale={[0.16, 0.055, 0.11]}><sphereGeometry args={[1, 32, 20]} />{edge}</mesh>
+          <mesh position={[0, -0.17, 0]}><sphereGeometry args={[0.09, 32, 24]} />{joint}</mesh>
         </group>
       ))}
 
-      {/* Shoulder caps, black upper-arm links and white forearm guards */}
-      {([-1, 1] as const).map((s) => (
-        <group key={s} position={[s * 0.285, 0.17, 0]}>
-          <mesh scale={[0.13, 0.15, 0.14]}><sphereGeometry args={[1, 40, 28]} />{armorMat}</mesh>
-          <mesh position={[0, -0.19, 0]}><capsuleGeometry args={[0.073, 0.22, 8, 16]} />{darkMat}</mesh>
-          <mesh position={[0, -0.19, 0.045]} scale={[0.09, 0.14, 0.09]}><sphereGeometry args={[1, 32, 24]} />{shellMat}</mesh>
-          <mesh position={[0, -0.36, 0]}><sphereGeometry args={[0.066, 24, 18]} />{jointMat}</mesh>
-          <mesh position={[0, -0.51, 0]}><capsuleGeometry args={[0.066, 0.22, 8, 16]} />{darkMat}</mesh>
-          <mesh position={[0, -0.51, 0.045]} scale={[0.083, 0.17, 0.085]}><sphereGeometry args={[1, 32, 24]} />{armorMat}</mesh>
-          <mesh position={[0, -0.51, 0.13]}><boxGeometry args={[0.018, 0.2, 0.009]} />{cyanMat}</mesh>
-          <mesh position={[0, -0.68, 0.015]}><boxGeometry args={[0.12, 0.09, 0.12]} />{jointMat}</mesh>
-          <group position={[0, -0.73, 0.035]}>
-            <mesh><sphereGeometry args={[0.063, 24, 18]} />{jointMat}</mesh>
-            {[-1, 0, 1].map((f) => <mesh key={f} position={[f * 0.026, -0.045, 0.018]} rotation={[0, 0, f * -0.16]}><capsuleGeometry args={[0.012, 0.055, 4, 8]} />{darkMat}</mesh>)}
-          </group>
-        </group>
-      ))}
+      {/* Neck collar */}
+      <mesh position={[0, 0.39, 0.005]}><cylinderGeometry args={[0.105, 0.12, 0.18, 32]} />{dark}</mesh>
+      <mesh position={[0, 0.405, 0.025]}><torusGeometry args={[0.108, 0.018, 10, 40]} />{edge}</mesh>
+      <mesh position={[0, 0.405, 0.145]}><boxGeometry args={[0.12, 0.018, 0.018]} />{glow}</mesh>
 
-      {/* Neck and compact aerodynamic helmet */}
-      <mesh position={[0, 0.47, 0]}><cylinderGeometry args={[0.085, 0.095, 0.2, 32]} />{darkMat}</mesh>
-      <group ref={head} position={[0, 0.79, 0]}>
-        <mesh scale={[0.34, 0.39, 0.29]}><sphereGeometry args={[1, 64, 48]} />{armorMat}</mesh>
-        {/* Smooth black face shield with a single continuous cyan eye-line */}
-        <mesh position={[0, -0.005, 0.245]} scale={[0.91, 0.84, 0.34]}><sphereGeometry args={[0.32, 64, 48]} /><meshPhysicalMaterial color="#02060c" metalness={0.42} roughness={0.1} clearcoat={1} clearcoatRoughness={0.04} /></mesh>
-        <mesh position={[0, 0.005, 0.357]} scale={[0.84, 0.045, 0.018]}><sphereGeometry args={[0.31, 48, 24]} />{cyanMat}</mesh>
-        <mesh position={[0, 0.005, 0.365]} scale={[0.92, 0.012, 0.012]}><sphereGeometry args={[0.31, 48, 24]} /><meshBasicMaterial color="#9cf4ff" toneMapped={false} /></mesh>
-        {/* White helmet brow and lower jaw rim */}
-        <mesh position={[0, 0.265, 0.12]} scale={[0.29, 0.11, 0.2]}><sphereGeometry args={[1, 48, 28]} />{shellMat}</mesh>
-        <mesh position={[0, -0.29, 0.12]} scale={[0.27, 0.09, 0.19]}><sphereGeometry args={[1, 48, 28]} />{shellMat}</mesh>
-        {/* Circular white side modules */}
-        {[-1, 1].map((s) => (
-          <group key={s} position={[s * 0.325, -0.015, 0]}>
-            <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.105, 0.105, 0.075, 40]} />{armorMat}</mesh>
-            <mesh position={[s * 0.045, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.072, 0.072, 0.018, 40]} />{jointMat}</mesh>
-            <mesh position={[s * 0.057, 0, 0]} rotation={[0, 0, Math.PI / 2]}><torusGeometry args={[0.078, 0.008, 8, 40]} />{cyanMat}</mesh>
+      {/* Helmet: rounded white shell, dark panoramic visor and two distinct eyes */}
+      <group ref={head} position={[0, 0.77, 0]}>
+        <mesh scale={[0.345, 0.355, 0.285]}><sphereGeometry args={[1, 64, 48]} />{brightShell}</mesh>
+        <mesh position={[0, -0.015, 0.205]} scale={[0.315, 0.245, 0.105]}><sphereGeometry args={[1, 64, 40]} />{visor}</mesh>
+        <mesh position={[0, 0.198, 0.17]} rotation={[0.12, 0, 0]} scale={[0.28, 0.09, 0.15]}><sphereGeometry args={[1, 48, 28]} />{shell}</mesh>
+        <mesh position={[0, -0.232, 0.17]} scale={[0.245, 0.055, 0.11]}><sphereGeometry args={[1, 40, 24]} />{edge}</mesh>
+        <group ref={eyes}>
+          <mesh ref={eyeL} position={[-0.125, 0.015, 0.302]} rotation={[0, 0, 0.16]} scale={[0.078, 0.033, 0.014]}><sphereGeometry args={[1, 32, 24]} />{glow}</mesh>
+          <mesh ref={eyeR} position={[0.125, 0.015, 0.302]} rotation={[0, 0, -0.16]} scale={[0.078, 0.033, 0.014]}><sphereGeometry args={[1, 32, 24]} />{glow}</mesh>
+          <mesh position={[-0.125, 0.015, 0.314]} rotation={[0, 0, 0.16]} scale={[0.06, 0.012, 0.006]}><sphereGeometry args={[1, 24, 16]} /><meshBasicMaterial color="#d8fbff" toneMapped={false} /></mesh>
+          <mesh position={[0.125, 0.015, 0.314]} rotation={[0, 0, -0.16]} scale={[0.06, 0.012, 0.006]}><sphereGeometry args={[1, 24, 16]} /><meshBasicMaterial color="#d8fbff" toneMapped={false} /></mesh>
+        </group>
+        {/* Circular illuminated audio/temple modules */}
+        {([-1, 1] as const).map(s => (
+          <group key={s} position={[s * 0.326, -0.015, 0.005]}>
+            <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.112, 0.112, 0.095, 48]} />{dark}</mesh>
+            <mesh position={[s * 0.052, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.086, 0.086, 0.025, 48]} />{edge}</mesh>
+            <mesh position={[s * 0.068, 0, 0]} rotation={[0, 0, Math.PI / 2]}><torusGeometry args={[0.074, 0.012, 10, 48]} />{glow}</mesh>
+            <mesh position={[s * 0.083, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.046, 0.046, 0.01, 40]} />{joint}</mesh>
           </group>
         ))}
+        <mesh position={[0, 0.325, 0.035]} scale={[0.09, 0.025, 0.07]}><sphereGeometry args={[1, 32, 20]} />{edge}</mesh>
       </group>
+
+      {/* Articulated arms with white upper-arm and forearm armour */}
+      {([-1, 1] as const).map(s => (
+        <group key={s} position={[s * 0.47, 0.18, 0.005]}>
+          <group ref={s === -1 ? leftArm : rightArm}>
+            <mesh position={[s * 0.095, -0.13, 0]} rotation={[0, 0, s * -0.42]}><capsuleGeometry args={[0.082, 0.22, 8, 20]} />{dark}</mesh>
+            <mesh position={[s * 0.095, -0.13, 0.045]} rotation={[0, 0, s * -0.42]} scale={[1.12, 1.06, 0.9]}><capsuleGeometry args={[0.077, 0.22, 8, 20]} />{shell}</mesh>
+            <mesh position={[s * 0.19, -0.29, 0.015]}><sphereGeometry args={[0.075, 32, 24]} />{joint}</mesh>
+            <group ref={s === -1 ? leftForearm : rightForearm} position={[s * 0.19, -0.3, 0]}>
+              <mesh position={[s * 0.065, -0.14, 0]} rotation={[0, 0, s * -0.18]}><capsuleGeometry args={[0.073, 0.24, 8, 20]} />{dark}</mesh>
+              <mesh position={[s * 0.065, -0.14, 0.045]} rotation={[0, 0, s * -0.18]} scale={[1.12, 1.08, 0.9]}><capsuleGeometry args={[0.069, 0.24, 8, 20]} />{brightShell}</mesh>
+              <mesh position={[s * 0.065, -0.14, 0.115]} rotation={[0, 0, s * -0.18]}><boxGeometry args={[0.018, 0.22, 0.012]} />{glow}</mesh>
+              <mesh position={[s * 0.075, -0.31, 0.015]}><sphereGeometry args={[0.068, 28, 20]} />{joint}</mesh>
+              {/* Palm and individually articulated fingers */}
+              <group position={[s * 0.075, -0.37, 0.025]}>
+                <mesh scale={[0.09, 0.085, 0.045]}><sphereGeometry args={[1, 28, 20]} />{dark}</mesh>
+                {[-2, -1, 0, 1, 2].map((f) => (
+                  <group key={f} position={[f * 0.032, -0.075 + Math.abs(f) * 0.008, 0.018]} rotation={[0, 0, f * -0.12]}>
+                    <mesh><capsuleGeometry args={[0.014, f === 0 ? 0.09 : 0.065, 5, 10]} />{shell}</mesh>
+                    <mesh position={[0, -0.055, 0.002]}><sphereGeometry args={[0.016, 16, 12]} />{edge}</mesh>
+                  </group>
+                ))}
+              </group>
+            </group>
+          </group>
+        </group>
+      ))}
     </group>
   );
 }
 
 export default function LumiRobot3D({ mood = 'idle', compact = false }: { mood?: RobotMood; compact?: boolean }) {
   return (
-    <div className={compact ? 'h-12 w-12' : 'h-full w-full'} aria-label="Animated 3D LUMI robot" role="img">
-      <Canvas camera={{ position: [0, 0, 3.9], fov: 37 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
-        <hemisphereLight args={['#eafaff', '#142437', 1.1]} />
-        <ambientLight intensity={0.65} />
-        <directionalLight position={[3, 4, 5]} intensity={2} />
-        <directionalLight position={[-3, 1.5, -2]} intensity={1.2} color="#65cfff" />
-        <pointLight position={[-1.5, 0.5, 2]} intensity={0.6} color={C.blue} distance={5} />
-        <pointLight position={[1.5, -0.5, 1.5]} intensity={0.32} color={C.rose} distance={4} />
-        <LumeaRobot mood={mood} />
+    <div className={compact ? 'h-12 w-12' : 'h-full w-full'} aria-label="Animated LUMEA master robot" role="img">
+      <Canvas camera={{ position: [0, 0.12, 3.15], fov: 39 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
+        <hemisphereLight args={['#eaf8ff', '#101e32', 1.25]} />
+        <ambientLight intensity={0.62} />
+        <directionalLight position={[3, 4, 5]} intensity={2.15} />
+        <directionalLight position={[-3, 1.5, -2]} intensity={1.35} color="#56caff" />
+        <pointLight position={[-1.5, 0.5, 2]} intensity={0.65} color={CYAN} distance={5} />
+        <pointLight position={[1.5, -0.5, 1.5]} intensity={0.32} color="#ed35d5" distance={4} />
+        <MasterLumea mood={mood} />
       </Canvas>
     </div>
   );
