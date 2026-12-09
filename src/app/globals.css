@@ -8,7 +8,7 @@
   --color-graphite: #202630;
   --color-cerulean: #00AEEF;
   --color-rose: #FF2E88;
-  --color-silver: #A7ADB8;
+  --color-silver: #E2EAF2;
   --color-lightbg: #F5F7FA;
 }
 
@@ -19,7 +19,7 @@ html {
 
 body {
   background-color: #08090D;
-  color: #A7ADB8;
+  color: #E2EAF2;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   overflow-x: hidden;
   selection-background-color: #00AEEF;
@@ -312,3 +312,10 @@ main :is(a, button):focus-visible {
     animation: none !important;
   }
 }
+
+
+/* Final readability pass: improve supporting text contrast. */
+:root { --color-silver: #E2EAF2; }
+body { color: #E2EAF2; }
+main p, main li { color: #E2EAF2; }
+main small, main label { color: #D6E2ED; }
