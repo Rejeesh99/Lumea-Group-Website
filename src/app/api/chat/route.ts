@@ -57,6 +57,7 @@ function resolveDirectFAQ(question: string): FAQ | undefined {
   }
   if (has('contact','contact details','phone','email','reach','call','whatsapp')) return faqs.find(f => f.id === 125);
   if (has('where is','location','located','address')) return faqs.find(f => f.id === 11);
+  if (has('service','services','provided','offering','offerings') && has('lumea','group','provide','provided','offer','offers','offering','offerings')) return faqs.find(f => f.id === 113);
   if (has('what is cybersecurity')) return faqs.find(f => f.id === 18);
   if (has('lumea group','about lumea','what is lumea')) return faqs.find(f => f.id === 1);
   return undefined;
@@ -162,6 +163,26 @@ export async function POST(request: NextRequest) {
         te: "నేను LUMEA Group వర్చువల్ అసిస్టెంట్ LUMI. LUMEA Group మరియు దాని బ్రాండ్ల గురించి వివరాలు అందించగలను, ఆమోదించిన సమాచారంతో మీ ప్రశ్నలకు సమాధానమివ్వగలను, సరైన బ్రాండ్ లేదా సంప్రదింపు పేజీకి మార్గనిర్దేశం చేయగలను. నిర్దిష్ట బ్రాండ్ సహాయం కోసం సంబంధిత అసిస్టెంట్‌ను ఎంచుకోండి."
       };
       return NextResponse.json({ answer: introductions[language], navigation: [], source: 'assistant-identity' });
+    }
+
+    const leadershipQuestion = /\\b(directors?|advisors?|leadership|management team)\\b/i.test(question);
+    if (leadershipQuestion && assistant === 'lumi') {
+      const leadershipAnswers: Record<Language,string> = {
+        en: "You can explore LUMEA Group's leadership on the Directors and Advisors pages. The website currently has these sections, but the individual names and biographies still need to be populated with the approved profiles.",
+        ml: "LUMEA Group-ന്റെ നേതൃത്വത്തെ Directors, Advisors പേജുകളിൽ കാണാം. ഈ വിഭാഗങ്ങൾ വെബ്സൈറ്റിലുണ്ട്; എന്നാൽ അംഗീകരിച്ച വ്യക്തിഗത പേരുകളും ജീവചരിത്രങ്ങളും ഇനിയും ചേർക്കേണ്ടതുണ്ട്.",
+        hi: "आप LUMEA Group के नेतृत्व के बारे में Directors और Advisors पेजों पर देख सकते हैं। ये सेक्शन वेबसाइट पर उपलब्ध हैं, लेकिन व्यक्तिगत नाम और परिचय अभी स्वीकृत प्रोफाइल के साथ जोड़े जाने बाकी हैं।",
+        kn: "LUMEA Group ನಾಯಕತ್ವದ ಮಾಹಿತಿಯನ್ನು Directors ಮತ್ತು Advisors ಪುಟಗಳಲ್ಲಿ ನೋಡಬಹುದು. ಈ ವಿಭಾಗಗಳು ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿವೆ; ಆದರೆ ಅನುಮೋದಿತ ವೈಯಕ್ತಿಕ ಹೆಸರುಗಳು ಮತ್ತು ಪರಿಚಯಗಳನ್ನು ಇನ್ನೂ ಸೇರಿಸಬೇಕಾಗಿದೆ.",
+        ta: "LUMEA Group தலைமை பற்றிய தகவல்களை Directors மற்றும் Advisors பக்கங்களில் காணலாம். இந்தப் பிரிவுகள் இணையதளத்தில் உள்ளன; ஆனால் அங்கீகரிக்கப்பட்ட தனிப்பட்ட பெயர்கள் மற்றும் அறிமுகங்கள் இன்னும் சேர்க்கப்பட வேண்டும்.",
+        te: "LUMEA Group నాయకత్వ వివరాలను Directors మరియు Advisors పేజీలలో చూడవచ్చు. ఈ విభాగాలు వెబ్‌సైట్‌లో ఉన్నాయి; అయితే ఆమోదించిన వ్యక్తిగత పేర్లు, పరిచయాలు ఇంకా జోడించాల్సి ఉంది."
+      };
+      return NextResponse.json({
+        answer: leadershipAnswers[language],
+        navigation: [
+          { label: 'Meet our Directors', url: 'https://www.lumeagroup.in/directors' },
+          { label: 'Meet our Advisors', url: 'https://www.lumeagroup.in/advisors' }
+        ],
+        source: 'leadership-navigation'
+      });
     }
 
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
