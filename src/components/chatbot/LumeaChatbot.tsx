@@ -42,7 +42,7 @@ const copy = {
   en: {
     online: 'Here to help',
     welcome: 'Hello! Welcome to LUMEA Group.',
-    intro: "I’m LUMI, your virtual guide. What would you like to explore today?",
+    intro: 'Choose an assistant to get started.',
     explore: 'Choose a LUMEA brand',
     group: 'About LUMEA Group',
     cyber: 'Cybersecurity',
@@ -65,7 +65,7 @@ const copy = {
   ml: {
     online: 'സഹായിക്കാൻ തയ്യാറാണ്',
     welcome: 'നമസ്കാരം! LUMEA Group-ലേക്ക് സ്വാഗതം.',
-    intro: 'ഞാൻ LUMI, നിങ്ങളുടെ വെർച്വൽ സഹായി. ഇന്ന് എന്താണ് അറിയാൻ ആഗ്രഹിക്കുന്നത്?',
+    intro: 'തുടരാൻ ഒരു അസിസ്റ്റന്റിനെ തിരഞ്ഞെടുക്കൂ.',
     explore: 'ഒരു LUMEA ബ്രാൻഡ് തിരഞ്ഞെടുക്കുക',
     group: 'LUMEA Group-നെ കുറിച്ച്',
     cyber: 'സൈബർ സുരക്ഷ',
@@ -88,7 +88,7 @@ const copy = {
   hi: {
     online: 'मदद के लिए उपलब्ध',
     welcome: 'नमस्ते! LUMEA Group में आपका स्वागत है।',
-    intro: 'मैं LUMI हूँ, आपका वर्चुअल गाइड। आज आप क्या जानना चाहेंगे?',
+    intro: 'आगे बढ़ने के लिए एक सहायक चुनें।',
     explore: 'LUMEA ब्रांड चुनें',
     group: 'LUMEA Group के बारे में',
     cyber: 'साइबर सुरक्षा',
@@ -111,7 +111,7 @@ const copy = {
   kn: {
     online: 'ಸಹಾಯಕ್ಕೆ ಸಿದ್ಧ',
     welcome: 'ನಮಸ್ಕಾರ! LUMEA Group ಗೆ ಸ್ವಾಗತ.',
-    intro: 'ನಾನು LUMI, ನಿಮ್ಮ ವರ್ಚುವಲ್ ಮಾರ್ಗದರ್ಶಿ. ಇಂದು ನೀವು ಏನನ್ನು ತಿಳಿದುಕೊಳ್ಳಲು ಬಯಸುತ್ತೀರಿ?',
+    intro: 'ಮುಂದುವರಿಯಲು ಸಹಾಯಕರನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
     explore: 'LUMEA ಬ್ರ್ಯಾಂಡ್ ಆಯ್ಕೆಮಾಡಿ',
     group: 'LUMEA Group ಬಗ್ಗೆ',
     cyber: 'ಸೈಬರ್ ಭದ್ರತೆ',
@@ -134,7 +134,7 @@ const copy = {
   ta: {
     online: 'உதவத் தயாராக உள்ளது',
     welcome: 'வணக்கம்! LUMEA Group-க்கு வரவேற்கிறோம்.',
-    intro: 'நான் LUMI, உங்கள் மெய்நிகர் வழிகாட்டி. இன்று எதைப் பற்றி அறிய விரும்புகிறீர்கள்?',
+    intro: 'தொடர ஒரு உதவியாளரைத் தேர்ந்தெடுக்கவும்.',
     explore: 'LUMEA பிராண்டைத் தேர்ந்தெடுக்கவும்',
     group: 'LUMEA Group பற்றி',
     cyber: 'சைபர் பாதுகாப்பு',
@@ -157,7 +157,7 @@ const copy = {
   te: {
     online: 'సహాయం చేయడానికి సిద్ధంగా ఉంది',
     welcome: 'నమస్కారం! LUMEA Group కు స్వాగతం.',
-    intro: 'నేను LUMI, మీ వర్చువల్ గైడ్. ఈ రోజు మీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?',
+    intro: 'కొనసాగించడానికి ఒక సహాయకుడిని ఎంచుకోండి.',
     explore: 'LUMEA బ్రాండ్‌ను ఎంచుకోండి',
     group: 'LUMEA Group గురించి',
     cyber: 'సైబర్ భద్రత',
@@ -335,7 +335,7 @@ export function LumeaChatbot() {
                     )}
                   </div>
                   <button type="button" onClick={() => { setIsOpen(false); setRobotMood('idle'); }} aria-label={t.close} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white">
-                    <X className="h-4 w-4" />
+                    <X className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
@@ -352,19 +352,19 @@ export function LumeaChatbot() {
             <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
               {messages.length === 0 ? (
                 !hasSelectedAssistant ? (
-                  <div className="flex min-h-full flex-col items-center justify-center gap-4 py-2">
+                  <div className="flex min-h-full flex-col items-center justify-center gap-2 py-1">
                     <motion.div
-                      className="flex h-[88px] w-[88px] items-center justify-center"
+                      className="flex h-[58px] w-[58px] items-center justify-center"
                       animate={{ y: [0, -4, 0] }}
                       transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
                     >
                       <LumiRobot compact mood={robotMood} />
                     </motion.div>
                     <div className="max-w-[320px] text-center">
-                      <p className="text-xl font-extrabold leading-snug text-white">{t.welcome}</p>
-                      <p className="mx-auto mt-2 text-base leading-7 text-slate-200">{t.intro}</p>
+                      <p className="text-lg font-extrabold leading-tight text-white">{t.welcome}</p>
+                      <p className="mx-auto mt-1 text-sm leading-5 text-slate-200">{t.intro}</p>
                     </div>
-                    <div className="grid w-full grid-cols-2 gap-2 pt-1">
+                    <div className="grid w-full grid-cols-2 gap-1.5 pt-0.5">
                       {assistants.map((assistant, index) => {
                         const Icon = assistant.icon;
                         return (
@@ -372,21 +372,21 @@ export function LumeaChatbot() {
                             key={assistant.id}
                             type="button"
                             onClick={() => selectAssistant(assistant.id)}
-                            className={'flex min-h-[66px] items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:-translate-y-0.5 hover:bg-white/[.07] ' + (index === 4 ? 'col-span-2' : '')}
+                            className={'flex min-h-[52px] items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-left transition hover:-translate-y-0.5 hover:bg-white/[.07] ' + (index === 4 ? 'col-span-2' : '')}
                             style={{ borderColor: assistant.accent + '55', backgroundColor: assistant.softAccent }}
                           >
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ color: assistant.accent, backgroundColor: assistant.accent + '18' }}>
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ color: assistant.accent, backgroundColor: assistant.accent + '18' }}>
                               <Icon className="h-4 w-4" />
                             </span>
                             <span className="min-w-0">
-                              <span className="block text-xs font-extrabold text-white">{assistant.name}</span>
-                              <span className="mt-0.5 block truncate text-[10px] leading-4 text-slate-300">{assistant.label}</span>
+                              <span className="block text-[11px] font-extrabold leading-tight text-white">{assistant.name}</span>
+                              <span className="mt-0.5 block truncate text-[9px] leading-3 text-slate-300">{assistant.label}</span>
                             </span>
                           </button>
                         );
                       })}
                     </div>
-                    <p className="text-center text-[11px] leading-5 text-slate-400">Choose an assistant to get information from that brand.</p>
+                    
                   </div>
                 ) : (
                   <div className="flex h-full flex-col items-center justify-center gap-3 py-4 text-center">
