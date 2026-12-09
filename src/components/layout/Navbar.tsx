@@ -141,14 +141,14 @@ export function Navbar() {
                 alt="LUMEA Group"
                 className="h-9 w-auto object-contain hidden sm:block"
               />
-              <span aria-label="Trademark" className="hidden sm:inline -ml-2 -mt-4 text-[10px] font-semibold text-white">™</span>
+              <span aria-label="Trademark" className="hidden sm:inline ml-1.5 -mt-4 text-[9px] font-semibold text-white">™</span>
               <div className="flex items-center gap-2 sm:hidden">
                 <img
                   src="/logos/lumea-group-mark.png"
                   alt="LUMEA Group"
                   className="h-8 w-auto object-contain"
                 />
-                <span className="font-display font-extrabold text-lg tracking-wider text-white">LUMEA<span className="ml-0.5 align-super text-[9px]">™</span></span>
+                <span className="font-display font-extrabold text-lg tracking-wider text-white">LUMEA<span aria-label="Trademark" className="ml-2 inline-block -translate-y-2 text-[8px] font-semibold">™</span></span>
               </div>
             </div>
           </Link>
