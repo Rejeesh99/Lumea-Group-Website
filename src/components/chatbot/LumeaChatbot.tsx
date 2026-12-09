@@ -297,12 +297,6 @@ export function LumeaChatbot() {
             <header className="relative border-b border-white/[.08] bg-[radial-gradient(circle_at_top_right,rgba(45,212,191,.12),transparent_48%),#111B25] px-4 pb-3 pt-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div
-                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border overflow-hidden"
-                    style={{ color: currentAssistant.accent, backgroundColor: currentAssistant.softAccent, borderColor: currentAssistant.accent + '55' }}
-                  >
-                    <LumiRobot compact mood={robotMood} />
-                  </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <h2 className="truncate text-base font-extrabold tracking-wide text-white">{hasSelectedAssistant ? currentAssistant.name : 'LUMI'}</h2>
