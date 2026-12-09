@@ -328,7 +328,7 @@ main :is(.text-slate-400, .text-slate-500, .text-silver\/60) { color: #C5D7E7 !i
 main :is(.text-slate-300) { color: #DCEAF6 !important; }
 
 
-/* Trademark marker for every full brand logo lockup. */
+/* Small, correctly proportioned superscript trademark for brand logo lockups. */
 .logo-trademark {
   position: relative;
   display: inline-flex;
@@ -338,11 +338,11 @@ main :is(.text-slate-300) { color: #DCEAF6 !important; }
 .logo-trademark::after {
   content: "™";
   position: absolute;
-  top: -0.35rem;
-  right: -0.85rem;
+  top: -0.12rem;
+  right: -0.28rem;
   color: #ffffff;
-  font-size: 0.72rem;
+  font-size: 0.38rem;
   line-height: 1;
-  font-weight: 800;
-  text-shadow: 0 0 8px rgba(0, 174, 239, 0.65);
+  font-weight: 700;
+  text-shadow: 0 0 4px rgba(0, 174, 239, 0.45);
 }
