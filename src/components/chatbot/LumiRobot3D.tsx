@@ -115,8 +115,6 @@ function RobotModel({ mood }: { mood: RobotMood }) {
       chestRing.current.rotation.z = t * 0.48;
       chestRing.current.rotation.x = 0.25 + Math.sin(t * 0.7) * 0.08;
     }
-    if (antennaRing.current) antennaRing.current.rotation.z = t * 1.25;
-    if (antennaCore.current) antennaCore.current.emissiveIntensity = 1.5 + (Math.sin(t * 3) + 1) * 0.45;
   });
 
   const eyeColor = mood === 'thinking' ? '#b79aff' : mood === 'listening' ? '#f6d365' : mood === 'greeting' ? '#8df3c1' : '#48e8d5';
@@ -139,7 +137,7 @@ function RobotModel({ mood }: { mood: RobotMood }) {
       {/* Sculpted torso, layered ceramic breastplate and reactor */}
       <group ref={torso}>
         <mesh position={[0, -0.16, 0]} castShadow><capsuleGeometry args={[0.315, 0.20, 10, 28]} /><meshStandardMaterial color={material.shell} metalness={0.68} roughness={0.23} /></mesh>
-        <mesh position={[0, -0.16, 0.235]} scale={[0.30, 0.42, 0.42]}><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color="#f5fafb" metalness={0.52} roughness={0.2} /></mesh>
+        <mesh position={[0, -0.16, 0.235]} scale={[0.31, 0.36, 0.40]}><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color="#f5fafb" metalness={0.52} roughness={0.2} /></mesh>
         <mesh position={[0, -0.49, 0.205]} scale={[0.18, 0.14, 0.045]}><capsuleGeometry args={[0.20, 0.08, 8, 20]} /><meshStandardMaterial color={material.dark} metalness={0.82} roughness={0.28} /></mesh>
         <mesh position={[0, -0.48, 0.252]} scale={[0.15, 0.095, 0.018]}><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial color={material.titanium} metalness={0.86} roughness={0.24} /></mesh>
         <mesh position={[0, -0.2, 0.315]}><circleGeometry args={[0.145, 48]} /><meshStandardMaterial color="#122c39" metalness={0.72} roughness={0.2} /></mesh>
@@ -183,26 +181,24 @@ function RobotModel({ mood }: { mood: RobotMood }) {
 
       {/* New premium helmet: pearl shell, curved panoramic visor and cheek armour */}
       <group ref={head} position={[0, 0.61, 0]}>
-        <mesh scale={[0.53, 0.45, 0.39]} castShadow><sphereGeometry args={[1, 64, 48]} /><meshStandardMaterial color={material.shell} metalness={0.66} roughness={0.19} /></mesh>
-        <mesh position={[0, 0.29, 0.12]} rotation={[-0.2, 0, 0]} scale={[1, 0.75, 1]}><sphereGeometry args={[0.34, 40, 24, 0, Math.PI * 2, 0, Math.PI * 0.5]} /><meshStandardMaterial color="#f8fbfc" metalness={0.58} roughness={0.18} /></mesh>
+        <mesh scale={[0.59, 0.52, 0.43]} castShadow><sphereGeometry args={[1, 64, 48]} /><meshStandardMaterial color={material.shell} metalness={0.66} roughness={0.19} /></mesh>
+        <mesh position={[0, 0.34, 0.13]} rotation={[-0.2, 0, 0]} scale={[1.12, 0.82, 1]}><sphereGeometry args={[0.34, 40, 24, 0, Math.PI * 2, 0, Math.PI * 0.5]} /><meshStandardMaterial color="#f8fbfc" metalness={0.58} roughness={0.18} /></mesh>
         <mesh position={[-0.36, -0.2, 0.245]} rotation={[0, -0.2, -0.15]} scale={[1, 1.2, 0.8]}><sphereGeometry args={[0.14, 32, 24]} /><meshStandardMaterial color={material.pearl} metalness={0.82} roughness={0.2} /></mesh>
         <mesh position={[0.36, -0.2, 0.245]} rotation={[0, 0.2, 0.15]} scale={[1, 1.2, 0.8]}><sphereGeometry args={[0.14, 32, 24]} /><meshStandardMaterial color={material.pearl} metalness={0.82} roughness={0.2} /></mesh>
-        <mesh position={[0, 0.005, 0.315]} scale={[0.98, 0.83, 0.36]}><sphereGeometry args={[0.42, 64, 40]} /><meshStandardMaterial color="#061923" metalness={0.42} roughness={0.12} /></mesh>
-        <mesh position={[0, 0.005, 0.333]} scale={[0.91, 0.76, 0.34]}><sphereGeometry args={[0.42, 64, 40]} /><meshPhysicalMaterial color="#092634" metalness={0.28} roughness={0.16} clearcoat={1} clearcoatRoughness={0.08} /></mesh>
+        <mesh position={[0, 0.005, 0.345]} scale={[1.08, 0.88, 0.38]}><sphereGeometry args={[0.42, 64, 40]} /><meshStandardMaterial color="#061923" metalness={0.42} roughness={0.12} /></mesh>
+        <mesh position={[0, 0.005, 0.363]} scale={[1.0, 0.81, 0.36]}><sphereGeometry args={[0.42, 64, 40]} /><meshPhysicalMaterial color="#092634" metalness={0.28} roughness={0.16} clearcoat={1} clearcoatRoughness={0.08} /></mesh>
         <mesh position={[0, 0.27, 0.34]} rotation={[0, 0, 0]}><torusGeometry args={[0.28, 0.012, 8, 64, Math.PI]} /><meshStandardMaterial color={material.pearl} metalness={0.9} roughness={0.18} /></mesh>
-        <group ref={eyes} position={[0, 0.025, 0.59]}>
+        <group ref={eyes} position={[0, 0.025, 0.625]}>
           <mesh ref={leftEye} position={[-0.17, 0, 0]} scale={[1, 1.55, 0.42]}><sphereGeometry args={[0.07, 32, 24]} /><meshBasicMaterial color={eyeColor} toneMapped={false} /></mesh>
           <mesh ref={rightEye} position={[0.17, 0, 0]} scale={[1, 1.55, 0.42]}><sphereGeometry args={[0.07, 32, 24]} /><meshBasicMaterial color={eyeColor} toneMapped={false} /></mesh>
-          <mesh ref={mouth} position={[0, -0.16, 0]} scale={[1, 1, 0.5]}><capsuleGeometry args={[0.012, 0.09, 4, 12]} /><meshBasicMaterial color={eyeColor} toneMapped={false} /></mesh>
+          <mesh ref={mouth} position={[0, -0.16, 0]} rotation={[0, 0, Math.PI]}><torusGeometry args={[0.055, 0.009, 10, 32, Math.PI]} /><meshBasicMaterial color={eyeColor} toneMapped={false} /></mesh>
         </group>
         {/* Side audio pods and illuminated signature strips */}
         <mesh position={[-0.5, -0.01, 0.02]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.12, 0.12, 0.1, 32]} /><meshStandardMaterial color={material.titanium} metalness={0.9} roughness={0.2} /></mesh>
         <mesh position={[0.5, -0.01, 0.02]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.12, 0.12, 0.1, 32]} /><meshStandardMaterial color={material.titanium} metalness={0.9} roughness={0.2} /></mesh>
         <mesh position={[-0.5, -0.01, 0.08]}><circleGeometry args={[0.065, 32]} /><meshBasicMaterial color={material.teal} toneMapped={false} /></mesh>
         <mesh position={[0.5, -0.01, 0.08]}><circleGeometry args={[0.065, 32]} /><meshBasicMaterial color={material.teal} toneMapped={false} /></mesh>
-        <mesh position={[0, 0.47, 0]}><cylinderGeometry args={[0.018, 0.026, 0.15, 16]} /><meshStandardMaterial color={material.titanium} metalness={0.85} /></mesh>
-        <mesh position={[0, 0.56, 0]}><sphereGeometry args={[0.052, 24, 20]} /><meshStandardMaterial ref={antennaCore} color={material.teal} emissive={material.teal} emissiveIntensity={2} /></mesh>
-        <mesh ref={antennaRing} position={[0, 0.56, 0]}><torusGeometry args={[0.08, 0.008, 8, 48]} /><meshBasicMaterial color={material.teal} toneMapped={false} /></mesh>
+        <mesh position={[0, 0.40, 0.015]} rotation={[0.08, 0, 0]}><capsuleGeometry args={[0.16, 0.13, 6, 20]} /><meshStandardMaterial color="#f5fafb" metalness={0.62} roughness={0.2} /></mesh>
         <mesh position={[0, -0.3, 0.29]}><boxGeometry args={[0.24, 0.025, 0.025]} /><meshBasicMaterial color={material.teal} toneMapped={false} /></mesh>
       </group>
     </group>
