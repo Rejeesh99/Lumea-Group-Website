@@ -346,15 +346,15 @@ export function LumeaChatbot() {
             <div className={`min-h-0 flex-1 space-y-3 px-4 ${!hasSelectedAssistant && messages.length === 0 ? "overflow-hidden py-2" : "overflow-y-auto py-4"}`}>
               {messages.length === 0 ? (
                 !hasSelectedAssistant ? (
-                  <div className="flex min-h-full flex-col items-center justify-center gap-1.5 py-0">
+                  <div className="flex min-h-full flex-col items-center justify-center gap-2.5 py-1">
                     <motion.div
-                      className="flex h-[104px] w-[104px] items-center justify-center"
+                      className="flex h-[128px] w-[128px] shrink-0 items-center justify-center"
                       animate={{ y: [0, -4, 0] }}
                       transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
                     >
-                      <div className="h-full w-full scale-[1.3]"><LumiRobot compact mood={robotMood} /></div>
+                      <div className="h-full w-full scale-[1.12]"><LumiRobot compact mood={robotMood} /></div>
                     </motion.div>
-                    <div className="max-w-[320px] text-center">
+                    <div className="mt-1 max-w-[320px] shrink-0 text-center">
                       <p className="text-lg font-extrabold leading-tight text-white">{t.welcome}</p>
                       <p className="mx-auto mt-1 text-sm leading-5 text-slate-200">{t.intro}</p>
                     </div>
