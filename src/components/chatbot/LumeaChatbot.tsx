@@ -217,10 +217,10 @@ export function LumeaChatbot() {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <div
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border overflow-hidden"
                     style={{ color: currentAssistant.accent, backgroundColor: currentAssistant.softAccent, borderColor: currentAssistant.accent + '55' }}
                   >
-                    {assistantId === 'lumi' ? <LumiRobot compact /> : <AssistantIcon className="h-6 w-6" />}
+                    {assistantId === 'lumi' ? <LumiRobot compact mood={robotMood} /> : <AssistantIcon className="h-6 w-6" />}
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -292,10 +292,10 @@ export function LumeaChatbot() {
               {messages.length === 0 ? (
                 <div className="space-y-4">
                   <div className="flex justify-center pt-1">
-                    <div className="relative flex h-[112px] w-[112px] items-center justify-center">
+                    <div className="relative flex h-[190px] w-[190px] items-center justify-center rounded-[28px] border border-[#3bf4f8]/15 bg-[radial-gradient(circle_at_50%_42%,rgba(59,244,248,0.12),rgba(0,174,239,0.03)_58%,transparent_78%)]">
                       <motion.span
                         aria-hidden="true"
-                        className="absolute bottom-2 h-2.5 w-14 rounded-full bg-[#45DCCB]/25 blur-md"
+                        className="pointer-events-none absolute bottom-3 h-3 w-24 rounded-full bg-[#45DCCB]/25 blur-md"
                         animate={{ scaleX: [0.88, 1.08, 0.88], opacity: [0.42, 0.7, 0.42] }}
                         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
                       />
@@ -304,9 +304,10 @@ export function LumeaChatbot() {
                         animate={{ y: [0, -5, 0] }}
                         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
                       >
-                        {assistantId === 'lumi' ? <LumiRobot mood={robotMood} /> : <AssistantIcon className="h-11 w-11" style={{ color: currentAssistant.accent }} />}
+                        {assistantId === 'lumi' ? <LumiRobot mood={robotMood} /> : <AssistantIcon className="h-12 w-12" style={{ color: currentAssistant.accent }} />}
                       </motion.div>
-                      <span className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-[3px] border-[#0B1018] bg-emerald-400" />
+                      <span className="absolute bottom-2 right-2 h-4 w-4 rounded-full border-2 border-[#0D151D] bg-emerald-400" title="Online" />
+                    </div>
                     </div>
                   </div>
                   <div className="text-center">
