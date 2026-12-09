@@ -61,6 +61,38 @@ function resolveDirectFAQ(question: string): FAQ | undefined {
   if (has('lumea group','about lumea','what is lumea')) return faqs.find(f => f.id === 1);
   return undefined;
 }
+const brandConfig = {
+  cyber: { name: 'LUMEACYBER', url: '/brands/lumeacyber', aliases: ['lumeacyber','lumea cyber','cybersecurity','cyber security'] },
+  nurse: { name: 'LUMEANURSING', url: '/brands/lumeanursing', aliases: ['lumeanursing','lumea nursing','nursing','nurse'] },
+  skill: { name: 'LUMEASKILL', url: '/brands/lumeaskill', aliases: ['lumeaskill','lumea skill','language learning','professional skills'] },
+  go: { name: 'LUMEAGO', url: '/brands/lumeago', aliases: ['lumeago','lumea go','study abroad','studying abroad','international education'] },
+} as const;
+type BrandAssistant = keyof typeof brandConfig;
+const brandFaqRanges: Record<BrandAssistant, (id: number) => boolean> = {
+  cyber: (id) => id >= 16 && id <= 47,
+  nurse: (id) => id >= 48 && id <= 67,
+  skill: (id) => id >= 68 && id <= 91,
+  go: (id) => id >= 92 && id <= 117,
+};
+function detectRequestedBrand(question: string): BrandAssistant | null {
+  const q = normalize(question);
+  const matches = (Object.keys(brandConfig) as BrandAssistant[]).filter((key) =>
+    brandConfig[key].aliases.some((alias) => q.includes(normalize(alias)))
+  );
+  return matches.length === 1 ? matches[0] : null;
+}
+function localizedBrandRedirect(language: Language, brand: BrandAssistant) {
+  const labels: Record<Language, string> = {
+    en: 'That question belongs to ' + brandConfig[brand].name + '. Please choose the ' + brandConfig[brand].name + ' assistant for accurate information.',
+    ml: 'ഈ ചോദ്യം ' + brandConfig[brand].name + ' നെക്കുറിച്ചുള്ളതാണ്. കൃത്യമായ വിവരങ്ങൾക്ക് ' + brandConfig[brand].name + ' അസിസ്റ്റന്റ് തിരഞ്ഞെടുക്കുക.',
+    hi: 'यह प्रश्न ' + brandConfig[brand].name + ' से संबंधित है। सही जानकारी के लिए ' + brandConfig[brand].name + ' सहायक चुनें।',
+    kn: 'ಈ ಪ್ರಶ್ನೆ ' + brandConfig[brand].name + ' ಗೆ ಸಂಬಂಧಿಸಿದೆ. ಸರಿಯಾದ ಮಾಹಿತಿಗಾಗಿ ' + brandConfig[brand].name + ' ಸಹಾಯಕನನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
+    ta: 'இந்தக் கேள்வி ' + brandConfig[brand].name + ' பற்றியது. சரியான தகவலுக்கு ' + brandConfig[brand].name + ' உதவியாளரைத் தேர்ந்தெடுக்கவும்.',
+    te: 'ఈ ప్రశ్న ' + brandConfig[brand].name + కు సంబంధించినది. సరైన సమాచారం కోసం ' + brandConfig[brand].name + ' సహాయకుడిని ఎంచుకోండి.',
+  };
+  return { answer: labels[language], navigation: [{ label: 'Visit ' + brandConfig[brand].name, url: brandConfig[brand].url }], source: 'brand-redirect' };
+}
+
 function safeNavigation(items: FAQ['navigation']) {
   return (items || []).map((item) => ({ ...item, url: item.url.startsWith('/') ? 'https://www.lumeagroup.in' + item.url : item.url })).filter((item) => {
     try { const url = new URL(item.url); return url.protocol === 'https:' && (url.hostname === 'www.lumeagroup.in' || url.hostname === 'lumeagroup.in' || url.hostname === 'www.google.com' || url.hostname === 'wa.me'); }
@@ -138,11 +170,12 @@ export async function POST(request: NextRequest) {
       }
       matchingQuestion = translatedQuestion;
     }
-    const assistantBrands: Record<string, string> = { cyber: 'LUMEACYBER', nurse: 'LUMEANURSING', skill: 'LUMEASKILL', go: 'LUMEAGO' };
-    const assistantBrand = assistantBrands[assistant];
-    const questionForRanking = assistantBrand && !/lumeacyber|lumea cyber|lumeanursing|lumea nursing|lumeaskill|lumea skill|lumeago|lumea go/i.test(matchingQuestion)
-      ? matchingQuestion + ' ' + assistantBrand
-      : matchingQuestion;
+    const selectedBrand = assistant in brandConfig ? assistant as BrandAssistant : null;
+    const requestedBrand = detectRequestedBrand(matchingQuestion);
+    if (selectedBrand && requestedBrand && selectedBrand !== requestedBrand) {
+      return NextResponse.json(localizedBrandRedirect(language, requestedBrand));
+    }
+    const questionForRanking = selectedBrand ? matchingQuestion + ' ' + brandConfig[selectedBrand].name : matchingQuestion;
     const direct = resolveDirectFAQ(matchingQuestion);
     const normalizedQuestion = normalize(matchingQuestion);
     const certificateOnly = /\b(certificate|certificates|certification|certified)\b/.test(normalizedQuestion) &&
@@ -158,11 +191,13 @@ export async function POST(request: NextRequest) {
       };
       return NextResponse.json({ answer: clarification[language], navigation: [], source: 'clarification' });
     }
-    const ranked = faqs.map((faq) => ({ faq, score: score(questionForRanking, faq) })).sort((a,b) => b.score - a.score);
-    const best = direct || ranked[0]?.faq;
-    const bestScore = direct ? 1 : (ranked[0]?.score || 0);
-    const fallback = faqs.find((faq) => faq.id === 130) || faqs.find((faq) => /contact/i.test(faq.question));
-    const hasMatch = !!best && (direct !== undefined || bestScore >= 0.6);
+    const scopedFaqs = selectedBrand ? faqs.filter((faq) => brandFaqRanges[selectedBrand](faq.id)) : faqs;
+    const scopedDirect = direct && (!selectedBrand || brandFaqRanges[selectedBrand](direct.id)) ? direct : undefined;
+    const ranked = scopedFaqs.map((faq) => ({ faq, score: score(questionForRanking, faq) })).sort((a,b) => b.score - a.score);
+    const best = scopedDirect || ranked[0]?.faq;
+    const bestScore = scopedDirect ? 1 : (ranked[0]?.score || 0);
+    const fallback = selectedBrand ? undefined : (faqs.find((faq) => faq.id === 130) || faqs.find((faq) => /contact/i.test(faq.question)));
+    const hasMatch = !!best && (scopedDirect !== undefined || bestScore >= 0.6);
     const source = hasMatch ? best : fallback;
     if (!source) {
       const unknown: Record<Language,string> = {
