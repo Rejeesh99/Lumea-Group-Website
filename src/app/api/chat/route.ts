@@ -151,6 +151,19 @@ export async function POST(request: NextRequest) {
       };
       return NextResponse.json({ answer: greetings[language], navigation: [], source: 'greeting' });
     }
+    const identityQuestion = /^(who are you|who is lumi|what is lumi|introduce yourself|tell me about yourself|what can you do|what do you do)[?.! ]*$/i.test(question);
+    if (identityQuestion) {
+      const introductions: Record<Language,string> = {
+        en: "I'm LUMI, the virtual assistant for LUMEA Group. I can help you learn about LUMEA Group, explain what each of our brands does, answer questions using our approved information, and guide you to the right brand or contact page. Choose an assistant for LUMEA Cyber, LUMEA Nursing, LUMEA Skill, or LUMEA Study Abroad to get brand-specific help.",
+        ml: "ഞാൻ LUMEA Group-ന്റെ വെർച്വൽ അസിസ്റ്റന്റായ LUMI ആണ്. LUMEA Group-നെക്കുറിച്ചും അതിന്റെ ബ്രാൻഡുകളെക്കുറിച്ചും വിവരങ്ങൾ നൽകാനും, അംഗീകരിച്ച വിവരങ്ങളെ അടിസ്ഥാനമാക്കി ചോദ്യങ്ങൾക്ക് മറുപടി നൽകാനും, ശരിയായ ബ്രാൻഡിലേക്കോ ബന്ധപ്പെടേണ്ട പേജിലേക്കോ നിങ്ങളെ നയിക്കാനും എനിക്ക് കഴിയും. പ്രത്യേക സഹായത്തിനായി അനുയോജ്യമായ അസിസ്റ്റന്റിനെ തിരഞ്ഞെടുക്കൂ.",
+        hi: "मैं LUMEA Group का वर्चुअल असिस्टेंट LUMI हूँ। मैं LUMEA Group और उसके ब्रांड्स के बारे में जानकारी दे सकता हूँ, स्वीकृत जानकारी के आधार पर सवालों के जवाब दे सकता हूँ और आपको सही ब्रांड या संपर्क पेज तक पहुँचा सकता हूँ। किसी ब्रांड से जुड़ी सहायता के लिए उसका असिस्टेंट चुनें।",
+        kn: "ನಾನು LUMEA Group‌ನ ವರ್ಚುವಲ್ ಸಹಾಯಕ LUMI. LUMEA Group ಮತ್ತು ಅದರ ಬ್ರ್ಯಾಂಡ್‌ಗಳ ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡಲು, ಅನುಮೋದಿತ ಮಾಹಿತಿಯ ಆಧಾರದ ಮೇಲೆ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಲು ಮತ್ತು ಸರಿಯಾದ ಬ್ರ್ಯಾಂಡ್ ಅಥವಾ ಸಂಪರ್ಕ ಪುಟಕ್ಕೆ ನಿಮ್ಮನ್ನು ಕರೆದೊಯ್ಯಲು ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ನಿರ್ದಿಷ್ಟ ಬ್ರ್ಯಾಂಡ್ ಸಹಾಯಕ್ಕಾಗಿ ಅದರ ಸಹಾಯಕನನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+        ta: "நான் LUMEA Group-இன் மெய்நிகர் உதவியாளர் LUMI. LUMEA Group மற்றும் அதன் பிராண்டுகள் பற்றிய தகவல்களை வழங்கவும், அங்கீகரிக்கப்பட்ட தகவல்களின் அடிப்படையில் கேள்விகளுக்கு பதிலளிக்கவும், சரியான பிராண்ட் அல்லது தொடர்புப் பக்கத்திற்கு வழிகாட்டவும் முடியும். குறிப்பிட்ட பிராண்டின் உதவிக்கு அதற்கான உதவியாளரைத் தேர்ந்தெடுக்கவும்.",
+        te: "నేను LUMEA Group వర్చువల్ అసిస్టెంట్ LUMI. LUMEA Group మరియు దాని బ్రాండ్ల గురించి వివరాలు అందించగలను, ఆమోదించిన సమాచారంతో మీ ప్రశ్నలకు సమాధానమివ్వగలను, సరైన బ్రాండ్ లేదా సంప్రదింపు పేజీకి మార్గనిర్దేశం చేయగలను. నిర్దిష్ట బ్రాండ్ సహాయం కోసం సంబంధిత అసిస్టెంట్‌ను ఎంచుకోండి."
+      };
+      return NextResponse.json({ answer: introductions[language], navigation: [], source: 'assistant-identity' });
+    }
+
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
     const languageNames: Record<Language,string> = { en:'English', ml:'Malayalam', hi:'Hindi', kn:'Kannada', ta:'Tamil', te:'Telugu' };
     const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
