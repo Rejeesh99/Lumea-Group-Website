@@ -34,9 +34,9 @@ const assistants: {
 }[] = [
   { id: 'lumi', name: 'LUMI', label: 'LUMEA Group', description: 'Your guide to the LUMEA Group', accent: '#00AEEF', softAccent: 'rgba(0,174,239,.14)', icon: Sparkles },
   { id: 'cyber', name: 'CYBER', label: 'LUMEA Cyber', description: 'Cybersecurity information', accent: '#00AEEF', softAccent: 'rgba(0,174,239,.14)', icon: ShieldCheck },
-  { id: 'nurse', name: 'NURSE', label: 'LUMEA Nursing', description: 'Nursing education information', accent: '#2DD4BF', softAccent: 'rgba(45,212,191,.14)', icon: HeartPulse },
+  { id: 'nurse', name: 'NURSING', label: 'LUMEA Nursing', description: 'Nursing education information', accent: '#2DD4BF', softAccent: 'rgba(45,212,191,.14)', icon: HeartPulse },
   { id: 'skill', name: 'SKILL', label: 'LUMEASkill', description: 'Languages and professional skills', accent: '#FF2E88', softAccent: 'rgba(255,46,136,.14)', icon: GraduationCap },
-  { id: 'go', name: 'GO', label: 'LUMEA Go', description: 'Global education guidance', accent: '#F59E0B', softAccent: 'rgba(245,158,11,.14)', icon: Globe2 },
+  { id: 'go', name: 'STUDY ABROAD', label: 'LUMEA Go', description: 'Global education guidance', accent: '#F59E0B', softAccent: 'rgba(245,158,11,.14)', icon: Globe2 },
 ];
 
 const copy = {
@@ -256,14 +256,6 @@ export function LumeaChatbot() {
     }
   };
 
-  const quickReplies = [
-    { label: t.group, id: 'lumi' as AssistantId },
-    { label: t.cyber, id: 'cyber' as AssistantId },
-    { label: t.nurse, id: 'nurse' as AssistantId },
-    { label: t.skill, id: 'skill' as AssistantId },
-    { label: t.go, id: 'go' as AssistantId },
-  ];
-
   return (
     <>
       <button
@@ -348,7 +340,6 @@ export function LumeaChatbot() {
                   {t.choose}
                   <ChevronDown className="h-3 w-3" />
                 </button>
-                <span className="text-[10px] text-slate-500">{t.preview}</span>
               </div>
 
               {assistantMenuOpen && (
@@ -396,18 +387,6 @@ export function LumeaChatbot() {
                     <p className="text-lg font-bold text-white">{assistantId === 'lumi' ? t.welcome : currentAssistant.label}</p>
                     <p className="mx-auto mt-2 max-w-[300px] text-sm leading-6 text-slate-400">{assistantId === 'lumi' ? t.intro : currentAssistant.description + '. ' + t.assistantIntro + ' ' + currentAssistant.name + '.'}</p>
                   </div>
-                  <div className="space-y-1.5">
-                    <p className="px-1 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">{t.explore}</p>
-                    {quickReplies.map((reply) => (
-                      <button key={reply.id} type="button" onClick={() => selectAssistant(reply.id)} className="group flex w-full items-center justify-between rounded-xl border border-white/[.07] bg-white/[.025] px-3.5 py-2.5 text-left text-[13px] text-slate-200 transition hover:border-[#45DCCB]/30 hover:bg-[#45DCCB]/[.05]">
-                        <span>{reply.label}</span>
-                        <ArrowRight className="h-4 w-4 text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-[#43C5F5]" />
-                      </button>
-                    ))}
-                    <a href="/contact" className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-white/10 px-3.5 py-3 text-xs font-semibold text-slate-400 transition hover:border-white/20 hover:text-white">
-                      {t.contact} <ArrowRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -426,10 +405,6 @@ export function LumeaChatbot() {
             </div>
 
             <footer className="border-t border-white/[.08] bg-[#0D151D] px-4 pb-3 pt-3">
-              <div className="mb-2 flex items-start gap-2 rounded-lg border border-white/[.06] bg-white/[.025] px-2.5 py-1.5">
-                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#45DCCB]" />
-                <p className="text-[10px] leading-4 text-slate-400">{t.previewNote}</p>
-              </div>
               {assistantId !== 'lumi' && (
                 <button type="button" onClick={() => selectAssistant('lumi')} className="mb-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#43C5F5] hover:text-white">
                   <ArrowLeft className="h-3 w-3" /> {t.switchBack}
