@@ -7,7 +7,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 
 export const metadata: Metadata = {
   title: 'Software, AI & Digital Systems',
-  description: 'Defensive cloud software engineering, applied artificial intelligence, and sanitized data pipelines engineered for enterprise resilience.',
+  description: 'Secure cloud software engineering, applied artificial intelligence, and sanitized data pipelines engineered for enterprise resilience.',
 };
 
 export default function TechnologySolutionPage() {
@@ -80,7 +80,7 @@ export default function TechnologySolutionPage() {
             </div>
             <h2 className="text-xl font-bold text-white font-display">Autonomous Security Tooling</h2>
             <p className="text-xs sm:text-sm text-silver leading-relaxed">
-              Cloud-native threat correlation telemetry platforms and automated defensive remediation systems currently under active internal engineering.
+              Cloud-native threat correlation telemetry platforms and automated security improvement systems currently under active internal engineering.
             </p>
           </div>
           <div className="pt-4 border-t border-graphite/40">

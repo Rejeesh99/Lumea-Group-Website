@@ -498,7 +498,7 @@ export const GROUP_SOLUTIONS = [
     fullDesc: 'We build digital platforms and AI solutions that are resilient by design. From privacy-preserving machine learning models to enterprise digital infrastructure, we integrate cybersecurity into the very foundation of digital transformation.',
     keyCapabilities: [
       'Pragmatic Artificial Intelligence & Applied Data Science',
-      'Defensive Software Architecture & Code Quality Engineering',
+      'Secure Software Architecture & Code Quality Engineering',
       'Automated Data Sanitisation & Privacy-Preserving Workflows',
       'Modern Scalable Enterprise Web & Cloud Architectures'
     ],
@@ -568,7 +568,7 @@ export const WHY_LUMEA_PRINCIPLES = [
   {
     id: 'security-conscious',
     title: 'Security-Conscious Innovation',
-    description: 'Innovation without security is vulnerability. We embed defensive thinking into our AI, software, and educational architectures from day one.'
+    description: 'We build thoughtful security, privacy and quality practices into our AI, software and educational solutions from the beginning.'
   },
   {
     id: 'global-outlook',

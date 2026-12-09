@@ -7,7 +7,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 
 export const metadata: Metadata = {
   title: 'Cybersecurity & Digital Risk Solutions',
-  description: 'Enterprise cybersecurity posture assessment, authorised defensive testing, risk discovery, and institutional capability building led by LumeaCyber.',
+  description: 'Enterprise cybersecurity posture assessment, authorised security testing, risk discovery, and institutional capability building led by LumeaCyber.',
 };
 
 export default function CybersecuritySolutionPage() {
@@ -34,7 +34,7 @@ export default function CybersecuritySolutionPage() {
         <Lock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
         <div>
           <strong className="block text-amber-300 font-semibold mb-0.5">Authorised Engagement Standard:</strong>
-          All defensive posture reviews, security testing, and vulnerability discoveries are conducted strictly pursuant to signed bilateral non-disclosure agreements and formal written authorization. We do not claim unverified certifications or guarantee complete security.
+          All security reviews, security testing, and vulnerability discoveries are conducted strictly pursuant to signed bilateral non-disclosure agreements and formal written authorization. We do not claim unverified certifications or guarantee complete security.
         </div>
       </div>
 

@@ -289,6 +289,14 @@ export function Navbar() {
             </Link>
 
             <Link
+              href="/services"
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                pathname.startsWith('/services') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
+              }`}
+            >
+              Services
+            </Link>
+            <Link
               href="/about"
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 pathname === '/about' ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
@@ -423,6 +431,9 @@ export function Navbar() {
                 className="block p-3 rounded-xl text-base font-semibold text-white hover:bg-charcoal"
               >
                 Who We Help
+              </Link>
+              <Link href="/services" className="block p-3 rounded-xl text-base font-semibold text-white hover:bg-charcoal">
+                Services
               </Link>
               <Link
                 href="/about"
