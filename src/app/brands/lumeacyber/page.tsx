@@ -21,7 +21,9 @@ export default function LumeaCyberPage() {
           <div className="inline-flex items-center gap-2 rounded-full border border-cerulean/30 bg-charcoal px-4 py-2 font-mono text-xs font-semibold text-cerulean">
             <ShieldCheck className="h-4 w-4" /> CYBERSECURITY · AI · DATA SCIENCE
           </div>
-          <span className="logo-trademark mx-auto"><img src={brand.logoUrl} alt="LumeaCyber" className="mx-auto h-auto max-h-20 w-auto max-w-[min(82vw,420px)] object-contain" /></span>
+          <div className="flex w-full justify-center">
+            <span className="logo-trademark"><img src={brand.logoUrl} alt="LumeaCyber" className="block h-auto max-h-20 w-auto max-w-[min(82vw,420px)] object-contain" /></span>
+          </div>
           <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl">
             Understand your digital risks.<br /><span className="text-cerulean">Make technology work smarter.</span>
           </h1>
