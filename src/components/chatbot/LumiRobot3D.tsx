@@ -140,8 +140,8 @@ function RobotModel({ mood }: { mood: RobotMood }) {
       <group ref={torso}>
         <mesh position={[0, -0.16, 0]} castShadow><capsuleGeometry args={[0.315, 0.20, 10, 28]} /><meshStandardMaterial color={material.shell} metalness={0.68} roughness={0.23} /></mesh>
         <mesh position={[0, -0.16, 0.235]} scale={[0.30, 1.12, 0.42]}><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color="#f5fafb" metalness={0.52} roughness={0.2} /></mesh>
-        <mesh position={[0, -0.49, 0.205]} scale={[0.235, 0.16, 0.045]}><capsuleGeometry args={[0.20, 0.08, 8, 20]} /><meshStandardMaterial color={material.dark} metalness={0.82} roughness={0.28} /></mesh>
-        <mesh position={[0, -0.48, 0.252]} scale={[0.19, 0.105, 0.018]}><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial color={material.titanium} metalness={0.86} roughness={0.24} /></mesh>
+        <mesh position={[0, -0.49, 0.205]} scale={[0.18, 0.14, 0.045]}><capsuleGeometry args={[0.20, 0.08, 8, 20]} /><meshStandardMaterial color={material.dark} metalness={0.82} roughness={0.28} /></mesh>
+        <mesh position={[0, -0.48, 0.252]} scale={[0.15, 0.095, 0.018]}><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial color={material.titanium} metalness={0.86} roughness={0.24} /></mesh>
         <mesh position={[0, -0.2, 0.315]}><circleGeometry args={[0.145, 48]} /><meshStandardMaterial color="#122c39" metalness={0.72} roughness={0.2} /></mesh>
         <mesh position={[0, -0.2, 0.329]}><circleGeometry args={[0.112, 48]} /><meshStandardMaterial color="#0a2633" metalness={0.35} roughness={0.18} /></mesh>
         <mesh position={[0, -0.2, 0.345]}><circleGeometry args={[0.073, 48]} /><meshStandardMaterial ref={chestCore} color={material.teal} emissive={material.teal} emissiveIntensity={2} /></mesh>
@@ -149,8 +149,8 @@ function RobotModel({ mood }: { mood: RobotMood }) {
         <mesh position={[0, -0.2, 0.36]}><torusGeometry args={[0.17, 0.004, 8, 72]} /><meshStandardMaterial color={material.pearl} metalness={0.9} roughness={0.18} /></mesh>
         <mesh position={[0, 0.12, 0.24]}><boxGeometry args={[0.2, 0.055, 0.025]} /><meshStandardMaterial color="#193b49" metalness={0.65} roughness={0.25} /></mesh>
         <mesh position={[0, 0.12, 0.257]}><boxGeometry args={[0.12, 0.012, 0.012]} /><meshBasicMaterial color={material.teal} toneMapped={false} /></mesh>
-        <mesh position={[-0.22, -0.43, 0.18]}><boxGeometry args={[0.035, 0.13, 0.035]} /><meshStandardMaterial color={material.titanium} metalness={0.85} /></mesh>
-        <mesh position={[0.22, -0.43, 0.18]}><boxGeometry args={[0.035, 0.13, 0.035]} /><meshStandardMaterial color={material.titanium} metalness={0.85} /></mesh>
+        <mesh position={[-0.17, -0.43, 0.18]}><boxGeometry args={[0.028, 0.13, 0.035]} /><meshStandardMaterial color={material.titanium} metalness={0.85} /></mesh>
+        <mesh position={[0.17, -0.43, 0.18]}><boxGeometry args={[0.028, 0.13, 0.035]} /><meshStandardMaterial color={material.titanium} metalness={0.85} /></mesh>
       </group>
 
       {/* Shoulder shells, separate forearms and articulated hands */}
