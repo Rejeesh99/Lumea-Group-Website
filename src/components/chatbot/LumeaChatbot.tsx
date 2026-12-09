@@ -19,8 +19,8 @@ import {
 } from 'lucide-react';
 
 type AssistantId = 'lumi' | 'cyber' | 'nurse' | 'skill' | 'go';
-type Language = 'en' | 'ml' | 'hi';
-type ChatMessage = { id: number; role: 'assistant' | 'user'; text: string };
+type Language = 'en' | 'ml' | 'hi' | 'kn' | 'ta' | 'te';
+type ChatMessage = { id: number; role: 'assistant' | 'user'; text: string; navigation?: { label: string; url: string }[] };
 type RobotMood = 'idle' | 'greeting' | 'listening' | 'thinking' | 'talking';
 
 const assistants: {
@@ -44,7 +44,7 @@ const copy = {
     online: 'Here to help',
     welcome: 'Hello! Welcome to LUMEA Group.',
     intro: "I’m LUMI, your virtual guide. What would you like to explore today?",
-    explore: 'Explore our brands',
+    explore: 'Choose a LUMEA brand',
     group: 'About LUMEA Group',
     cyber: 'Cybersecurity',
     nurse: 'Nursing education',
@@ -54,9 +54,9 @@ const copy = {
     placeholder: 'Type your message…',
     choose: 'Choose an assistant',
     language: 'Language',
-    preview: 'Interface preview',
-    previewNote: 'Sample replies only — AI answers are not connected yet.',
-    fallback: 'Thanks for your message. This is the interface preview; the live knowledge base and AI responses will be connected in a later stage.',
+    preview: 'Verified FAQ',
+    previewNote: 'Answers are based on LUMEA’s approved knowledge base.',
+    fallback: 'I could not connect to the LUMEA knowledge base right now. Please try again or contact the LUMEA team.',
     switchBack: 'Back to LUMI',
     assistantIntro: 'You are now exploring',
     suggestions: 'You can try one of these topics:',
@@ -67,7 +67,7 @@ const copy = {
     online: 'സഹായിക്കാൻ തയ്യാറാണ്',
     welcome: 'നമസ്കാരം! LUMEA Group-ലേക്ക് സ്വാഗതം.',
     intro: 'ഞാൻ LUMI, നിങ്ങളുടെ വെർച്വൽ സഹായി. ഇന്ന് എന്താണ് അറിയാൻ ആഗ്രഹിക്കുന്നത്?',
-    explore: 'ഞങ്ങളുടെ ബ്രാൻഡുകൾ കാണുക',
+    explore: 'ഒരു LUMEA ബ്രാൻഡ് തിരഞ്ഞെടുക്കുക',
     group: 'LUMEA Group-നെ കുറിച്ച്',
     cyber: 'സൈബർ സുരക്ഷ',
     nurse: 'നഴ്സിംഗ് വിദ്യാഭ്യാസം',
@@ -77,9 +77,9 @@ const copy = {
     placeholder: 'നിങ്ങളുടെ സന്ദേശം എഴുതുക…',
     choose: 'ഒരു സഹായിയെ തിരഞ്ഞെടുക്കുക',
     language: 'ഭാഷ',
-    preview: 'ഇന്റർഫേസ് പ്രിവ്യൂ',
-    previewNote: 'ഇത് മാതൃകാ മറുപടികളാണ് — AI മറുപടികൾ ഇതുവരെ ബന്ധിപ്പിച്ചിട്ടില്ല.',
-    fallback: 'നിങ്ങളുടെ സന്ദേശത്തിന് നന്ദി. ഇത് ഇന്റർഫേസ് പ്രിവ്യൂ ആണ്. യഥാർത്ഥ അറിവുശേഖരവും AI മറുപടികളും അടുത്ത ഘട്ടത്തിൽ ബന്ധിപ്പിക്കും.',
+    preview: 'അംഗീകരിച്ച അറിവുശേഖരം',
+    previewNote: 'LUMEA അംഗീകരിച്ച അറിവുശേഖരത്തെ അടിസ്ഥാനമാക്കിയാണ് മറുപടികൾ.',
+    fallback: 'ഇപ്പോൾ LUMEA അറിവുശേഖരവുമായി ബന്ധപ്പെടാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ LUMEA ടീമുമായി ബന്ധപ്പെടുക.',
     switchBack: 'LUMI-യിലേക്ക് മടങ്ങുക',
     assistantIntro: 'നിങ്ങൾ ഇപ്പോൾ കാണുന്നത്',
     suggestions: 'ഇവയിൽ ഏതെങ്കിലും വിഷയം തിരഞ്ഞെടുക്കാം:',
@@ -90,7 +90,7 @@ const copy = {
     online: 'मदद के लिए उपलब्ध',
     welcome: 'नमस्ते! LUMEA Group में आपका स्वागत है।',
     intro: 'मैं LUMI हूँ, आपका वर्चुअल गाइड। आज आप क्या जानना चाहेंगे?',
-    explore: 'हमारे ब्रांड देखें',
+    explore: 'LUMEA ब्रांड चुनें',
     group: 'LUMEA Group के बारे में',
     cyber: 'साइबर सुरक्षा',
     nurse: 'नर्सिंग शिक्षा',
@@ -100,14 +100,83 @@ const copy = {
     placeholder: 'अपना संदेश लिखें…',
     choose: 'एक सहायक चुनें',
     language: 'भाषा',
-    preview: 'इंटरफ़ेस प्रीव्यू',
-    previewNote: 'ये केवल नमूना जवाब हैं — AI जवाब अभी कनेक्ट नहीं हैं।',
-    fallback: 'आपके संदेश के लिए धन्यवाद। यह इंटरफ़ेस प्रीव्यू है। वास्तविक नॉलेज बेस और AI जवाब अगले चरण में जोड़े जाएंगे।',
+    preview: 'स्वीकृत जानकारी',
+    previewNote: 'जवाब LUMEA के स्वीकृत ज्ञान आधार पर आधारित हैं।',
+    fallback: 'अभी LUMEA ज्ञान आधार से जुड़ नहीं सका। कृपया फिर से प्रयास करें या LUMEA टीम से संपर्क करें।',
     switchBack: 'LUMI पर वापस जाएँ',
     assistantIntro: 'आप अभी देख रहे हैं',
     suggestions: 'आप इनमें से कोई विषय चुन सकते हैं:',
     close: 'चैटबॉट बंद करें',
     open: 'LUMEA चैटबॉट खोलें',
+  },
+  kn: {
+    online: 'ಸಹಾಯಕ್ಕೆ ಸಿದ್ಧ',
+    welcome: 'ನಮಸ್ಕಾರ! LUMEA Group ಗೆ ಸ್ವಾಗತ.',
+    intro: 'ನಾನು LUMI, ನಿಮ್ಮ ವರ್ಚುವಲ್ ಮಾರ್ಗದರ್ಶಿ. ಇಂದು ನೀವು ಏನನ್ನು ತಿಳಿದುಕೊಳ್ಳಲು ಬಯಸುತ್ತೀರಿ?',
+    explore: 'LUMEA ಬ್ರ್ಯಾಂಡ್ ಆಯ್ಕೆಮಾಡಿ',
+    group: 'LUMEA Group ಬಗ್ಗೆ',
+    cyber: 'ಸೈಬರ್ ಭದ್ರತೆ',
+    nurse: 'ನರ್ಸಿಂಗ್ ಶಿಕ್ಷಣ',
+    skill: 'ಕೋರ್ಸ್‌ಗಳು ಮತ್ತು ಕೌಶಲ್ಯಗಳು',
+    go: 'ವಿದೇಶದಲ್ಲಿ ಅಧ್ಯಯನ',
+    contact: 'ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ',
+    placeholder: 'ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಬರೆಯಿರಿ…',
+    choose: 'ಸಹಾಯಕನನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+    language: 'ಭಾಷೆ',
+    preview: 'ಇಂಟರ್ಫೇಸ್ ಪೂರ್ವವೀಕ್ಷಣೆ',
+    previewNote: 'ಇದು ಮಾದರಿ ಇಂಟರ್ಫೇಸ್. ಜ್ಞಾನಕೋಶದ ಸಂಪರ್ಕವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ.',
+    fallback: 'ನಿಮ್ಮ ಸಂದೇಶಕ್ಕೆ ಧನ್ಯವಾದಗಳು. LUMEA ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಲು Contact ಪುಟವನ್ನು ಬಳಸಿ.',
+    switchBack: 'LUMI ಗೆ ಹಿಂತಿರುಗಿ',
+    assistantIntro: 'ನೀವು ಈಗ ಅನ್ವೇಷಿಸುತ್ತಿರುವುದು',
+    suggestions: 'ಈ ವಿಷಯಗಳಲ್ಲಿ ಒಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ:',
+    close: 'ಚಾಟ್‌ಬಾಟ್ ಮುಚ್ಚಿ',
+    open: 'LUMEA ಚಾಟ್‌ಬಾಟ್ ತೆರೆಯಿರಿ',
+  },
+  ta: {
+    online: 'உதவத் தயாராக உள்ளது',
+    welcome: 'வணக்கம்! LUMEA Group-க்கு வரவேற்கிறோம்.',
+    intro: 'நான் LUMI, உங்கள் மெய்நிகர் வழிகாட்டி. இன்று எதைப் பற்றி அறிய விரும்புகிறீர்கள்?',
+    explore: 'LUMEA பிராண்டைத் தேர்ந்தெடுக்கவும்',
+    group: 'LUMEA Group பற்றி',
+    cyber: 'சைபர் பாதுகாப்பு',
+    nurse: 'செவிலியர் கல்வி',
+    skill: 'பாடநெறிகள் மற்றும் திறன்கள்',
+    go: 'வெளிநாட்டில் படிப்பு',
+    contact: 'குழுவைத் தொடர்புகொள்ளுங்கள்',
+    placeholder: 'உங்கள் செய்தியை உள்ளிடுங்கள்…',
+    choose: 'உதவியாளரைத் தேர்ந்தெடுக்கவும்',
+    language: 'மொழி',
+    preview: 'இடைமுக முன்னோட்டம்',
+    previewNote: 'இது மாதிரி இடைமுகம். அறிவுத் தள இணைப்பு தயாராகிக் கொண்டிருக்கிறது.',
+    fallback: 'உங்கள் செய்திக்கு நன்றி. LUMEA குழுவைத் தொடர்புகொள்ள Contact பக்கத்தைப் பயன்படுத்தவும்.',
+    switchBack: 'LUMI-க்கு திரும்பவும்',
+    assistantIntro: 'நீங்கள் தற்போது ஆராய்வது',
+    suggestions: 'இந்த தலைப்புகளில் ஒன்றை முயற்சிக்கலாம்:',
+    close: 'சாட்பாட்டை மூடவும்',
+    open: 'LUMEA சாட்பாட்டைத் திறக்கவும்',
+  },
+  te: {
+    online: 'సహాయం చేయడానికి సిద్ధంగా ఉంది',
+    welcome: 'నమస్కారం! LUMEA Group కు స్వాగతం.',
+    intro: 'నేను LUMI, మీ వర్చువల్ గైడ్. ఈ రోజు మీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?',
+    explore: 'LUMEA బ్రాండ్‌ను ఎంచుకోండి',
+    group: 'LUMEA Group గురించి',
+    cyber: 'సైబర్ భద్రత',
+    nurse: 'నర్సింగ్ విద్య',
+    skill: 'కోర్సులు మరియు నైపుణ్యాలు',
+    go: 'విదేశాల్లో చదువు',
+    contact: 'బృందాన్ని సంప్రదించండి',
+    placeholder: 'మీ సందేశాన్ని టైప్ చేయండి…',
+    choose: 'సహాయకుడిని ఎంచుకోండి',
+    language: 'భాష',
+    preview: 'ఇంటర్‌ఫేస్ ప్రివ్యూ',
+    previewNote: 'ఇది నమూనా ఇంటర్‌ఫేస్. నాలెడ్జ్ బేస్ కనెక్షన్ సిద్ధమవుతోంది.',
+    fallback: 'మీ సందేశానికి ధన్యవాదాలు. LUMEA బృందాన్ని సంప్రదించడానికి Contact పేజీని ఉపయోగించండి.',
+    switchBack: 'LUMI కి తిరిగి వెళ్ళండి',
+    assistantIntro: 'మీరు ప్రస్తుతం అన్వేషిస్తున్నది',
+    suggestions: 'ఈ అంశాలలో ఒకదాన్ని ప్రయత్నించండి:',
+    close: 'చాట్‌బాట్‌ను మూసివేయండి',
+    open: 'LUMEA చాట్‌బాట్‌ను తెరవండి',
   },
 };
 
@@ -125,6 +194,7 @@ export function LumeaChatbot() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [assistantMenuOpen, setAssistantMenuOpen] = useState(false);
   const [input, setInput] = useState('');
+  const [isSending, setIsSending] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [robotMood, setRobotMood] = useState<RobotMood>('idle');
   const messageEndRef = useRef<HTMLDivElement>(null);
@@ -158,19 +228,32 @@ export function LumeaChatbot() {
     setRobotMood('idle');
   };
 
-  const sendMessage = (event?: FormEvent, suggestedText?: string) => {
+  const sendMessage = async (event?: FormEvent, suggestedText?: string) => {
     event?.preventDefault();
-    const text = (suggestedText ?? input).trim();
-    if (!text) return;
-    setRobotMood('thinking');
-    window.setTimeout(() => setRobotMood((mood) => mood === 'thinking' ? 'talking' : mood), 1400);
-    window.setTimeout(() => setRobotMood((mood) => mood === 'talking' ? 'idle' : mood), 5200);
-    setMessages((current) => [
-      ...current,
-      { id: Date.now(), role: 'user', text },
-      { id: Date.now() + 1, role: 'assistant', text: t.fallback },
-    ]);
+    const question = (suggestedText ?? input).trim();
+    if (!question || isSending) return;
+    const userMessageId = Date.now();
+    setMessages((current) => [...current, { id: userMessageId, role: 'user', text: question }]);
     setInput('');
+    setIsSending(true);
+    setRobotMood('thinking');
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, language, assistant: assistantId }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Please try again.');
+      setMessages((current) => [...current, { id: userMessageId + 1, role: 'assistant', text: data.answer || t.fallback, navigation: Array.isArray(data.navigation) ? data.navigation : [] }]);
+      setRobotMood('talking');
+      window.setTimeout(() => setRobotMood((mood) => mood === 'talking' ? 'idle' : mood), 3500);
+    } catch {
+      setMessages((current) => [...current, { id: userMessageId + 1, role: 'assistant', text: t.fallback, navigation: [{ label: 'Contact LUMEA', url: 'https://www.lumeagroup.in/contact' }] }]);
+      setRobotMood('idle');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const quickReplies = [
@@ -245,7 +328,7 @@ export function LumeaChatbot() {
                     </button>
                     {languageOpen && (
                       <div className="absolute right-0 top-11 z-20 w-36 overflow-hidden rounded-xl border border-white/10 bg-[#17212E] p-1 shadow-xl">
-                        {([{ id: 'en', label: 'English' }, { id: 'ml', label: 'മലയാളം' }, { id: 'hi', label: 'हिन्दी' }] as const).map((item) => (
+                        {([{ id: 'en', label: 'English' }, { id: 'hi', label: 'हिन्दी' }, { id: 'ml', label: 'മലയാളം' }, { id: 'kn', label: 'ಕನ್ನಡ' }, { id: 'ta', label: 'தமிழ்' }, { id: 'te', label: 'తెలుగు' }] as const).map((item) => (
                           <button key={item.id} type="button" onClick={() => { setLanguage(item.id); setLanguageOpen(false); }} className={'block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-white/10 ' + (language === item.id ? 'bg-white/10 text-white' : 'text-slate-300')}>
                             {item.label}
                           </button>
@@ -331,10 +414,12 @@ export function LumeaChatbot() {
                   {messages.map((message) => (
                     <div key={message.id} className={'flex ' + (message.role === 'user' ? 'justify-end' : 'justify-start')}>
                       <div className={'max-w-[88%] rounded-2xl px-3.5 py-3 text-sm leading-6 ' + (message.role === 'user' ? 'rounded-br-md bg-[#087EAD] text-white' : 'rounded-bl-md border border-white/10 bg-[#151F2C] text-slate-300')}>
-                        {message.text}
+                        <p className="whitespace-pre-wrap">{message.text}</p>
+                        {message.navigation?.length ? <div className="mt-3 flex flex-wrap gap-2">{message.navigation.map((item) => <a key={item.url + item.label} href={item.url} target={item.url.startsWith('https://www.lumeagroup.in') || item.url.startsWith('https://lumeagroup.in') ? undefined : '_blank'} rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-[#45DCCB]/25 bg-[#45DCCB]/[.07] px-2.5 py-1.5 text-[11px] font-semibold text-[#65E5D4]">{item.label}<ArrowRight className="h-3 w-3" /></a>)}</div> : null}
                       </div>
                     </div>
                   ))}
+                  {isSending && <div className="flex justify-start"><div className="rounded-2xl rounded-bl-md border border-white/10 bg-[#151F2C] px-3.5 py-3 text-xs text-slate-400">LUMI is thinking…</div></div>}
                   <div ref={messageEndRef} />
                 </div>
               )}
@@ -360,7 +445,7 @@ export function LumeaChatbot() {
                   aria-label={t.placeholder}
                   className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none placeholder:text-slate-500"
                 />
-                <button type="submit" aria-label="Send message" disabled={!input.trim()} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#48E2CF] to-[#26B6D7] text-[#061018] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40">
+                <button type="submit" aria-label="Send message" disabled={!input.trim() || isSending} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#48E2CF] to-[#26B6D7] text-[#061018] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40">
                   <Send className="h-4 w-4" />
                 </button>
               </form>
