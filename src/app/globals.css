@@ -319,3 +319,10 @@ main :is(a, button):focus-visible {
 body { color: #E2EAF2; }
 main p, main li { color: #E2EAF2; }
 main small, main label { color: #D6E2ED; }
+
+
+/* High-contrast typography pass for section headings and supporting copy. */
+main :is(h2, h3, h4) { color: #F2F8FF; font-weight: 750; }
+main :is(p, li, small, label) { color: #DCEAF6; font-weight: 550; }
+main :is(.text-slate-400, .text-slate-500, .text-silver\/60) { color: #C5D7E7 !important; }
+main :is(.text-slate-300) { color: #DCEAF6 !important; }
