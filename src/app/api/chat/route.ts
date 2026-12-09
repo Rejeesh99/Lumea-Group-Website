@@ -88,7 +88,7 @@ function localizedBrandRedirect(language: Language, brand: BrandAssistant) {
     hi: 'यह प्रश्न ' + brandConfig[brand].name + ' से संबंधित है। सही जानकारी के लिए ' + brandConfig[brand].name + ' सहायक चुनें।',
     kn: 'ಈ ಪ್ರಶ್ನೆ ' + brandConfig[brand].name + ' ಗೆ ಸಂಬಂಧಿಸಿದೆ. ಸರಿಯಾದ ಮಾಹಿತಿಗಾಗಿ ' + brandConfig[brand].name + ' ಸಹಾಯಕನನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
     ta: 'இந்தக் கேள்வி ' + brandConfig[brand].name + ' பற்றியது. சரியான தகவலுக்கு ' + brandConfig[brand].name + ' உதவியாளரைத் தேர்ந்தெடுக்கவும்.',
-    te: 'ఈ ప్రశ్న ' + brandConfig[brand].name + కు సంబంధించినది. సరైన సమాచారం కోసం ' + brandConfig[brand].name + ' సహాయకుడిని ఎంచుకోండి.',
+    te: 'ఈ ప్రశ్న ' + brandConfig[brand].name + ' కు సంబంధించినది. సరైన సమాచారం కోసం ' + brandConfig[brand].name + ' సహాయకుడిని ఎంచుకోండి.',
   };
   return { answer: labels[language], navigation: [{ label: 'Visit ' + brandConfig[brand].name, url: brandConfig[brand].url }], source: 'brand-redirect' };
 }
