@@ -417,7 +417,7 @@ export function LumeaChatbot() {
 
             <footer className="border-t border-white/[.08] bg-[#0D151D] px-4 pb-3 pt-3">
 
-              <form onSubmit={(event) => sendMessage(event)} className="flex items-center gap-2 rounded-2xl border border-white/10 bg-[#17232D] p-1.5 pl-3 transition focus-within:border-[#45DCCB]/50 focus-within:shadow-[0_0_0_3px_rgba(45,212,191,.07)]">
+              {hasSelectedAssistant && <form onSubmit={(event) => sendMessage(event)} className="flex items-center gap-2 rounded-2xl border border-white/10 bg-[#17232D] p-1.5 pl-3 transition focus-within:border-[#45DCCB]/50 focus-within:shadow-[0_0_0_3px_rgba(45,212,191,.07)]">
                 <input
                   value={input}
                   onChange={(event) => { setInput(event.target.value); setRobotMood(event.target.value ? 'listening' : 'idle'); }}
