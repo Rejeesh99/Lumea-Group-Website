@@ -4,7 +4,6 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import {
-  ArrowLeft,
   ArrowRight,
   Bot,
   ChevronDown,
