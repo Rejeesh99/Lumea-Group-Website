@@ -27,11 +27,13 @@ export default function LumeaNursingPage() {
           </div>
 
           <div className="py-2">
-            <img
-              src={brand.logoWhiteUrl}
-              alt="LumeaNursing"
-              className="h-16 sm:h-20 w-auto mx-auto rounded-lg bg-white px-3 py-2 object-contain filter drop-shadow-[0_0_25px_rgba(45,212,191,0.35)]"
-            />
+            <span className="logo-trademark mx-auto">
+              <img
+                src={brand.logoUrl}
+                alt="LumeaNursing"
+                className="block h-auto max-h-24 w-auto max-w-[min(82vw,420px)] object-contain rounded-md bg-white p-2.5"
+              />
+            </span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-display">
