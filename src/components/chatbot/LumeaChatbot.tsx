@@ -192,7 +192,7 @@ export function LumeaChatbot() {
   const [assistantId, setAssistantId] = useState<AssistantId>('lumi');
   const [language, setLanguage] = useState<Language>('en');
   const [languageOpen, setLanguageOpen] = useState(false);
-  const [assistantMenuOpen, setAssistantMenuOpen] = useState(false);
+  const [hasSelectedAssistant, setHasSelectedAssistant] = useState(false);
   const [input, setInput] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -200,7 +200,6 @@ export function LumeaChatbot() {
   const messageEndRef = useRef<HTMLDivElement>(null);
   const t = copy[language];
   const currentAssistant = assistants.find((assistant) => assistant.id === assistantId) || assistants[0];
-  const AssistantIcon = currentAssistant.icon;
 
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -223,8 +222,16 @@ export function LumeaChatbot() {
 
   const selectAssistant = (id: AssistantId) => {
     setAssistantId(id);
-    setAssistantMenuOpen(false);
+    setHasSelectedAssistant(true);
     setMessages([]);
+    setRobotMood('idle');
+  };
+
+  const showAssistantChoices = () => {
+    setHasSelectedAssistant(false);
+    setAssistantId('lumi');
+    setMessages([]);
+    setInput('');
     setRobotMood('idle');
   };
 
@@ -295,21 +302,21 @@ export function LumeaChatbot() {
                     className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border overflow-hidden"
                     style={{ color: currentAssistant.accent, backgroundColor: currentAssistant.softAccent, borderColor: currentAssistant.accent + '55' }}
                   >
-                    {assistantId === 'lumi' ? <LumiRobot compact mood={robotMood} /> : <AssistantIcon className="h-6 w-6" />}
+                    <LumiRobot compact mood={robotMood} />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h2 className="truncate text-base font-extrabold tracking-wide text-white">{currentAssistant.name}</h2>
+                      <h2 className="truncate text-base font-extrabold tracking-wide text-white">{hasSelectedAssistant ? currentAssistant.name : 'LUMI'}</h2>
                       <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-300">{t.online}</span>
                     </div>
-                    <p className="mt-0.5 truncate text-xs text-slate-400">{currentAssistant.label}</p>
+                    <p className="mt-0.5 truncate text-xs text-slate-400">{hasSelectedAssistant ? currentAssistant.label : 'LUMEA Group Assistant'}</p>
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
                   <div className="relative">
                     <button
                       type="button"
-                      onClick={() => { setLanguageOpen(!languageOpen); setAssistantMenuOpen(false); }}
+                      onClick={() => setLanguageOpen(!languageOpen)}
                       className="flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 text-xs font-semibold text-slate-200 hover:bg-white/10"
                       aria-label={t.language}
                       aria-expanded={languageOpen}
@@ -334,59 +341,64 @@ export function LumeaChatbot() {
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-2">
-                <button type="button" onClick={() => { setAssistantMenuOpen(!assistantMenuOpen); setLanguageOpen(false); }} className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-[11px] font-semibold text-slate-200 hover:border-white/20 hover:bg-white/5">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: currentAssistant.accent }} />
-                  {t.choose}
-                  <ChevronDown className="h-3 w-3" />
-                </button>
-              </div>
-
-              {assistantMenuOpen && (
-                <div className="absolute left-4 right-4 top-[122px] z-20 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-[#17212E] p-2 shadow-2xl">
-                  {assistants.map((assistant) => {
-                    const Icon = assistant.icon;
-                    return (
-                      <button key={assistant.id} type="button" onClick={() => selectAssistant(assistant.id)} className="flex items-center gap-2 rounded-xl p-2.5 text-left hover:bg-white/10">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" style={{ color: assistant.accent, backgroundColor: assistant.softAccent }}>
-                          <Icon className="h-4 w-4" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-xs font-bold text-white">{assistant.name}</span>
-                          <span className="block truncate text-[10px] text-slate-400">{assistant.label}</span>
-                        </span>
-                      </button>
-                    );
-                  })}
+              {hasSelectedAssistant && (
+                <div className="mt-3 flex justify-end">
+                  <button type="button" onClick={showAssistantChoices} className="rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-[11px] font-semibold text-slate-200 transition hover:border-white/20 hover:bg-white/5">
+                    Change assistant
+                  </button>
                 </div>
               )}
             </header>
 
             <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
               {messages.length === 0 ? (
-                <div className="space-y-4">
-                  <div className="flex justify-center pt-1">
-                    <div className="relative flex h-[190px] w-[190px] items-center justify-center rounded-[28px] bg-[radial-gradient(circle_at_50%_42%,rgba(59,244,248,0.10),rgba(0,174,239,0.025)_58%,transparent_78%)]">
-                      <motion.span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute bottom-3 h-3 w-24 rounded-full bg-[#45DCCB]/25 blur-md"
-                        animate={{ scaleX: [0.88, 1.08, 0.88], opacity: [0.42, 0.7, 0.42] }}
-                        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-                      />
-                      <motion.div
-                        className="relative z-10 flex h-full w-full items-center justify-center"
-                        animate={{ y: [0, -5, 0] }}
-                        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-                      >
-                        {assistantId === 'lumi' ? <LumiRobot mood={robotMood} /> : <AssistantIcon className="h-12 w-12" style={{ color: currentAssistant.accent }} />}
-                      </motion.div>
+                !hasSelectedAssistant ? (
+                  <div className="flex min-h-full flex-col items-center justify-center gap-4 py-2">
+                    <motion.div
+                      className="flex h-[88px] w-[88px] items-center justify-center"
+                      animate={{ y: [0, -4, 0] }}
+                      transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                    >
+                      <LumiRobot compact mood={robotMood} />
+                    </motion.div>
+                    <div className="max-w-[320px] text-center">
+                      <p className="text-xl font-extrabold leading-snug text-white">{t.welcome}</p>
+                      <p className="mx-auto mt-2 text-base leading-7 text-slate-200">{t.intro}</p>
                     </div>
+                    <div className="grid w-full grid-cols-2 gap-2 pt-1">
+                      {assistants.map((assistant, index) => {
+                        const Icon = assistant.icon;
+                        return (
+                          <button
+                            key={assistant.id}
+                            type="button"
+                            onClick={() => selectAssistant(assistant.id)}
+                            className={'flex min-h-[66px] items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition hover:-translate-y-0.5 hover:bg-white/[.07] ' + (index === 4 ? 'col-span-2' : '')}
+                            style={{ borderColor: assistant.accent + '55', backgroundColor: assistant.softAccent }}
+                          >
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ color: assistant.accent, backgroundColor: assistant.accent + '18' }}>
+                              <Icon className="h-4 w-4" />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-xs font-extrabold text-white">{assistant.name}</span>
+                              <span className="mt-0.5 block truncate text-[10px] leading-4 text-slate-300">{assistant.label}</span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="text-center text-[11px] leading-5 text-slate-400">Choose an assistant to get information from that brand.</p>
                   </div>
-                  <div className="text-center">
-                    <p className="text-lg font-bold text-white">{assistantId === 'lumi' ? t.welcome : currentAssistant.label}</p>
-                    <p className="mx-auto mt-2 max-w-[300px] text-sm leading-6 text-slate-400">{assistantId === 'lumi' ? t.intro : currentAssistant.description + '. ' + t.assistantIntro + ' ' + currentAssistant.name + '.'}</p>
+                ) : (
+                  <div className="flex h-full flex-col items-center justify-center gap-3 py-4 text-center">
+                    <div className="flex h-[82px] w-[82px] items-center justify-center">
+                      <LumiRobot compact mood={robotMood} />
+                    </div>
+                    <p className="text-lg font-bold text-white">{currentAssistant.label}</p>
+                    <p className="max-w-[290px] text-sm leading-6 text-slate-300">{currentAssistant.description}. You are now chatting with {currentAssistant.name}.</p>
+                    <p className="text-xs text-slate-400">Ask a question to get started.</p>
                   </div>
-                </div>
+                )
               ) : (
                 <div className="space-y-4">
                   {messages.map((message) => (
@@ -404,11 +416,7 @@ export function LumeaChatbot() {
             </div>
 
             <footer className="border-t border-white/[.08] bg-[#0D151D] px-4 pb-3 pt-3">
-              {assistantId !== 'lumi' && (
-                <button type="button" onClick={() => selectAssistant('lumi')} className="mb-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#43C5F5] hover:text-white">
-                  <ArrowLeft className="h-3 w-3" /> {t.switchBack}
-                </button>
-              )}
+
               <form onSubmit={(event) => sendMessage(event)} className="flex items-center gap-2 rounded-2xl border border-white/10 bg-[#17232D] p-1.5 pl-3 transition focus-within:border-[#45DCCB]/50 focus-within:shadow-[0_0_0_3px_rgba(45,212,191,.07)]">
                 <input
                   value={input}
@@ -422,7 +430,7 @@ export function LumeaChatbot() {
                 <button type="submit" aria-label="Send message" disabled={!input.trim() || isSending} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#48E2CF] to-[#26B6D7] text-[#061018] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40">
                   <Send className="h-4 w-4" />
                 </button>
-              </form>
+              </form>}
               <p className="mt-2 text-center text-[9px] tracking-wide text-slate-600">LUMEA GROUP · VIRTUAL ASSISTANT</p>
             </footer>
           </section>
