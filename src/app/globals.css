@@ -326,3 +326,23 @@ main :is(h2, h3, h4) { color: #F2F8FF; font-weight: 750; }
 main :is(p, li, small, label) { color: #DCEAF6; font-weight: 550; }
 main :is(.text-slate-400, .text-slate-500, .text-silver\/60) { color: #C5D7E7 !important; }
 main :is(.text-slate-300) { color: #DCEAF6 !important; }
+
+
+/* Trademark marker for every full brand logo lockup. */
+.logo-trademark {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: 100%;
+}
+.logo-trademark::after {
+  content: "™";
+  position: absolute;
+  top: -0.35rem;
+  right: -0.85rem;
+  color: #ffffff;
+  font-size: 0.72rem;
+  line-height: 1;
+  font-weight: 800;
+  text-shadow: 0 0 8px rgba(0, 174, 239, 0.65);
+}
