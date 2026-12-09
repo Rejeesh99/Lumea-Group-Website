@@ -35,12 +35,12 @@ export default function LumeaSkillPage() {
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-display">
-            Skills and languages<br />
-            <span className="text-rose">that open the next door.</span>
+            Learn Skills Today<br />
+            <span className="text-rose">Empower Tomorrow</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            {brand.lede}
+            <span className="mb-1 block text-lg font-bold text-white">Language isn’t a limit.</span>{brand.lede}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
