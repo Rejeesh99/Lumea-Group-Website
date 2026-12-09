@@ -117,7 +117,7 @@ export async function POST(request: NextRequest) {
         ta: 'வணக்கம்! நான் LUMEA Group உதவியாளர் LUMI. இன்று உங்களுக்கு எப்படி உதவலாம்?',
         te: 'నమస్కారం! నేను LUMEA Group సహాయకుడు LUMI. ఈరోజు మీకు ఎలా సహాయపడగలను?',
       };
-      return NextResponse.json({ answer: greetings[language], navigation: [{ label: 'Explore all brands', url: 'https://www.lumeagroup.in/brands' }], source: 'greeting' });
+      return NextResponse.json({ answer: greetings[language], navigation: [], source: 'greeting' });
     }
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
     const languageNames: Record<Language,string> = { en:'English', ml:'Malayalam', hi:'Hindi', kn:'Kannada', ta:'Tamil', te:'Telugu' };
@@ -156,7 +156,7 @@ export async function POST(request: NextRequest) {
         ta: 'சான்றிதழ் கிடைப்பது LUMEA பிராண்ட் மற்றும் திட்டத்தைப் பொறுத்தது. எந்த பிராண்ட் அல்லது திட்டத்தைப் பற்றி கேட்கிறீர்கள்?',
         te: 'సర్టిఫికేట్ లభ్యత LUMEA బ్రాండ్ మరియు ప్రోగ్రామ్‌పై ఆధారపడి ఉంటుంది. మీరు ఏ బ్రాండ్ లేదా ప్రోగ్రామ్ గురించి అడుగుతున్నారు?',
       };
-      return NextResponse.json({ answer: clarification[language], navigation: [{ label: 'Explore all brands', url: 'https://www.lumeagroup.in/brands' }], source: 'clarification' });
+      return NextResponse.json({ answer: clarification[language], navigation: [], source: 'clarification' });
     }
     const ranked = faqs.map((faq) => ({ faq, score: score(questionForRanking, faq) })).sort((a,b) => b.score - a.score);
     const best = direct || ranked[0]?.faq;
