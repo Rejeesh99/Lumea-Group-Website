@@ -308,7 +308,6 @@ export function LumeaChatbot() {
                       </motion.div>
                       <span className="absolute bottom-2 right-2 h-4 w-4 rounded-full border-2 border-[#0D151D] bg-emerald-400" title="Online" />
                     </div>
-                    </div>
                   </div>
                   <div className="text-center">
                     <p className="text-lg font-bold text-white">{assistantId === 'lumi' ? t.welcome : currentAssistant.label}</p>
