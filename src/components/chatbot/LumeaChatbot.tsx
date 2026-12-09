@@ -366,7 +366,7 @@ export function LumeaChatbot() {
               {messages.length === 0 ? (
                 <div className="space-y-4">
                   <div className="flex justify-center pt-1">
-                    <div className="relative flex h-[190px] w-[190px] items-center justify-center rounded-[28px] border border-[#3bf4f8]/15 bg-[radial-gradient(circle_at_50%_42%,rgba(59,244,248,0.12),rgba(0,174,239,0.03)_58%,transparent_78%)]">
+                    <div className="relative flex h-[190px] w-[190px] items-center justify-center rounded-[28px] bg-[radial-gradient(circle_at_50%_42%,rgba(59,244,248,0.10),rgba(0,174,239,0.025)_58%,transparent_78%)]">
                       <motion.span
                         aria-hidden="true"
                         className="pointer-events-none absolute bottom-3 h-3 w-24 rounded-full bg-[#45DCCB]/25 blur-md"
@@ -380,7 +380,6 @@ export function LumeaChatbot() {
                       >
                         {assistantId === 'lumi' ? <LumiRobot mood={robotMood} /> : <AssistantIcon className="h-12 w-12" style={{ color: currentAssistant.accent }} />}
                       </motion.div>
-                      <span className="absolute bottom-2 right-2 h-4 w-4 rounded-full border-2 border-[#0D151D] bg-emerald-400" title="Online" />
                     </div>
                   </div>
                   <div className="text-center">
