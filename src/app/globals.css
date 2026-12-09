@@ -338,8 +338,8 @@ main :is(.text-slate-300) { color: #DCEAF6 !important; }
 .logo-trademark::after {
   content: "™";
   position: absolute;
-  top: -0.12rem;
-  right: -0.28rem;
+  top: -0.2rem;
+  right: -0.9rem;
   color: #ffffff;
   font-size: 0.38rem;
   line-height: 1;
