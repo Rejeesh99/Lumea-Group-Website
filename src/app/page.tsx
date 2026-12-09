@@ -141,7 +141,7 @@ export default function HomePage() {
             <p className="text-base leading-relaxed text-slate-300">
               LUMEA brings together four specialist businesses across technology, professional learning, nursing education and global education guidance.
             </p>
-            <p className="text-sm leading-relaxed text-silver">
+            <p className="max-w-2xl text-base font-semibold leading-7 text-slate-100 sm:text-lg sm:leading-8">
               Each brand has its own expertise and community. Together, they create practical opportunities for organisations, learners, professionals and families.
             </p>
             <blockquote className="rounded-xl border-l-2 border-cerulean bg-jet/80 p-4 text-sm italic text-white">
@@ -221,11 +221,11 @@ export default function HomePage() {
                 </div>
 
                 <div className="py-2 mb-2">
-                  <img
-                    src={brand.logoWhiteUrl}
+                  <span className="logo-trademark"><img
+                    src={brand.logoUrl}
                     alt={brand.name}
-                    className="h-10 sm:h-11 w-auto object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
-                  />
+                    className="h-auto max-h-12 w-auto max-w-[220px] object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
+                  /></span>
                 </div>
                 <p className="text-sm text-slate-300 leading-relaxed mb-6">
                   {brand.headline}
