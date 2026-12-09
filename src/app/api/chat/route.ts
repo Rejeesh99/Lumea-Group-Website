@@ -57,7 +57,8 @@ function resolveDirectFAQ(question: string): FAQ | undefined {
   }
   if (has('contact','contact details','phone','email','reach','call','whatsapp')) return faqs.find(f => f.id === 125);
   if (has('where is','location','located','address')) return faqs.find(f => f.id === 11);
-  if (has('service','services','provided','offering','offerings') && has('lumea','group','provide','provided','offer','offers','offering','offerings')) return faqs.find(f => f.id === 113);
+  if (/\b(what|which|tell me|list|explain)\b/.test(q) && /\b(services?|offerings?|provided|provide)\b/.test(q)) return faqs.find(f => f.id === 113);
+  if (/\b(what does lumea group do|what does lumea do|what services do you provide|what services are provided|services provided)\b/.test(q)) return faqs.find(f => f.id === 113);
   if (has('what is cybersecurity')) return faqs.find(f => f.id === 18);
   if (has('lumea group','about lumea','what is lumea')) return faqs.find(f => f.id === 1);
   return undefined;
@@ -165,7 +166,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ answer: introductions[language], navigation: [], source: 'assistant-identity' });
     }
 
-    const leadershipQuestion = /\\b(directors?|advisors?|leadership|management team)\\b/i.test(question);
+    const leadershipQuestion = /\b(directors?|advisors?|leadership|management team|who leads|company leaders)\b/i.test(question);
     if (leadershipQuestion && assistant === 'lumi') {
       const leadershipAnswers: Record<Language,string> = {
         en: "You can explore LUMEA Group's leadership on the Directors and Advisors pages. The website currently has these sections, but the individual names and biographies still need to be populated with the approved profiles.",
