@@ -139,7 +139,7 @@ function RobotModel({ mood }: { mood: RobotMood }) {
       {/* Sculpted torso, layered ceramic breastplate and reactor */}
       <group ref={torso}>
         <mesh position={[0, -0.16, 0]} castShadow><capsuleGeometry args={[0.315, 0.20, 10, 28]} /><meshStandardMaterial color={material.shell} metalness={0.68} roughness={0.23} /></mesh>
-        <mesh position={[0, -0.16, 0.235]} scale={[0.30, 1.12, 0.42]}><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color="#f5fafb" metalness={0.52} roughness={0.2} /></mesh>
+        <mesh position={[0, -0.16, 0.235]} scale={[0.30, 0.42, 0.42]}><sphereGeometry args={[1, 48, 32]} /><meshStandardMaterial color="#f5fafb" metalness={0.52} roughness={0.2} /></mesh>
         <mesh position={[0, -0.49, 0.205]} scale={[0.18, 0.14, 0.045]}><capsuleGeometry args={[0.20, 0.08, 8, 20]} /><meshStandardMaterial color={material.dark} metalness={0.82} roughness={0.28} /></mesh>
         <mesh position={[0, -0.48, 0.252]} scale={[0.15, 0.095, 0.018]}><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial color={material.titanium} metalness={0.86} roughness={0.24} /></mesh>
         <mesh position={[0, -0.2, 0.315]}><circleGeometry args={[0.145, 48]} /><meshStandardMaterial color="#122c39" metalness={0.72} roughness={0.2} /></mesh>
