@@ -343,22 +343,22 @@ export function LumeaChatbot() {
               )}
             </header>
 
-            <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
+            <div className={`min-h-0 flex-1 space-y-3 px-4 ${!hasSelectedAssistant && messages.length === 0 ? "overflow-hidden py-2" : "overflow-y-auto py-4"}`}>
               {messages.length === 0 ? (
                 !hasSelectedAssistant ? (
-                  <div className="flex min-h-full flex-col items-center justify-center gap-2 py-1">
+                  <div className="flex min-h-full flex-col items-center justify-center gap-1.5 py-0">
                     <motion.div
-                      className="flex h-[58px] w-[58px] items-center justify-center"
+                      className="flex h-[104px] w-[104px] items-center justify-center"
                       animate={{ y: [0, -4, 0] }}
                       transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
                     >
-                      <LumiRobot compact mood={robotMood} />
+                      <div className="h-full w-full scale-[1.3]"><LumiRobot compact mood={robotMood} /></div>
                     </motion.div>
                     <div className="max-w-[320px] text-center">
                       <p className="text-lg font-extrabold leading-tight text-white">{t.welcome}</p>
                       <p className="mx-auto mt-1 text-sm leading-5 text-slate-200">{t.intro}</p>
                     </div>
-                    <div className="grid w-full grid-cols-2 gap-1.5 pt-0.5">
+                    <div className="grid w-full grid-cols-2 gap-1.5 pt-0">
                       {assistants.map((assistant, index) => {
                         const Icon = assistant.icon;
                         return (
@@ -366,7 +366,7 @@ export function LumeaChatbot() {
                             key={assistant.id}
                             type="button"
                             onClick={() => selectAssistant(assistant.id)}
-                            className={'flex min-h-[52px] items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-left transition hover:-translate-y-0.5 hover:bg-white/[.07] ' + (index === 4 ? 'col-span-2' : '')}
+                            className={'flex min-h-[48px] items-center gap-1.5 rounded-xl border px-2.5 py-1 text-left transition hover:-translate-y-0.5 hover:bg-white/[.07] ' + (index === 4 ? 'col-span-2' : '')}
                             style={{ borderColor: assistant.accent + '55', backgroundColor: assistant.softAccent }}
                           >
                             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ color: assistant.accent, backgroundColor: assistant.accent + '18' }}>
