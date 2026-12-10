@@ -18,7 +18,7 @@ export const LUMEA_FAQS = [
   {
     "id": 2,
     "question": "What does LUMEA Group do?",
-    "answer": "Through its specialised brands, LUMEA Group focuses on areas including cybersecurity, nursing education, language and professional skills development, and international education guidance.",
+    "answer": "Through its specialised brands, LUMEA Group focuses on areas including cybersecurity, app-based nursing learning, language and professional skills development, and international education guidance.",
     "navigation": [
       {
         "label": "All brands",
@@ -48,7 +48,7 @@ export const LUMEA_FAQS = [
   {
     "id": 4,
     "question": "What does each LUMEA brand focus on?",
-    "answer": "LUMEACYBER focuses on cybersecurity; LUMEANURSING focuses on nursing education and nursing apps; LUMEASKILL focuses on language learning and professional skills development; and LUMEAGO focuses on international education guidance.",
+    "answer": "LUMEACYBER focuses on cybersecurity; LUMEANURSING focuses on app-based nursing learning; LUMEASKILL focuses on language learning and professional skills development; and LUMEAGO focuses on international education guidance.",
     "navigation": [
       {
         "label": "All brands",
@@ -107,7 +107,7 @@ export const LUMEA_FAQS = [
   {
     "id": 9,
     "question": "How can I find the right LUMEA brand for my needs?",
-    "answer": "If you need cybersecurity-related information, explore LUMEACYBER. For nursing education and apps, explore LUMEANURSING. For language or professional skills learning, explore LUMEASKILL. For study-abroad and international education guidance, explore LUMEAGO.",
+    "answer": "If you need cybersecurity-related information, explore LUMEACYBER. For app-based nursing learning, explore LUMEANURSING. For language or professional skills learning, explore LUMEASKILL. For study-abroad and international education guidance, explore LUMEAGO.",
     "navigation": [
       {
         "label": "All brands",
@@ -1323,7 +1323,7 @@ export const LUMEA_FAQS = [
   {
     "id": 113,
     "question": "What services does LUMEA Group provide?",
-    "answer": "LUMEA Group brings together services and initiatives across its four brands: cybersecurity through LUMEACYBER, nursing education through LUMEANURSING, language and professional skills development through LUMEASKILL, and international education guidance through LUMEAGO. Specific offerings must be confirmed with each brand.",
+    "answer": "LUMEA Group brings together services and initiatives across its four brands: cybersecurity through LUMEACYBER, app-based nursing learning through LUMEANURSING, language and professional skills development through LUMEASKILL, and international education guidance through LUMEAGO. Specific offerings must be confirmed with each brand.",
     "navigation": [
       {
         "label": "Explore LUMEA solutions",
@@ -1342,7 +1342,7 @@ export const LUMEA_FAQS = [
   {
     "id": 114,
     "question": "How do I find a service relevant to me?",
-    "answer": "Choose the brand that matches your requirement: LUMEACYBER for cybersecurity, LUMEANURSING for nursing education, LUMEASKILL for language and professional skills, or LUMEAGO for international education guidance.",
+    "answer": "Choose the brand that matches your requirement: LUMEACYBER for cybersecurity, LUMEANURSING for app-based nursing learning, LUMEASKILL for language and professional skills, or LUMEAGO for international education guidance.",
     "navigation": [
       {
         "label": "Explore LUMEA solutions",
