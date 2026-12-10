@@ -7,8 +7,8 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Accordion } from '@/components/ui/Accordion';
 
 export const metadata: Metadata = {
-  title: 'LumeaNursing — Nursing Education Technology',
-  description: 'Better nursing education, built with care and supported by technology. Supplementary digital nursing curriculum support, clinical simulation methodologies, and CPD modules.',
+  title: 'LumeaNursing — App-Based Nursing Learning Platform',
+  description: 'An app-based nursing learning platform with digital resources and clinical learning support for nursing students and professionals.',
 };
 
 export default function LumeaNursingPage() {
@@ -23,7 +23,7 @@ export default function LumeaNursingPage() {
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-[#2DD4BF]/30 text-[#2DD4BF] text-xs font-mono font-semibold">
             <HeartPulse className="w-3.5 h-3.5" />
-            <span>HEALTHCARE EDUCATION TECHNOLOGY</span>
+            <span>APP-BASED NURSING LEARNING</span>
           </div>
 
           <div className="py-2">
@@ -37,7 +37,7 @@ export default function LumeaNursingPage() {
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-display">
-            Better nursing education,<br />
+            App-based nursing learning,<br />
             <span className="text-[#2DD4BF]">built with care</span> and supported by technology.
           </h1>
 
@@ -57,7 +57,7 @@ export default function LumeaNursingPage() {
               href="#services"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white bg-charcoal border border-graphite hover:border-slate-400 transition-colors"
             >
-              <span>View Educational Scope</span>
+              <span>Explore the Learning Platform</span>
             </a>
           </div>
         </div>
@@ -71,10 +71,10 @@ export default function LumeaNursingPage() {
           </div>
           <div className="space-y-1">
             <strong className="block text-amber-300 font-semibold text-sm">
-              Academic & Professional Notice:
+              Learning & Professional Notice:
             </strong>
             <p>
-              LumeaNursing provides supplementary digital educational resources and continuing professional development. We do not replace statutory nursing education programmes, grant legal nursing licenses or registration to practise, or guarantee hospital/overseas employment.
+              LumeaNursing is an app-based learning platform providing supplementary nursing learning resources. It does not replace accredited nursing programmes or supervised clinical practice, grant nursing licences or registration, or guarantee employment.
             </p>
           </div>
         </div>
@@ -84,13 +84,13 @@ export default function LumeaNursingPage() {
       <section id="services" className="py-20 px-4 sm:px-6 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-xs uppercase tracking-widest font-mono text-[#2DD4BF] font-semibold">
-            Programmes & Capabilities
+            App-Based Learning Features
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
-            Nursing Education & Skill Development
+            Nursing Learning & Clinical Skills
           </h2>
           <p className="text-sm text-silver">
-            Current curriculum support frameworks alongside our planned simulation technology roadmap.
+            App-based nursing learning resources, with additional simulation and interactive features planned for future development.
           </p>
         </div>
 
@@ -168,10 +168,10 @@ export default function LumeaNursingPage() {
       <section className="py-16 text-center border-t border-graphite/60 px-4">
         <div className="max-w-2xl mx-auto space-y-4">
           <h3 className="text-2xl sm:text-3xl font-bold text-white font-display">
-            Enhance your nursing curriculum or skills
+            Strengthen your nursing knowledge through app-based learning
           </h3>
           <p className="text-xs sm:text-sm text-silver">
-            Connect with our academic advisors to discuss institutional partnerships or CPD training modules.
+            Contact the LumeaNursing team to learn about app access, available learning resources and institutional enquiries.
           </p>
           <div className="pt-2">
             <Link
