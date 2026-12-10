@@ -139,7 +139,7 @@ export default function HomePage() {
               Different expertise.<br /><span className="text-cerulean">One shared purpose.</span>
             </h2>
             <p className="text-base leading-relaxed text-slate-300">
-              LUMEA brings together four specialist businesses across technology, professional learning, nursing education and global education guidance.
+              LUMEA brings together four specialist businesses across technology, professional learning, app-based nursing learning and global education guidance.
             </p>
             <p className="max-w-2xl text-base font-semibold leading-7 text-slate-100 sm:text-lg sm:leading-8">
               Each brand has its own expertise and community. Together, they create practical opportunities for organisations, learners, professionals and families.
@@ -542,7 +542,7 @@ export default function HomePage() {
           </h2>
 
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Whether you are exploring technology services, professional development, nursing education, or global study guidance, our team in Kochi is ready to help.
+            Whether you are exploring technology services, professional development, app-based nursing learning, or global study guidance, our team in Kochi is ready to help.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
