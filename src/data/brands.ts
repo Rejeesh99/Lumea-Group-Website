@@ -510,10 +510,10 @@ export const GROUP_SOLUTIONS = [
     title: 'Learning & Human Progress',
     brand: 'LumeaNursing & LumeaSkill',
     brandId: 'nursing',
-    shortDesc: 'Technology-enabled nursing education, professional language mastery, international exam preparation, and global study guidance.',
+    shortDesc: 'App-based nursing learning, professional language mastery, international exam preparation, and global study guidance.',
     fullDesc: 'Technology reaches its highest purpose when it enables human potential. Across healthcare, linguistics, and international education, LUMEA Group designs learning experiences that provide tangible skills and global mobility.',
     keyCapabilities: [
-      'Healthcare & Nursing Education Technology Support',
+      'App-Based Nursing Learning Platform Support',
       'International Language Instruction (German, English)',
       'Certified Examination Coaching (IELTS, OET)',
       'Ethical Global Education Guidance (LumeaGo)'
