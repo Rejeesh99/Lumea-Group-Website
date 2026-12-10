@@ -145,7 +145,7 @@ export default function HomePage() {
               Each brand has its own expertise and community. Together, they create practical opportunities for organisations, learners, professionals and families.
             </p>
             <blockquote className="rounded-xl border-l-2 border-cerulean bg-jet/80 p-4 text-sm italic text-white">
-              &ldquo;Technology should create opportunity. People bring it to life.&rdquo;
+              &ldquo;Technology creates opportunity, People bring it to life.&rdquo;
             </blockquote>
             <Link href="/about" className="inline-flex items-center gap-2 text-sm font-semibold text-cerulean transition-colors hover:text-white">
               Discover the LUMEA story <ArrowRight className="h-4 w-4" />
