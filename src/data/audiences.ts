@@ -44,7 +44,7 @@ export const AUDIENCE_PATHWAYS: AudiencePathway[] = [
     ],
     howWeHelp: [
       'Design and architectural consulting for institutional cyber labs',
-      'Simulation-based nursing education support and case frameworks',
+      'App-based nursing learning platform and digital clinical scenario resources',
       'Campus-wide linguistic and professional skill training cohorts',
       'Transparent international education orientation for student bodies'
     ],
