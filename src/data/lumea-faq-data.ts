@@ -560,7 +560,7 @@ export const LUMEA_FAQS = [
   {
     "id": 48,
     "question": "What is LUMEANURSING?",
-    "answer": "LUMEANURSING is the nursing education and professional development-focused brand within LUMEA Group.",
+    "answer": "LUMEANURSING is the app-based nursing learning platform within LUMEA Group, supporting nursing students and professionals with accessible digital learning resources.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -571,7 +571,7 @@ export const LUMEA_FAQS = [
   {
     "id": 49,
     "question": "What does LUMEANURSING focus on?",
-    "answer": "Find your path with AI-powered guidance through world-class nursing courses and microlearning, alongside verified opportunities with ethical employers.",
+    "answer": "LUMEANURSING focuses on app-based nursing learning, offering digital resources and microlearning to support nursing students and professionals.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -581,8 +581,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 50,
-    "question": "Who can benefit from nursing education programmes?",
-    "answer": "Depending on the programme, potential learners may include nursing students, qualified nurses, educators and other healthcare professionals. Eligibility must be confirmed for each programme.",
+    "question": "Who can use the LUMEANURSING app-based learning platform?",
+    "answer": "The platform is intended to support nursing students, qualified nurses, educators and healthcare institutions. Available content and access requirements should be confirmed with the LumeaNursing team.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -593,7 +593,7 @@ export const LUMEA_FAQS = [
   {
     "id": 51,
     "question": "Does LUMEANURSING provide learning for nursing students?",
-    "answer": "LUMEANURSING focuses on nursing education by providing support and learning through its apps.",
+    "answer": "LUMEANURSING provides an app-based learning platform with digital resources to support nursing students.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -604,7 +604,7 @@ export const LUMEA_FAQS = [
   {
     "id": 52,
     "question": "Does LUMEANURSING support qualified nurses?",
-    "answer": "LUMEANURSING's focus includes nursing professional development. Contact the team to confirm the programmes available to qualified nurses.",
+    "answer": "Qualified nurses can use the app-based learning platform for ongoing knowledge development. Contact the team to confirm the content currently available.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -614,8 +614,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 53,
-    "question": "What is nursing professional development?",
-    "answer": "Nursing professional development is ongoing learning that helps nurses maintain, improve and expand the knowledge and skills needed for professional practice.",
+    "question": "How does the app support ongoing nursing learning?",
+    "answer": "The app-based learning platform supports ongoing learning by providing digital resources that help nurses refresh and build knowledge relevant to professional practice.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -636,8 +636,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 55,
-    "question": "What is simulation-based nursing education?",
-    "answer": "Simulation-based nursing education uses simulated clinical situations, equipment or scenarios to help learners practise clinical decision-making and skills in a controlled learning environment.",
+    "question": "What is simulation-based nursing learning?",
+    "answer": "Simulation-based nursing learning uses digital or simulated clinical scenarios to help learners explore clinical decision-making and practise knowledge in a structured learning environment.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -658,8 +658,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 57,
-    "question": "What is a nursing simulation lab?",
-    "answer": "A nursing simulation lab is a learning environment equipped to recreate selected clinical situations for teaching, practice and assessment.",
+    "question": "How are clinical scenarios used in the app?",
+    "answer": "The app can present structured clinical scenarios that allow learners to work through situations and strengthen their understanding. These digital activities do not replace supervised clinical practice.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -669,8 +669,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 58,
-    "question": "Can simulation training replace real clinical experience?",
-    "answer": "No. Simulation can complement clinical education and provide structured practice, but it does not automatically replace supervised clinical experience or required placements.",
+    "question": "Can app-based learning replace real clinical experience?",
+    "answer": "No. App-based learning can complement nursing studies and support knowledge development, but it does not replace supervised clinical experience or required clinical placements.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -680,8 +680,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 59,
-    "question": "Are LUMEANURSING programmes online or classroom-based?",
-    "answer": "LUMEANURSING learning is available online through its apps.",
+    "question": "How is LUMEANURSING learning delivered?",
+    "answer": "LUMEANURSING provides app-based learning, allowing users to access available digital learning resources online.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -691,8 +691,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 60,
-    "question": "How long do the programmes take?",
-    "answer": "Programme duration depends on the specific course. Contact the team for current schedules and duration.",
+    "question": "How long does app-based learning take?",
+    "answer": "Learning time depends on the content and the learner's pace. Contact the LumeaNursing team for details about current learning resources.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -702,8 +702,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 61,
-    "question": "Are there eligibility requirements?",
-    "answer": "Eligibility requirements depend on the programme. The LUMEANURSING team can provide the relevant entry criteria.",
+    "question": "Are there requirements to access the LUMEANURSING app?",
+    "answer": "Access requirements may depend on the app and its available content. Contact the LumeaNursing team for current details.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -713,8 +713,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 62,
-    "question": "Do participants receive a certificate?",
-    "answer": "No. Certificates are not currently available for LUMEANURSING. This is a support-based learning programme.",
+    "question": "Does the LUMEANURSING app provide certificates?",
+    "answer": "Certificates are not currently available through LUMEANURSING. The app-based platform currently focuses on supplementary learning support.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -724,8 +724,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 63,
-    "question": "Are LUMEANURSING programmes accredited?",
-    "answer": "No. This is a support-based learning programme.",
+    "question": "Is the LUMEANURSING app an accredited nursing programme?",
+    "answer": "No. LUMEANURSING is a supplementary app-based learning platform, not an accredited nursing qualification or licensing programme.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -735,8 +735,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 64,
-    "question": "What topics are covered in nursing training?",
-    "answer": "Topics may vary by programme and can include clinical skills, patient care concepts, communication, professional practice and simulation-based learning. The exact curriculum should be confirmed with the team.",
+    "question": "What topics are covered in the LUMEANURSING app?",
+    "answer": "Available learning topics may include clinical skills, patient-care concepts, communication and professional practice. Contact the team to confirm the content currently available in the app.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -746,8 +746,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 65,
-    "question": "How can I enrol in a LUMEANURSING programme?",
-    "answer": "Contact LUMEANURSING through the official LUMEANURSING website to ask about available programmes, eligibility, schedules, fees and enrolment steps.",
+    "question": "How can I access the LUMEANURSING app?",
+    "answer": "Contact LUMEANURSING through its official website to ask about app access, available learning resources, fees and getting started.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -758,7 +758,7 @@ export const LUMEA_FAQS = [
   {
     "id": 66,
     "question": "How much does the LUMEANURSING app cost?",
-    "answer": "Fees depend on the programme and its delivery format. Contact the team for current fee information.",
+    "answer": "App access and any applicable fees should be confirmed with the LumeaNursing team.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
@@ -768,8 +768,8 @@ export const LUMEA_FAQS = [
   },
   {
     "id": 67,
-    "question": "Can hospitals or institutions enquire about the learning app?",
-    "answer": "Healthcare organisations and institutions can contact LUMEANURSING to discuss their learning requirements and confirm whether suitable programmes or services are available in the app.",
+    "question": "Can hospitals or nursing colleges enquire about the app-based learning platform?",
+    "answer": "Hospitals, nursing colleges and healthcare institutions can contact LUMEANURSING to discuss their learning needs and explore whether the app-based platform is suitable.",
     "navigation": [
       {
         "label": "Explore LUMEANURSING",
