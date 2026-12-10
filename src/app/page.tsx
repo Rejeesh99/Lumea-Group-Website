@@ -113,7 +113,7 @@ export default function HomePage() {
               </Link>
               <Link href="/brands/lumeanursing" className="absolute right-[-1%] top-1/2 z-20 flex w-[158px] -translate-y-1/2 items-center gap-2.5 rounded-xl border border-teal-400/40 bg-charcoal/95 p-3 shadow-glass transition-transform hover:translate-x-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-1">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-400/10"><img src="/logos/lumea-nursing-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
-                <span><strong className="block text-xs text-white sm:text-sm">LumeaNursing</strong><small className="text-[10px] text-silver">Nursing education</small></span>
+                <span><strong className="block text-xs text-white sm:text-sm">LumeaNursing</strong><small className="text-[10px] text-silver">App-based nursing learning</small></span>
               </Link>
               <Link href="/brands/lumeago" className="absolute bottom-[1%] left-1/2 z-20 flex w-[158px] -translate-x-1/2 items-center gap-2.5 rounded-xl border border-amber-400/40 bg-charcoal/95 p-3 shadow-glass transition-transform hover:translate-y-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-2">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-400/10"><img src="/logos/lumea-go-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
@@ -165,8 +165,8 @@ export default function HomePage() {
             </div>
             <div className="space-y-2.5 rounded-2xl border border-graphite bg-charcoal/80 p-6 transition-colors hover:border-teal-400/50">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-400/15 text-teal-300"><HeartPulse className="h-5 w-5" /></div>
-              <h3 className="text-lg font-bold text-white">Nursing Education</h3>
-              <p className="text-sm leading-relaxed text-silver">Learning resources and educational support designed around the needs of nursing students and professionals.</p>
+              <h3 className="text-lg font-bold text-white">App-Based Nursing Learning</h3>
+              <p className="text-sm leading-relaxed text-silver">An app-based learning platform with digital resources for nursing students and professionals.</p>
             </div>
             <div className="space-y-2.5 rounded-2xl border border-graphite bg-charcoal/80 p-6 transition-colors hover:border-amber-400/50">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300"><Globe2 className="h-5 w-5" /></div>
