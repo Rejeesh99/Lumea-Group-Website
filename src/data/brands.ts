@@ -170,57 +170,57 @@ export const BRANDS: Record<string, BrandData> = {
     id: 'nursing',
     slug: 'lumeanursing',
     name: 'LumeaNursing',
-    fullName: 'LumeaNursing — Nursing Education Technology',
-    category: 'Nursing Education Technology',
+    fullName: 'LumeaNursing — App-Based Nursing Learning Platform',
+    category: 'App-Based Nursing Learning Platform',
     kicker: 'Healthcare Technology',
     tagline: 'Care powered by technology. Learning anchored in humanity.',
     officialTagline: 'Empowering those who care',
     logoUrl: '/logos/lumea-nursing-crop.png',
     logoWhiteUrl: '/logos/lumea-nursing-white.png',
     markUrl: '/logos/lumea-nursing-mark.png',
-    headline: 'Better nursing education, built with care and supported by technology.',
-    lede: 'Empowering nursing colleges, educators, practising clinicians, and ambitious nursing students with modern digital pedagogical tools, clinical skill support, and structured professional development.',
+    headline: 'An app-based nursing learning platform, built with care and supported by technology.',
+    lede: 'Supporting nursing students, qualified nurses, educators and institutions through an app-based learning platform with digital resources, clinical scenarios and continuing professional learning.',
     accentColor: '#2DD4BF',
     glowColor: 'rgba(45, 212, 191, 0.25)',
     isFlagship: false,
     coreFocus: [
-      'Nursing Curriculum Support & Digital Pedagogy',
-      'Clinical Competency & Professional Development',
-      'Simulation-Based Learning Methodologies',
+      'App-Based Nursing Learning Resources',
+      'Clinical Skills & Professional Learning',
+      'Interactive Clinical Scenario Learning',
       'Next-Generation Healthcare Technology Integration'
     ],
-    overview: 'LumeaNursing bridges the gap between academic nursing fundamentals and real-world clinical demands. We provide supportive digital educational frameworks that enhance critical thinking, patient care protocols, and continuous medical education without replacing accredited clinical programmes.',
+    overview: 'LumeaNursing is an app-based learning platform that helps nursing students and professionals strengthen clinical knowledge, critical thinking and patient-care understanding through accessible digital learning resources. It complements, but does not replace, accredited nursing programmes or supervised clinical practice.',
     services: [
       {
         id: 'nursing-edu-support',
-        name: 'Nursing Education Support & Courseware',
-        description: 'High-clarity modular learning resources, interactive case studies, and clinical judgment frameworks aligned with international nursing standards.',
+        name: 'App-Based Nursing Learning Resources',
+        description: 'Structured app-based learning resources, interactive case studies and clinical judgement frameworks designed to support nursing learners.',
         status: 'AVAILABLE'
       },
       {
         id: 'nursing-prof-dev',
-        name: 'Continuing Professional Development (CPD)',
-        description: 'Specialised workshops and digital upskilling modules for registered nurses focusing on acute care, patient communication, and modern ward practices.',
+        name: 'Continuing Professional Learning',
+        description: 'App-based learning modules for registered nurses covering topics such as acute care, patient communication and contemporary clinical practice.',
         status: 'AVAILABLE'
       },
       {
         id: 'nursing-simulations',
-        name: 'Simulation-Based Clinical Training',
-        description: 'Hands-on pedagogical workflows utilising physical simulators and guided clinical scenarios where facilities are established.',
+        name: 'Clinical Scenario & Simulation Learning',
+        description: 'Guided digital clinical scenarios and structured practice activities delivered through the learning platform; access to any in-person simulation facilities depends on partner availability.',
         status: 'AVAILABLE',
         statusNote: 'Subject to regional partner facility availability.'
       },
       {
         id: 'nursing-ai-assisted',
         name: 'AI-Assisted Diagnostic & Triage Learning Modules',
-        description: 'Interactive adaptive learning tools providing intelligent scenario feedback and clinical pathway analysis.',
+        description: 'Planned adaptive learning tools offering scenario feedback and clinical pathway exploration through the app.',
         status: 'PLANNED',
         statusNote: 'Currently in curriculum validation and planned for phased release.'
       },
       {
         id: 'nursing-vr-sim',
         name: 'Virtual Reality (VR) Immersive Ward Simulations',
-        description: 'Full 3D spatial simulation for emergency triage and sterile procedure practice.',
+        description: 'Planned immersive learning experiences for emergency triage and procedure-based scenarios.',
         status: 'PLANNED',
         statusNote: 'Planned technological evolution in partnership with simulation labs.'
       }
@@ -228,36 +228,36 @@ export const BRANDS: Record<string, BrandData> = {
     targetAudiences: [
       {
         title: 'Nursing Students',
-        description: 'Students seeking supplementary clinical reasoning support and foundational nursing mastery.',
+        description: 'Nursing students using the app to reinforce foundational knowledge, clinical reasoning and exam preparation.',
         points: ['Pathophysiology case studies', 'Drug dosage calculation drills', 'Clinical OSCE preparation', 'Confidence building']
       },
       {
         title: 'Practising Registered Nurses',
-        description: 'Healthcare professionals upgrading clinical knowledge, transition skills, or global best practices.',
-        points: ['Critical care refreshers', 'Documentation & legal ethics', 'Patient communication', 'Continuous education']
+        description: 'Qualified nurses using the app for ongoing clinical knowledge refreshers and professional learning.',
+        points: ['Critical care refreshers', 'Documentation & legal ethics', 'Patient communication', 'Ongoing app-based learning']
       },
       {
         title: 'Nursing Colleges & Healthcare Institutions',
-        description: 'Academic departments seeking modern digital supplementary aids and simulation pedagogies.',
+        description: 'Nursing colleges and healthcare institutions exploring app-based learning resources for their students and staff.',
         points: ['Faculty enablement', 'Digital question banks', 'Skill lab workflow enhancement', 'Institutional quality uplift']
       }
     ],
     faqs: [
       {
         question: 'Does LumeaNursing grant nursing licenses or replace degree programmes?',
-        answer: 'No. LumeaNursing is an educational technology and supplemental learning initiative. We do not confer legal nursing registrations, replace accredited university degree programmes, or issue statutory nursing licenses.'
+        answer: 'No. LumeaNursing is an app-based learning platform offering supplementary nursing learning resources. It does not confer nursing registration, replace accredited degree programmes or issue statutory nursing licences.'
       },
       {
         question: 'Do you guarantee hospital or overseas employment?',
-        answer: 'No. We do not provide employment guarantees. Our role is strictly pedagogical — building real-world competencies, clinical knowledge, and academic confidence that prepare nurses for their careers.'
+        answer: 'No. The app-based learning platform does not guarantee employment. It is designed to support clinical knowledge, practical understanding and learning confidence.'
       },
       {
         question: 'Are VR simulation modules currently accessible?',
-        answer: 'VR simulation modules and AI-assisted triage tutors are in our planned development pipeline. Simulation training is currently offered via physical and scenario-based methods where partner facilities are equipped.'
+        answer: 'VR simulation modules and AI-assisted learning features are planned enhancements. Current app-based content and feature availability should be confirmed with the LumeaNursing team.'
       }
     ],
     complianceNotes: [
-      'LumeaNursing does not replace accredited statutory nursing education programmes.',
+      'LumeaNursing's app-based learning platform does not replace accredited statutory nursing programmes.',
       'We do not grant nursing registration, licensing, or legal authority to practise.',
       'We do not guarantee employment, placements, or hospital appointments.',
       'AI-assisted tutors and VR ward simulations are planned future enhancements.'
