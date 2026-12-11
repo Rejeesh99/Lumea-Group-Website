@@ -98,7 +98,7 @@ function localizedBrandRedirect(language: Language, brand: BrandAssistant) {
 }
 
 function safeNavigation(items: FAQ['navigation']) {
-  return (items || []).map((item) => ({ ...item, url: item.url.startsWith('/') ? 'https://www.lumeagroup.in' + item.url : item.url })).filter((item) => {
+  return (items || []).map((item) => ({ ...item, url: item.url })).filter((item) => {
     try { const url = new URL(item.url); return url.protocol === 'https:' && (url.hostname === 'www.lumeagroup.in' || url.hostname === 'lumeagroup.in' || url.hostname === 'www.google.com' || url.hostname === 'wa.me'); }
     catch { return false; }
   });
@@ -129,7 +129,7 @@ export async function POST(request: NextRequest) {
     const assistant = typeof body.assistant === 'string' ? body.assistant : 'lumi';
     if (question.length < 2) return NextResponse.json({ error: 'Please enter a question.' }, { status: 400 });
 
-    const contactLink = [{ label: 'Contact LUMEA', url: 'https://www.lumeagroup.in/contact' }];
+    const contactLink = [{ label: 'Contact LUMEA', url: '/contact' }];
     const inappropriate = /\b(fuck|shit|bitch|asshole|porn|sex|nude|xxx|idiot|stupid|kill yourself)\b/i.test(question);
     if (inappropriate) {
       const refusals: Record<Language,string> = {
@@ -181,8 +181,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({
         answer: leadershipAnswers[language],
         navigation: [
-          { label: 'Meet our Directors', url: 'https://www.lumeagroup.in/directors' },
-          { label: 'Meet our Advisors', url: 'https://www.lumeagroup.in/advisors' }
+          { label: 'Meet our Directors', url: '/directors' },
+          { label: 'Meet our Advisors', url: '/advisors' }
         ],
         source: 'leadership-navigation'
       });
