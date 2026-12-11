@@ -229,7 +229,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ answer: clarification[language], navigation: [], source: 'clarification' });
     }
     const scopedFaqs = selectedBrand ? faqs.filter((faq) => brandFaqRanges[selectedBrand](faq.id)) : faqs;
-    const scopedDirect = direct && (!selectedBrand || brandFaqRanges[selectedBrand](direct.id)) ? direct : undefined;
+    // LUMEA Group identity/overview is shared information and must be answerable from every assistant.
+    const scopedDirect = direct && (direct.id === 1 || !selectedBrand || brandFaqRanges[selectedBrand](direct.id)) ? direct : undefined;
     const ranked = scopedFaqs.map((faq) => ({ faq, score: score(questionForRanking, faq) })).sort((a,b) => b.score - a.score);
     const best = scopedDirect || ranked[0]?.faq;
     const bestScore = scopedDirect ? 1 : (ranked[0]?.score || 0);
