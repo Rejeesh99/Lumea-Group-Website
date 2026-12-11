@@ -3,7 +3,7 @@ export const LUMEA_FAQS = [
   {
     "id": 1,
     "question": "What is LUMEA Group?",
-    "answer": "LUMEA Group is a technology company headquartered in Kochi, Kerala, India. We deliver cybersecurity, AI and data-science solutions for businesses and organisations across sectors, including fintech and MSMEs. We build cybersecurity tools, AI- powered learning platforms, VR training systems and language-learning apps.",
+    "answer": "LUMEA Group is a Kochi, Kerala-based group of businesses working across technology, cybersecurity, AI and data science, app-based nursing learning, language and professional skills development, and international education guidance. Through four specialist brands—LumeaCyber, LumeaNursing, LumeaSkill and LumeaGo—LUMEA supports organisations, learners, professionals and families with practical technology and learning solutions.",
     "navigation": [
       {
         "label": "All brands",
