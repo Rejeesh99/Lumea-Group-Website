@@ -257,7 +257,7 @@ export const BRANDS: Record<string, BrandData> = {
       }
     ],
     complianceNotes: [
-      'LumeaNursing's app-based learning platform does not replace accredited statutory nursing programmes.',
+      "LumeaNursing's app-based learning platform does not replace accredited statutory nursing programmes.",
       'We do not grant nursing registration, licensing, or legal authority to practise.',
       'We do not guarantee employment, placements, or hospital appointments.',
       'AI-assisted tutors and VR ward simulations are planned future enhancements.'
