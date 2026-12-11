@@ -26,6 +26,8 @@ function score(question: string, faq: FAQ) {
 function resolveDirectFAQ(question: string): FAQ | undefined {
   const q = normalize(question);
   const has = (...phrases: string[]) => phrases.some((phrase) => q.includes(phrase));
+  // Route common LUMEA identity/overview questions directly to the approved Group FAQ.
+  if (/^(hat|what) is lumea( group)?$/.test(q) || /^(lumea group details|lumea details|about lumea|about lumea group|tell me about lumea|tell me about lumea group|explain lumea|explain lumea group)$/.test(q)) return faqs.find(f => f.id === 1);
   if (has('endpoint', 'end point', 'endpoint protection', 'end point protection', 'device security', 'device protection')) return faqs.find(f => f.id === 36);
   if (has('cybersecurity') && !has('lumeacyber','lumea cyber')) return faqs.find(f => f.id === 18);
   if (has('lumeacyber','lumea cyber')) {
