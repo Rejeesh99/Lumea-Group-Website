@@ -255,7 +255,7 @@ export function LumeaChatbot() {
       setRobotMood('talking');
       window.setTimeout(() => setRobotMood((mood) => mood === 'talking' ? 'idle' : mood), 3500);
     } catch {
-      setMessages((current) => [...current, { id: userMessageId + 1, role: 'assistant', text: t.fallback, navigation: [{ label: 'Contact LUMEA', url: 'https://www.lumeagroup.in/contact' }] }]);
+      setMessages((current) => [...current, { id: userMessageId + 1, role: 'assistant', text: t.fallback, navigation: [{ label: 'Contact LUMEA', url: '/contact' }] }]);
       setRobotMood('idle');
     } finally {
       setIsSending(false);
@@ -398,7 +398,7 @@ export function LumeaChatbot() {
                     <div key={message.id} className={'flex ' + (message.role === 'user' ? 'justify-end' : 'justify-start')}>
                       <div className={'max-w-[88%] rounded-2xl px-3.5 py-3 text-sm leading-6 ' + (message.role === 'user' ? 'rounded-br-md bg-[#087EAD] text-white' : 'rounded-bl-md border border-white/10 bg-[#151F2C] text-slate-300')}>
                         <p className="whitespace-pre-wrap">{message.text}</p>
-                        {message.navigation?.length ? <div className="mt-3 flex flex-wrap gap-2">{message.navigation.map((item) => <a key={item.url + item.label} href={item.url} target={item.url.startsWith('https://www.lumeagroup.in') || item.url.startsWith('https://lumeagroup.in') ? undefined : '_blank'} rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-[#45DCCB]/25 bg-[#45DCCB]/[.07] px-2.5 py-1.5 text-[11px] font-semibold text-[#65E5D4]">{item.label}<ArrowRight className="h-3 w-3" /></a>)}</div> : null}
+                        {message.navigation?.length ? <div className="mt-3 flex flex-wrap gap-2">{message.navigation.map((item) => <a key={item.url + item.label} href={item.url} target={item.url.startsWith('/') ? undefined : '_blank'} rel={item.url.startsWith('/') ? undefined : 'noreferrer'} className="inline-flex items-center gap-1 rounded-lg border border-[#45DCCB]/25 bg-[#45DCCB]/[.07] px-2.5 py-1.5 text-[11px] font-semibold text-[#65E5D4]">{item.label}<ArrowRight className="h-3 w-3" /></a>)}</div> : null}
                       </div>
                     </div>
                   ))}
