@@ -98,9 +98,18 @@ function localizedBrandRedirect(language: Language, brand: BrandAssistant) {
 }
 
 function safeNavigation(items: FAQ['navigation']) {
-  return (items || []).map((item) => ({ ...item, url: item.url })).filter((item) => {
-    try { const url = new URL(item.url); return url.protocol === 'https:' && (url.hostname === 'www.lumeagroup.in' || url.hostname === 'lumeagroup.in' || url.hostname === 'www.google.com' || url.hostname === 'wa.me'); }
-    catch { return false; }
+  return (items || []).filter((item) => {
+    // Keep same-site paths (for example /brands/lumeacyber) visible and navigable.
+    if (item.url.startsWith('/') && !item.url.startsWith('//')) return true;
+    try {
+      const url = new URL(item.url);
+      return url.protocol === 'https:' && (
+        url.hostname === 'www.lumeagroup.in' ||
+        url.hostname === 'lumeagroup.in' ||
+        url.hostname === 'www.google.com' ||
+        url.hostname === 'wa.me'
+      );
+    } catch { return false; }
   });
 }
 
