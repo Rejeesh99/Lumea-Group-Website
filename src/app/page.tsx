@@ -44,8 +44,8 @@ export default function HomePage() {
 
       {/* SECTION 2 — HOMEPAGE HERO */}
       <div className="homepage-hero-visible">
-      <section className="relative mx-auto w-full max-w-7xl px-4 pt-8 pb-12 sm:px-6 md:pt-12 md:pb-20 lg:pt-16 lumea-hero-scene">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <section className="relative mx-auto flex w-full max-w-7xl items-center px-4 py-6 sm:px-6 md:py-8 lumea-hero-scene">
+        <div className="homepage-hero-content grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="relative z-10 space-y-6 text-left lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-graphite bg-charcoal/80 px-4 py-2 text-xs text-slate-300 shadow-glass">
               <span className="h-2 w-2 rounded-full bg-cerulean" />
