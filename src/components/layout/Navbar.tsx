@@ -188,7 +188,7 @@ export function Navbar() {
 
               {/* Brands Dropdown Menu */}
               {brandsOpen && (
-                <div className="absolute top-full left-0 z-50 w-80 p-2 rounded-2xl bg-charcoal border border-graphite shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="lumea-nav-dropdown absolute top-full left-0 z-[100] w-80 p-2 rounded-2xl shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="text-[10px] uppercase tracking-wider font-semibold text-silver/60 px-3 py-1.5">
                     Operating Verticals
                   </div>
@@ -253,7 +253,7 @@ export function Navbar() {
 
               {/* Solutions Dropdown Menu */}
               {solutionsOpen && (
-                <div className="absolute top-full left-0 z-50 w-80 p-2 rounded-2xl bg-charcoal border border-graphite shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="lumea-nav-dropdown absolute top-full left-0 z-[100] w-80 p-2 rounded-2xl shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="text-[10px] uppercase tracking-wider font-semibold text-silver/60 px-3 py-1.5">
                     Core Capabilities
                   </div>
