@@ -30,7 +30,7 @@ export default function LumeaSkillPage() {
             <span className="logo-trademark mx-auto"><img
               src={brand.logoUrl}
               alt="LumeaSkill"
-              className="h-auto max-h-20 w-auto max-w-[min(82vw,420px)] mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(255,46,136,0.35)]"
+              className="h-auto max-h-20 w-auto max-w-[min(82vw,420px)] mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(37,99,235,0.32)]"
             /></span>
           </div>
 
