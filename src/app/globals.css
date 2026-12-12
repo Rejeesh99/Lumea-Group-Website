@@ -346,3 +346,68 @@ main :is(.text-slate-300) { color: #DCEAF6 !important; }
   font-weight: 800;
   text-shadow: 0 0 4px rgba(0, 174, 239, 0.45);
 }
+
+
+/* Distinct brand identities based on the LUMEA ecosystem colour reference. */
+.brand-theme {
+  --brand-accent: #38BDF8;
+  --brand-accent-soft: rgba(56,189,248,.18);
+  --brand-ink: #071B35;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.brand-theme--cyber {
+  --brand-accent: #C026FF;
+  --brand-accent-soft: rgba(192,38,255,.2);
+  --brand-ink: #F8F3FF;
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(157,23,255,.24), transparent 34%),
+    radial-gradient(ellipse at 12% 52%, rgba(15,30,110,.3), transparent 42%),
+    linear-gradient(155deg,#03030B 0%,#09051B 52%,#02040D 100%) !important;
+}
+.brand-theme--nursing {
+  --brand-accent: #0D9488;
+  --brand-accent-soft: rgba(13,148,136,.16);
+  --brand-ink: #073B49;
+  background:
+    radial-gradient(ellipse at 85% 8%,rgba(45,212,191,.34),transparent 38%),
+    radial-gradient(ellipse at 8% 72%,rgba(153,246,228,.55),transparent 42%),
+    linear-gradient(145deg,#F0FDFA 0%,#D8F7F2 52%,#ECFEFF 100%) !important;
+  color: #123B45 !important;
+}
+.brand-theme--go {
+  --brand-accent: #38BDF8;
+  --brand-accent-soft: rgba(56,189,248,.2);
+  --brand-ink: #EAF8FF;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(125,211,252,.3),transparent 38%),
+    radial-gradient(ellipse at 12% 78%,rgba(14,116,144,.35),transparent 42%),
+    linear-gradient(150deg,#062A4A 0%,#075985 48%,#0C4A6E 100%) !important;
+}
+.brand-theme--skill {
+  --brand-accent: #2563EB;
+  --brand-accent-soft: rgba(37,99,235,.16);
+  --brand-ink: #10264F;
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(147,197,253,.55),transparent 38%),
+    radial-gradient(ellipse at 8% 78%,rgba(191,219,254,.75),transparent 42%),
+    linear-gradient(145deg,#F8FCFF 0%,#E7F3FF 54%,#F2F8FF 100%) !important;
+  color: #10264F !important;
+}
+/* Brand-specific surfaces: retain component layout, but make each page feel native to its palette. */
+.brand-theme--nursing :is(.bg-jet,.bg-charcoal,.bg-charcoal\/50,.bg-charcoal\/70,.bg-jet\/80,.bg-jet\/90) {
+  background-color: rgba(255,255,255,.62) !important;
+}
+.brand-theme--skill :is(.bg-jet,.bg-charcoal,.bg-charcoal\/40,.bg-charcoal\/50,.bg-charcoal\/60,.bg-charcoal\/70,.bg-jet\/80,.bg-jet\/90) {
+  background-color: rgba(255,255,255,.68) !important;
+}
+.brand-theme--nursing :is(.text-white,.text-silver,.text-slate-300,.text-slate-400) { color: #123B45 !important; }
+.brand-theme--skill :is(.text-white,.text-silver,.text-slate-300,.text-slate-400) { color: #10264F !important; }
+.brand-theme--nursing :is(.border-graphite,.border-graphite\/60,.border-graphite\/40) { border-color: rgba(13,148,136,.2) !important; }
+.brand-theme--skill :is(.border-graphite,.border-graphite\/60,.border-graphite\/40) { border-color: rgba(37,99,235,.18) !important; }
+.brand-theme--nursing :is(h1,h2,h3,h4) { color: #073B49 !important; }
+.brand-theme--skill :is(h1,h2,h3,h4) { color: #10264F !important; }
+.brand-theme :is(a,button):focus-visible { outline-color: var(--brand-accent); }
+.brand-theme--cyber :is(.text-\\[\\#B026FF\\]) { color: #D946EF !important; }
