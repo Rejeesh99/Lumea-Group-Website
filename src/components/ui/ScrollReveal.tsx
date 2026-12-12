@@ -13,7 +13,7 @@ export function ScrollReveal({ children, delay = 0 }: ScrollRevealProps) {
 
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 26 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
