@@ -18,7 +18,7 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <img
-                src="/logos/lumea-group-white.png"
+                src="/logos/lumea-group-crop.png"
                 alt="LUMEA Group"
                 className="h-10 w-auto object-contain"
               />
