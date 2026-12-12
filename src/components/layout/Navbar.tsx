@@ -318,7 +318,7 @@ export function Navbar() {
               href="/advisors"
               aria-current={pathname.startsWith('/advisors') ? 'page' : undefined}
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                pathname.startsWith('/advisors') ? 'text-rose bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
+                pathname.startsWith('/advisors') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
               Advisors
