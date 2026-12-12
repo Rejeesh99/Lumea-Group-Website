@@ -38,7 +38,7 @@ export default function LumeaCyberPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6"><BrandPhoto src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=85" alt="Secure server infrastructure in a data centre" label="Resilient digital infrastructure" accent="#B026FF" className="h-[260px] sm:h-[420px] md:h-[500px]" /></section>
+      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6"><BrandPhoto src="/images/lumeacyber-hero.webp" alt="Secure server infrastructure in a data centre" label="Resilient digital infrastructure" accent="#B026FF" className="h-[260px] sm:h-[420px] md:h-[500px]" /></section>
 
       <section className="border-y border-graphite/60 bg-charcoal/45 px-4 py-16 sm:px-6">
         <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-12">
