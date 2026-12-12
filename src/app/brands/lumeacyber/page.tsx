@@ -31,7 +31,7 @@ export default function LumeaCyberPage() {
             LumeaCyber helps organisations understand their security exposure, apply artificial intelligence and data responsibly, and build practical cybersecurity skills through hands-on learning.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <Link href="/contact?brand=cyber" className="inline-flex items-center gap-2 rounded-full bg-[#B026FF] px-7 py-3.5 text-sm font-semibold text-jet shadow-glow-blue transition hover:bg-[#B026FF]-400">Talk to our team <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/contact?brand=cyber" className="inline-flex items-center gap-2 rounded-full bg-[#B026FF] px-7 py-3.5 text-sm font-semibold text-jet shadow-glow-blue transition hover:bg-[#C026D3]">Talk to our team <ArrowRight className="h-4 w-4" /></Link>
             <a href="#capabilities" className="rounded-full border border-graphite bg-charcoal px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#B026FF]/50">Explore our capabilities</a>
           </div>
         </div>
@@ -127,7 +127,7 @@ export default function LumeaCyberPage() {
       <section className="border-t border-graphite/60 px-4 py-16 text-center"><div className="mx-auto max-w-2xl space-y-5">
         <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">Let’s start with a conversation.</h2>
         <p className="text-sm leading-relaxed text-silver">Tell us what you are working on. We’ll listen, understand your needs and help identify a sensible next step.</p>
-        <div className="flex flex-wrap justify-center gap-4"><Link href="/contact?brand=cyber" className="inline-flex items-center gap-2 rounded-full bg-[#B026FF] px-7 py-3.5 text-sm font-semibold text-jet transition hover:bg-[#B026FF]-400">Talk to LumeaCyber <ArrowRight className="h-4 w-4"/></Link><Link href="/brands" className="rounded-full border border-graphite bg-charcoal px-7 py-3.5 text-sm font-semibold text-white">Explore LUMEA Group</Link></div>
+        <div className="flex flex-wrap justify-center gap-4"><Link href="/contact?brand=cyber" className="inline-flex items-center gap-2 rounded-full bg-[#B026FF] px-7 py-3.5 text-sm font-semibold text-jet transition hover:bg-[#C026D3]">Talk to LumeaCyber <ArrowRight className="h-4 w-4"/></Link><Link href="/brands" className="rounded-full border border-graphite bg-charcoal px-7 py-3.5 text-sm font-semibold text-white">Explore LUMEA Group</Link></div>
       </div></section>
     </main>
   );
