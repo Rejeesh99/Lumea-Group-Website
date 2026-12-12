@@ -15,7 +15,7 @@ export default function LumeaNursingPage() {
   const brand = BRANDS.nursing;
 
   return (
-    <div className="bg-jet text-silver">
+    <div className="brand-theme brand-theme--nursing text-slate-900">
       {/* Hero Section */}
       <div className="relative pt-16 pb-20 md:pt-24 md:pb-28 px-4 sm:px-6 max-w-7xl mx-auto overflow-hidden">
         <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#2DD4BF]/10 blur-[130px] pointer-events-none" />
