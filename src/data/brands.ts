@@ -65,8 +65,8 @@ export const BRANDS: Record<string, BrandData> = {
     markUrl: '/logos/lumea-cyber-mark.png',
     headline: 'Understand your digital risks. Make technology work smarter.',
     lede: 'LumeaCyber helps organisations understand their security exposure, apply artificial intelligence and data responsibly, and build practical cybersecurity skills through hands-on learning.',
-    accentColor: '#00AEEF',
-    glowColor: 'rgba(0, 174, 239, 0.25)',
+    accentColor: '#B026FF',
+    glowColor: 'rgba(176, 38, 255, 0.28)',
     isFlagship: true,
     coreFocus: [
       'Cyber Risk Discovery & Authorised Security Assessment',
@@ -279,8 +279,8 @@ export const BRANDS: Record<string, BrandData> = {
     markUrl: '/logos/lumea-skill-mark.png',
     headline: 'Skills and languages that open the next door.',
     lede: 'Comprehensive linguistic mastery, structured examination preparation, and practical digital skills engineered to bridge the talent divide between ambition and global career opportunities.',
-    accentColor: '#FF2E88',
-    glowColor: 'rgba(255, 46, 136, 0.25)',
+    accentColor: '#2563EB',
+    glowColor: 'rgba(37, 99, 235, 0.25)',
     isFlagship: false,
     coreFocus: [
       'Linguistic Mastery & Global Communication',
@@ -382,8 +382,8 @@ export const BRANDS: Record<string, BrandData> = {
     markUrl: '/logos/lumea-go-mark.png',
     headline: 'Study abroad with clearer information and better preparation.',
     lede: 'Ethical, transparent, and structured international education counselling helping students and families navigate overseas university selection, applications, and pre-departure readiness.',
-    accentColor: '#F59E0B',
-    glowColor: 'rgba(245, 158, 11, 0.25)',
+    accentColor: '#38BDF8',
+    glowColor: 'rgba(56, 189, 248, 0.28)',
     isFlagship: false,
     coreFocus: [
       'Ethical University & Course Selection Counselling',
