@@ -137,7 +137,7 @@ export function Navbar() {
             <div className="relative h-10 w-auto flex items-center">
               {/* Official LUMEA Group white logo */}
               <img
-                src="/logos/lumea-group-white.png"
+                src="/logos/lumea-group-crop.png"
                 alt="LUMEA Group"
                 className="h-9 w-auto object-contain hidden sm:block"
               />
