@@ -46,7 +46,7 @@ export default function LumeaSkillPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
               href="/contact?brand=skill"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#2563EB]-600 transition-all shadow-glow-[#2563EB]"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-lg"
             >
               <span>Enquire About Learning</span>
               <ArrowRight className="w-4 h-4" />
@@ -174,7 +174,7 @@ export default function LumeaSkillPage() {
           <div className="pt-2">
             <Link
               href="/contact?brand=skill"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#2563EB]-600 transition-all shadow-glow-[#2563EB]"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-lg"
             >
               <span>{brand.ctaText}</span>
               <ArrowRight className="w-4 h-4" />
