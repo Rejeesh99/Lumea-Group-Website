@@ -43,8 +43,8 @@ export default function HomePage() {
       <div className="absolute top-[800px] right-0 w-[500px] h-[500px] bg-sky-300/10 blur-[120px] pointer-events-none" />
 
       {/* SECTION 2 — HOMEPAGE HERO */}
-      <ScrollReveal delay={0.000}>
-      <section className="relative mx-auto w-full max-w-7xl px-4 pt-14 pb-16 sm:px-6 md:pt-20 md:pb-24 lg:pt-24 lumea-hero-scene">
+      <div className="homepage-hero-visible">
+      <section className="relative mx-auto w-full max-w-7xl px-4 pt-8 pb-12 sm:px-6 md:pt-12 md:pb-20 lg:pt-16 lumea-hero-scene">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="relative z-10 space-y-6 text-left lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-graphite bg-charcoal/80 px-4 py-2 text-xs text-slate-300 shadow-glass">
@@ -134,7 +134,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      </ScrollReveal>
+      </div>
 
       {/* SECTION 3 — THE LUMEA GROUP */}
       <ScrollReveal delay={0.035}>
