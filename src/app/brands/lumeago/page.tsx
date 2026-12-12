@@ -30,7 +30,7 @@ export default function LumeaGoPage() {
             <span className="logo-trademark mx-auto"><img
               src={brand.logoUrl}
               alt="LumeaGo"
-              className="h-auto max-h-20 w-auto max-w-[min(82vw,420px)] mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(245,158,11,0.35)]"
+              className="h-auto max-h-20 w-auto max-w-[min(82vw,420px)] mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(56,189,248,0.42)]"
             /></span>
           </div>
 
