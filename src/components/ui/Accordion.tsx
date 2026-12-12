@@ -23,18 +23,18 @@ export function Accordion({ items, accentColor = '#00AEEF' }: AccordionProps) {
         return (
           <div
             key={index}
-            className={`border rounded-xl transition-all duration-200 overflow-hidden ${
+            className={`faq-accordion-item border rounded-xl transition-all duration-200 overflow-hidden ${
               isOpen
-                ? 'bg-charcoal/90 border-graphite shadow-glass'
-                : 'bg-charcoal/40 border-graphite/60 hover:border-graphite'
+                ? 'bg-white border-slate-200 shadow-glass'
+                : 'bg-white border-slate-200 hover:border-slate-300'
             }`}
           >
             <button
               onClick={() => toggle(index)}
-              className="w-full flex items-center justify-between p-5 text-left text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cerulean transition-colors"
+              className="w-full flex items-center justify-between p-5 text-left text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-cerulean transition-colors" data-faq-question
               aria-expanded={isOpen}
             >
-              <span className="font-semibold text-base sm:text-lg pr-4 text-slate-100">
+              <span className="font-semibold text-base sm:text-lg pr-4 text-slate-900">
                 {item.question}
               </span>
               <div
@@ -51,7 +51,7 @@ export function Accordion({ items, accentColor = '#00AEEF' }: AccordionProps) {
               </div>
             </button>
             {isOpen && (
-              <div className="px-5 pb-5 text-silver text-sm sm:text-base leading-relaxed border-t border-graphite/40 pt-3">
+              <div className="px-5 pb-5 text-slate-700 text-sm sm:text-base leading-relaxed border-t border-slate-200 pt-3" data-faq-answer>
                 {item.answer}
               </div>
             )}
