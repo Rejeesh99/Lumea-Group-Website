@@ -1226,3 +1226,60 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   font-size:1rem !important;
   line-height:1.8 !important;
 }
+
+
+/* LumeaCyber final contrast pass: deep, cinematic charcoal-violet surfaces
+   with luminous headings and readable body copy. Scoped to Cyber only. */
+.brand-theme--cyber {
+  color: #F4EFFF !important;
+  background:
+    radial-gradient(ellipse at 82% 8%, rgba(168,85,247,.22), transparent 34%),
+    radial-gradient(ellipse at 8% 58%, rgba(79,36,130,.22), transparent 40%),
+    linear-gradient(145deg, #05030D 0%, #0B0718 48%, #03040B 100%) !important;
+}
+.brand-theme--cyber :is(h1,h2,h3,h4,strong) {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 18px rgba(168,85,247,.16);
+}
+.brand-theme--cyber :is(p,li,small,label,blockquote) {
+  color: #E8DDF8 !important;
+}
+.brand-theme--cyber :is(.text-silver,.text-slate-300,.text-slate-400,.text-slate-500) {
+  color: #E8DDF8 !important;
+}
+.brand-theme--cyber [class*="bg-charcoal"],
+.brand-theme--cyber [class*="bg-jet"] {
+  background: rgba(10,7,23,.92) !important;
+  backdrop-filter: blur(16px);
+}
+.brand-theme--cyber [class*="border-graphite"] {
+  border-color: rgba(192,132,252,.34) !important;
+}
+.brand-theme--cyber [class*="text-cerulean"],
+.brand-theme--cyber [class*="text-\\[\\#B026FF\\]"] {
+  color: #E879F9 !important;
+}
+.brand-theme--cyber a[class*="rounded-full"][class*="border"] {
+  color: #F8F2FF !important;
+  border-color: rgba(216,180,254,.48) !important;
+}
+.brand-theme--cyber section {
+  scroll-margin-top: 6rem;
+}
+.brand-theme--cyber .font-mono {
+  color: #F0ABFC !important;
+}
+.brand-theme--cyber h1 {
+  font-size: clamp(2.7rem, 5.5vw, 5rem) !important;
+  line-height: 1.08 !important;
+}
+.brand-theme--cyber h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.14;
+}
+.brand-theme--cyber article p,
+.brand-theme--cyber section p,
+.brand-theme--cyber li {
+  font-size: clamp(1rem, 1.15vw, 1.125rem) !important;
+  line-height: 1.75 !important;
+}
