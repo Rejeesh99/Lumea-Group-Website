@@ -15,13 +15,13 @@ export default function LumeaGoPage() {
   const brand = BRANDS.go;
 
   return (
-    <div className="bg-jet text-silver">
+    <div className="brand-theme brand-theme--go text-silver">
       {/* Hero Section */}
       <div className="relative pt-16 pb-20 md:pt-24 md:pb-28 px-4 sm:px-6 max-w-7xl mx-auto overflow-hidden">
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#F59E0B]/10 blur-[130px] pointer-events-none" />
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#38BDF8]/10 blur-[130px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-[#F59E0B]/30 text-[#F59E0B] text-xs font-mono font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-[#38BDF8]/30 text-[#38BDF8] text-xs font-mono font-semibold">
             <Compass className="w-3.5 h-3.5" />
             <span>GLOBAL EDUCATION GUIDANCE</span>
           </div>
@@ -36,7 +36,7 @@ export default function LumeaGoPage() {
 
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-display">
             Study abroad with<br />
-            <span className="text-[#F59E0B]">clearer information</span> and better preparation.
+            <span className="text-[#38BDF8]">clearer information</span> and better preparation.
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
@@ -46,7 +46,7 @@ export default function LumeaGoPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
               href="/contact?brand=go"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#F59E0B] text-jet hover:bg-[#e0900a] transition-all shadow-lg"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#38BDF8] text-jet hover:bg-[#0EA5E9] transition-all shadow-lg"
             >
               <span>Schedule Guidance Session</span>
               <ArrowRight className="w-4 h-4" />
@@ -81,7 +81,7 @@ export default function LumeaGoPage() {
       {/* Services Section */}
       <section id="services" className="py-20 px-4 sm:px-6 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs uppercase tracking-widest font-mono text-[#F59E0B] font-semibold">
+          <span className="text-xs uppercase tracking-widest font-mono text-[#38BDF8] font-semibold">
             Guidance Scope
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
@@ -96,7 +96,7 @@ export default function LumeaGoPage() {
           {brand.services.map((s) => (
             <div
               key={s.id}
-              className="p-6 rounded-2xl bg-charcoal/70 border border-graphite hover:border-[#F59E0B]/40 transition-colors flex flex-col justify-between space-y-4"
+              className="p-6 rounded-2xl bg-charcoal/70 border border-graphite hover:border-[#38BDF8]/40 transition-colors flex flex-col justify-between space-y-4"
             >
               <div className="space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
@@ -122,7 +122,7 @@ export default function LumeaGoPage() {
       <section id="journey" className="py-20 bg-charcoal/40 border-y border-graphite/60 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs uppercase tracking-widest font-mono text-[#F59E0B] font-semibold">
+            <span className="text-xs uppercase tracking-widest font-mono text-[#38BDF8] font-semibold">
               Transparent Roadmap
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
@@ -137,9 +137,9 @@ export default function LumeaGoPage() {
             {brand.engagementProcess?.map((step) => (
               <div
                 key={step.step}
-                className="p-6 rounded-2xl bg-jet/90 border border-graphite flex flex-col justify-between space-y-3 relative group hover:border-[#F59E0B]/50 transition-colors"
+                className="p-6 rounded-2xl bg-jet/90 border border-graphite flex flex-col justify-between space-y-3 relative group hover:border-[#38BDF8]/50 transition-colors"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] font-mono font-bold text-sm flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#38BDF8]/15 text-[#38BDF8] font-mono font-bold text-sm flex items-center justify-center">
                   0{step.step}
                 </div>
                 <div>
@@ -155,7 +155,7 @@ export default function LumeaGoPage() {
       {/* Target Audiences: Students, Parents & Families, Partner Institutions */}
       <section className="py-20 px-4 sm:px-6 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs uppercase tracking-widest font-mono text-[#F59E0B] font-semibold">
+          <span className="text-xs uppercase tracking-widest font-mono text-[#38BDF8] font-semibold">
             Stakeholder Alignment
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
@@ -171,7 +171,7 @@ export default function LumeaGoPage() {
               <ul className="space-y-1.5 text-sm text-slate-300 pt-2 border-t border-graphite/40">
                 {aud.points.map((p, pIdx) => (
                   <li key={pIdx} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#F59E0B] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                     <span>{p}</span>
                   </li>
                 ))}
@@ -185,14 +185,14 @@ export default function LumeaGoPage() {
       <section className="py-20 bg-charcoal/30 border-t border-graphite/60 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="text-center space-y-2">
-            <span className="text-xs uppercase tracking-widest font-mono text-[#F59E0B] font-semibold">
+            <span className="text-xs uppercase tracking-widest font-mono text-[#38BDF8] font-semibold">
               Clarity & Transparency
             </span>
             <h2 className="text-3xl font-extrabold text-white font-display">
               Frequently Asked Questions
             </h2>
           </div>
-          <Accordion items={brand.faqs} accentColor="#F59E0B" />
+          <Accordion items={brand.faqs} accentColor="#38BDF8" />
         </div>
       </section>
 
@@ -208,7 +208,7 @@ export default function LumeaGoPage() {
           <div className="pt-2">
             <Link
               href="/contact?brand=go"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold bg-[#F59E0B] text-jet hover:bg-[#e0900a] transition-all shadow-lg"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold bg-[#38BDF8] text-jet hover:bg-[#0EA5E9] transition-all shadow-lg"
             >
               <span>{brand.ctaText}</span>
               <ArrowRight className="w-4 h-4" />
