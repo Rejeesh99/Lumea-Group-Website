@@ -48,7 +48,7 @@ export function Navbar() {
       href: '/brands/lumeacyber',
       desc: 'Protect Your Digital World',
       mark: '/logos/lumea-cyber-mark.png',
-      accent: 'border-l-[#00AEEF]',
+      accent: 'border-l-[#A21CAF]',
       badge: 'Flagship'
     },
     {
@@ -64,7 +64,7 @@ export function Navbar() {
       href: '/brands/lumeaskill',
       desc: "Language isn't a limit",
       mark: '/logos/lumea-skill-mark.png',
-      accent: 'border-l-[#FF2E88]',
+      accent: 'border-l-[#2563EB]',
       badge: 'Languages'
     },
     {
@@ -72,7 +72,7 @@ export function Navbar() {
       href: '/brands/lumeago',
       desc: 'Study Beyond Borders',
       mark: '/logos/lumea-go-mark.png',
-      accent: 'border-l-[#F59E0B]',
+      accent: 'border-l-[#0E91C8]',
       badge: 'Study Abroad'
     }
   ];
