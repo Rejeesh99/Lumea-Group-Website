@@ -1,6 +1,5 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 type ScrollRevealProps = {
@@ -8,21 +7,7 @@ type ScrollRevealProps = {
   delay?: number;
 };
 
-export function ScrollReveal({ children, delay = 0 }: ScrollRevealProps) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      initial={false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.72,
-        delay: reduceMotion ? 0 : delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+/* Keep page content visible on first paint; motion must never create blank sections. */
+export function ScrollReveal({ children }: ScrollRevealProps) {
+  return <div>{children}</div>;
 }
