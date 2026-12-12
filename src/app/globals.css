@@ -771,3 +771,126 @@ figure.relative.isolate figcaption { letter-spacing:.01em; }
 .lumea-home a.lumea-orbit-node[href="/brands/lumeago"] > span:first-child { background:rgba(14,145,200,.09) !important; }
 .lumea-home a.lumea-orbit-node[href="/brands/lumeaskill"] { border-color:rgba(37,99,235,.32) !important; }
 .lumea-home a.lumea-orbit-node[href="/brands/lumeaskill"] > span:first-child { background:rgba(37,99,235,.09) !important; }
+
+
+/* HOMEPAGE REFERENCE THEME — deep LUMEA blue hero, crisp white type, bright cyan detail.
+   Scoped only to the homepage; the four brand landing pages keep their own themes. */
+.lumea-home {
+  isolation:isolate;
+  color:#F5FAFF !important;
+  background:
+    radial-gradient(ellipse at 4% 10%,rgba(0,151,255,.42),transparent 36%),
+    radial-gradient(ellipse at 95% 28%,rgba(18,103,207,.34),transparent 42%),
+    radial-gradient(ellipse at 50% 92%,rgba(0,174,239,.16),transparent 44%),
+    linear-gradient(145deg,#03142F 0%,#062B59 48%,#03152F 100%) !important;
+}
+.lumea-home::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.26;
+  background-image:
+    linear-gradient(rgba(111,190,255,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(111,190,255,.12) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+.lumea-home :is(h1,h2,h3,h4,h5,strong) { color:#FFFFFF !important; }
+.lumea-home :is(p,li,small,label,blockquote,figcaption) { color:#E5F2FF !important; }
+.lumea-home :is(.text-slate-300,.text-slate-400,.text-silver,.text-silver\/50,.text-silver\/70) { color:#C7DDF3 !important; }
+.lumea-home :is(.text-slate-100,.text-slate-200) { color:#EAF5FF !important; }
+.lumea-home .text-cerulean { color:#45C8FF !important; }
+.lumea-home .text-transparent { color:transparent !important; }
+.lumea-home .bg-tech-grid { opacity:.2; }
+
+/* The homepage's cards and content sections use deep blue glass, matching the reference. */
+.lumea-home :is(.bg-charcoal,.bg-charcoal\/30,.bg-charcoal\/40,.bg-charcoal\/45,.bg-charcoal\/60,.bg-charcoal\/70,.bg-charcoal\/80,.bg-charcoal\/95,.bg-jet\/80) {
+  background:rgba(4,28,61,.82) !important;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.lumea-home :is(.border-graphite,.border-graphite\/40,.border-graphite\/60,.border-graphite\/70,.border-graphite\/80) {
+  border-color:rgba(126,190,245,.3) !important;
+}
+.lumea-home .lumea-depth-card {
+  background:linear-gradient(150deg,rgba(9,47,91,.96),rgba(3,22,51,.94)) !important;
+  border-color:rgba(101,183,255,.35) !important;
+  box-shadow:0 22px 55px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08);
+}
+.lumea-home .lumea-depth-card :is(p,li,span:not([style]),small) { color:#D9EAFE; }
+.lumea-home .lumea-orbit-core,
+.lumea-home .lumea-orbit-node {
+  color:#FFFFFF !important;
+  background:rgba(3,24,54,.96) !important;
+  border-color:rgba(71,184,255,.62) !important;
+  box-shadow:0 14px 42px rgba(0,0,0,.28),0 0 24px rgba(0,174,239,.12) !important;
+}
+.lumea-home .lumea-orbit-node strong { color:#FFFFFF !important; }
+.lumea-home .lumea-orbit-node small { color:#C6DDF5 !important; }
+.lumea-home .lumea-orbit-ring,
+.lumea-home .lumea-orbit-ring-reverse { border-color:rgba(82,183,255,.3) !important; }
+.lumea-home :is(a,button).bg-cerulean,
+.lumea-home :is(a,button)[class*="bg-cerulean"] {
+  background:#079FE3 !important;
+  color:#FFFFFF !important;
+  border-color:#079FE3 !important;
+}
+.lumea-home :is(a,button).border-graphite { color:#FFFFFF !important; }
+.lumea-home :is(a,button):focus-visible { outline-color:#67D2FF; }
+.lumea-home .lumea-hero-scene { padding-top:clamp(2rem,5vw,4.5rem); }
+.lumea-home figure.relative.isolate {
+  border-color:rgba(119,194,255,.28) !important;
+  box-shadow:0 20px 50px rgba(0,0,0,.28);
+}
+.lumea-home figure.relative.isolate figcaption {
+  color:#FFFFFF !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.85);
+}
+
+/* Make the Integrated Enterprise Solutions descriptions and every muted homepage label readable. */
+.lumea-home .text-silver,
+.lumea-home [class*="text-silver/"],
+.lumea-home [class*="text-slate-300"],
+.lumea-home [class*="text-slate-400"] { color:#C7DDF3 !important; }
+.lumea-home .text-white,
+.lumea-home [class*="text-white"] { color:#FFFFFF !important; }
+.lumea-home .text-cerulean,
+.lumea-home [class*="text-cerulean"] { color:#53CBFF !important; }
+
+/* Match the reference's blue navigation/footer only while the homepage is rendered. */
+body:has(.lumea-home) header {
+  color:#FFFFFF !important;
+  background:rgba(3,20,47,.96) !important;
+  border-color:rgba(105,184,255,.28) !important;
+}
+body:has(.lumea-home) header :is(a,button,.text-white,.text-silver,.text-slate-300,.text-slate-400) { color:#F4FAFF !important; }
+body:has(.lumea-home) header a:hover { color:#54C9FF !important; }
+body:has(.lumea-home) header img[src*="lumea-group-crop"] { filter:brightness(0) invert(1); }
+body:has(.lumea-home) footer {
+  color:#EAF5FF !important;
+  background:linear-gradient(145deg,#03142F,#062B59) !important;
+  border-color:rgba(105,184,255,.28) !important;
+}
+body:has(.lumea-home) footer :is(h1,h2,h3,h4,strong) { color:#FFFFFF !important; }
+body:has(.lumea-home) footer :is(p,a,span,.text-silver,.text-slate-300,.text-slate-400) { color:#D5E8FA !important; }
+body:has(.lumea-home) footer a:hover { color:#59CEFF !important; }
+
+/* Responsive orbital layout and readable small labels. */
+@media (max-width:640px) {
+  .lumea-home .lumea-orbit-node { background:rgba(3,24,54,.98) !important; }
+  .lumea-home .lumea-orbit-node strong { color:#FFFFFF !important; }
+  .lumea-home .lumea-orbit-node small { color:#D5E8FA !important; }
+  .lumea-home :is(p,li,small) { text-shadow:none; }
+}
+
+/* FAQ accordion: light, high-contrast surfaces across the brand pages. */
+.faq-accordion-item {
+  background:#FFFFFF !important;
+  border:1px solid #D8E5F0 !important;
+  box-shadow:0 8px 24px rgba(14,45,76,.06);
+}
+.faq-accordion-item [data-faq-question] { color:#102E4D !important; }
+.faq-accordion-item [data-faq-answer] { color:#36536F !important; }
+.faq-accordion-item svg { color:#087FB9; }
