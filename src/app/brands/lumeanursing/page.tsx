@@ -5,6 +5,7 @@ import { HeartPulse, Stethoscope, BookOpen, AlertCircle, ArrowRight, CheckCircle
 import { BRANDS } from '@/data/brands';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Accordion } from '@/components/ui/Accordion';
+import { BrandPhoto } from '@/components/ui/BrandPhoto';
 
 export const metadata: Metadata = {
   title: 'LumeaNursing — App-Based Nursing Learning Platform',
@@ -62,6 +63,8 @@ export default function LumeaNursingPage() {
           </div>
         </div>
       </div>
+
+      <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6"><BrandPhoto src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85" alt="Healthcare professional using a digital device" label="Learning technology that supports better care" accent="#2DD4BF" className="h-[230px] sm:h-[340px]" /></section>
 
       {/* Mandatory Statutory & Regulatory Disclaimer */}
       <section className="border-y border-graphite/60 bg-charcoal/50 py-6 px-4 sm:px-6">
