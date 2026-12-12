@@ -1115,3 +1115,114 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .homepage-hero-visible :is(h1,h2,h3,p,a,span,img,svg) {
   visibility:visible;
 }
+
+
+/* HOMEPAGE HERO: harden first-viewport visibility and remove the oversized blank canvas. */
+.lumea-home .homepage-hero-visible {
+  position:relative !important;
+  display:block !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.lumea-home .homepage-hero-visible > .lumea-hero-scene {
+  display:flex !important;
+  align-items:center !important;
+  min-height:min(760px,calc(100svh - 110px)) !important;
+  height:auto !important;
+  padding-top:clamp(1rem,2.2vw,2rem) !important;
+  padding-bottom:clamp(1.5rem,3vw,2.5rem) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.lumea-home .homepage-hero-content,
+.lumea-home .homepage-hero-content > *,
+.lumea-home .homepage-hero-content :is(h1,h2,h3,p,a,span,strong,small,img,svg) {
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.lumea-home .homepage-hero-content > div:first-child {
+  position:relative !important;
+  z-index:5 !important;
+}
+.lumea-home .homepage-hero-content > div:last-child {
+  position:relative !important;
+  z-index:4 !important;
+}
+.lumea-home .homepage-hero-content h1 {
+  color:#FFFFFF !important;
+  text-shadow:0 3px 24px rgba(0,12,36,.32);
+}
+.lumea-home .homepage-hero-content p { color:#E7F3FF !important; }
+.lumea-home .homepage-hero-content .text-cerulean { color:#61D2FF !important; }
+@media (max-width:1023px) {
+  .lumea-home .homepage-hero-visible > .lumea-hero-scene {
+    min-height:0 !important;
+    padding-top:2rem !important;
+    padding-bottom:3rem !important;
+  }
+}
+@media (max-width:640px) {
+  .lumea-home .homepage-hero-visible > .lumea-hero-scene {
+    padding-top:1.25rem !important;
+    padding-bottom:2rem !important;
+  }
+}
+
+/* Cyber typography: larger, brighter, and comfortable to read throughout the page. */
+.brand-theme--cyber {
+  color:#F0EAF8 !important;
+}
+.brand-theme--cyber :is(p,li) {
+  color:#E7DFF2 !important;
+  font-size:1.0625rem !important;
+  line-height:1.8 !important;
+}
+.brand-theme--cyber :is(h1) {
+  color:#FFFFFF !important;
+  font-size:clamp(2.8rem,5vw,4.8rem) !important;
+  line-height:1.08 !important;
+  text-shadow:0 3px 28px rgba(0,0,0,.4);
+}
+.brand-theme--cyber :is(h2) {
+  color:#FFFFFF !important;
+  font-size:clamp(1.9rem,3vw,2.65rem) !important;
+  line-height:1.2 !important;
+}
+.brand-theme--cyber :is(h3) {
+  color:#FFFFFF !important;
+  font-size:1.2rem !important;
+  line-height:1.35 !important;
+}
+.brand-theme--cyber :is(small, .font-mono.text-xs, span.text-xs) {
+  color:#E9B8F5 !important;
+  font-size:.82rem !important;
+}
+.brand-theme--cyber :is(.text-silver,[class*="text-slate-300"],[class*="text-slate-400"]) {
+  color:#E1D8ED !important;
+}
+.brand-theme--cyber :is(a,button) {
+  font-size:1rem !important;
+}
+.brand-theme--cyber article {
+  background:linear-gradient(145deg,rgba(27,17,45,.98),rgba(10,8,23,.98)) !important;
+  border-color:rgba(211,108,255,.32) !important;
+}
+.brand-theme--cyber article p { color:#E6DDF0 !important; }
+.brand-theme--cyber .faq-accordion-item {
+  background:linear-gradient(145deg,#1B112D,#0A0817) !important;
+  border-color:rgba(211,108,255,.38) !important;
+}
+.brand-theme--cyber .faq-accordion-item [data-faq-question] {
+  color:#FFFFFF !important;
+  font-size:1.08rem !important;
+  font-weight:700 !important;
+}
+.brand-theme--cyber .faq-accordion-item [data-faq-answer] {
+  color:#E7DFF2 !important;
+  font-size:1rem !important;
+  line-height:1.8 !important;
+}
