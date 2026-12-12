@@ -1283,3 +1283,60 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   font-size: clamp(1rem, 1.15vw, 1.125rem) !important;
   line-height: 1.75 !important;
 }
+
+
+/* FINAL FIX — remove the forced desktop hero canvas that was creating the
+   oversized empty opening area. Let the actual hero content determine height. */
+.lumea-home .homepage-hero-visible,
+.lumea-home .homepage-hero-visible > .lumea-hero-scene {
+  min-height: 0 !important;
+  height: auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.lumea-home .homepage-hero-visible > .lumea-hero-scene {
+  align-items: flex-start !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+.lumea-home .homepage-hero-content {
+  align-items: start !important;
+}
+@media (min-width: 1024px) {
+  .lumea-home .homepage-hero-content {
+    min-height: 0 !important;
+  }
+  .lumea-home .homepage-hero-visible > .lumea-hero-scene {
+    min-height: 0 !important;
+  }
+}
+
+/* Cyber contrast correction: make every heading and supporting line crisp,
+   not pale or low-opacity against the dark violet surfaces. */
+.brand-theme--cyber {
+  color: #FFFFFF !important;
+}
+.brand-theme--cyber :is(h1,h2,h3,h4,h5,strong,b,[class*="font-semibold"],[class*="font-bold"]) {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 16px rgba(186, 85, 255, .20);
+}
+.brand-theme--cyber :is(p,li,label,blockquote,figcaption,small) {
+  color: #F1EAF8 !important;
+  opacity: 1 !important;
+}
+.brand-theme--cyber :is(.text-silver,.text-slate-300,.text-slate-400,.text-slate-500,[class*="text-silver/"],[class*="text-slate-300"],[class*="text-slate-400"]) {
+  color: #E8DDF4 !important;
+  opacity: 1 !important;
+}
+.brand-theme--cyber :is(.font-mono,.uppercase) {
+  color: #F3A7FF !important;
+  opacity: 1 !important;
+}
+.brand-theme--cyber a,
+.brand-theme--cyber button {
+  opacity: 1 !important;
+}
+.brand-theme--cyber :is(.faq-accordion-item [data-faq-question],.faq-accordion-item [data-faq-answer]) {
+  opacity: 1 !important;
+}
