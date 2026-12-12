@@ -411,3 +411,100 @@ main :is(.text-slate-300) { color: #DCEAF6 !important; }
 .brand-theme--skill :is(h1,h2,h3,h4) { color: #10264F !important; }
 .brand-theme :is(a,button):focus-visible { outline-color: var(--brand-accent); }
 .brand-theme--skill a.bg-\\[\\#2563EB\\] { color: #fff !important; }
+
+
+/* Full visual theme pass — aligned to the supplied LUMEA ecosystem reference. */
+/* GROUP HOMEPAGE: premium layered blue, icy highlights and glass surfaces. */
+.lumea-home {
+  color: #EAF6FF !important;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(14,165,233,.34), transparent 34%),
+    radial-gradient(ellipse at 88% 28%, rgba(37,99,235,.28), transparent 36%),
+    radial-gradient(ellipse at 48% 88%, rgba(6,182,212,.2), transparent 42%),
+    linear-gradient(145deg,#04152F 0%,#062B59 46%,#071B3C 100%) !important;
+}
+.lumea-home::before {
+  content:"";
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(125,211,252,.16),transparent 48%),
+    linear-gradient(115deg,transparent 0 42%,rgba(56,189,248,.07) 50%,transparent 58%);
+}
+.lumea-home > * { position:relative; z-index:1; }
+.lumea-home .bg-tech-grid { opacity:.16 !important; }
+.lumea-home :is(.bg-charcoal,.bg-charcoal\/45,.bg-charcoal\/70,.bg-charcoal\/80,.bg-charcoal\/95,.bg-jet\/80) {
+  background: rgba(9,38,78,.72) !important;
+  backdrop-filter: blur(18px);
+}
+.lumea-home :is(.border-graphite,.border-graphite\/60,.border-graphite\/70,.border-graphite\/80) {
+  border-color: rgba(125,211,252,.3) !important;
+}
+.lumea-home :is(h1,h2,h3,h4,strong) { color:#F5FBFF !important; }
+.lumea-home :is(p,small,li,blockquote) { color:#D8EDFF !important; }
+.lumea-home :is(.text-slate-300,.text-slate-400,.text-silver) { color:#D8EDFF !important; }
+.lumea-home :is(.text-cerulean,.text-sky-300,.text-cyan-200) { color:#67D5FF !important; }
+.lumea-home :is(.bg-cerulean,.bg-sky-300) { background-color:#159FE0 !important; }
+.lumea-home a[class*="rounded-2xl"], .lumea-home article, .lumea-home .lumea-depth-card {
+  box-shadow: 0 16px 46px rgba(0,12,35,.22), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.lumea-home .lumea-orbit-core { background:rgba(4,28,63,.96) !important; border-color:rgba(103,213,255,.65) !important; }
+.lumea-home .lumea-orbit-node { background:rgba(7,42,83,.94) !important; border-color:rgba(103,213,255,.42) !important; }
+
+/* LumeaCyber: retain a dramatic near-black canvas with purple and electric-magenta light. */
+.brand-theme--cyber {
+  background:
+    radial-gradient(ellipse at 78% 12%,rgba(192,38,255,.3),transparent 34%),
+    radial-gradient(ellipse at 12% 58%,rgba(76,29,149,.32),transparent 42%),
+    linear-gradient(155deg,#02030A 0%,#09051B 54%,#03040D 100%) !important;
+}
+.brand-theme--cyber [class*="bg-charcoal"], .brand-theme--cyber [class*="bg-jet"] {
+  background-color:rgba(12,8,30,.86) !important;
+}
+.brand-theme--cyber [class*="border-graphite"] { border-color:rgba(192,38,255,.28) !important; }
+.brand-theme--cyber [class*="text-cerulean"] { color:#D946EF !important; }
+
+/* LumeaNursing: preserve the lighter aqua direction and make all panels coherent. */
+.brand-theme--nursing {
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(45,212,191,.36),transparent 38%),
+    radial-gradient(ellipse at 8% 72%,rgba(153,246,228,.62),transparent 42%),
+    linear-gradient(145deg,#F2FFFC 0%,#D9F8F3 52%,#F0FDFA 100%) !important;
+}
+.brand-theme--nursing [class*="bg-charcoal"], .brand-theme--nursing [class*="bg-jet"] {
+  background:rgba(255,255,255,.72) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--nursing [class*="border-graphite"] { border-color:rgba(13,148,136,.22) !important; }
+
+/* LumeaGo: ocean-blue and turquoise, not amber; rich blue glass panels. */
+.brand-theme--go {
+  background:
+    radial-gradient(ellipse at 80% 12%,rgba(125,211,252,.42),transparent 38%),
+    radial-gradient(ellipse at 10% 80%,rgba(45,212,191,.22),transparent 40%),
+    linear-gradient(145deg,#07345B 0%,#075985 48%,#0B4568 100%) !important;
+}
+.brand-theme--go [class*="bg-charcoal"], .brand-theme--go [class*="bg-jet"] {
+  background:rgba(5,44,78,.74) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--go [class*="border-graphite"] { border-color:rgba(125,211,252,.32) !important; }
+.brand-theme--go [class*="text-amber"] { color:#9BE7F5 !important; }
+.brand-theme--go [class*="border-amber"] { border-color:rgba(103,213,255,.42) !important; }
+
+/* LumeaSkill: bright icy-blue/white surfaces with clear royal-blue accents. */
+.brand-theme--skill {
+  background:
+    radial-gradient(ellipse at 88% 10%,rgba(147,197,253,.62),transparent 38%),
+    radial-gradient(ellipse at 8% 78%,rgba(191,219,254,.8),transparent 42%),
+    linear-gradient(145deg,#FBFDFF 0%,#E6F2FF 54%,#F5FAFF 100%) !important;
+}
+.brand-theme--skill [class*="bg-charcoal"], .brand-theme--skill [class*="bg-jet"] {
+  background:rgba(255,255,255,.78) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--skill [class*="border-graphite"] { border-color:rgba(37,99,235,.2) !important; }
+.brand-theme--skill :is(h1,h2,h3,h4,strong) { color:#10264F !important; }
+.brand-theme--skill :is(p,li,small) { color:#29466E !important; }
+.brand-theme--skill [class*="text-white"], .brand-theme--skill [class*="text-silver"], .brand-theme--skill [class*="text-slate-300"] { color:#29466E !important; }
+.brand-theme--skill [class*="bg-amber-950"], .brand-theme--skill [class*="text-amber-"] { color:#1D4ED8 !important; }
+.brand-theme--skill [class*="bg-amber-950"] { background:rgba(219,234,254,.85) !important; }
