@@ -894,3 +894,87 @@ body:has(.lumea-home) footer a:hover { color:#59CEFF !important; }
 .faq-accordion-item [data-faq-question] { color:#102E4D !important; }
 .faq-accordion-item [data-faq-answer] { color:#36536F !important; }
 .faq-accordion-item svg { color:#087FB9; }
+
+
+/* FINAL HOMEPAGE CHROME + LOGO CONTRAST FIXES */
+body:has(.lumea-home) header {
+  border-bottom:1px solid rgba(76,169,235,.2) !important;
+  box-shadow:0 8px 30px rgba(0,8,25,.2) !important;
+}
+body:has(.lumea-home) header nav a,
+body:has(.lumea-home) header nav button {
+  color:#EAF5FF !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:999px !important;
+  font-weight:600 !important;
+  text-shadow:none !important;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease !important;
+}
+body:has(.lumea-home) header nav a:hover,
+body:has(.lumea-home) header nav button:hover,
+body:has(.lumea-home) header nav a[aria-current="page"] {
+  color:#FFFFFF !important;
+  background:rgba(20,145,220,.2) !important;
+  box-shadow:inset 0 0 0 1px rgba(75,190,255,.24) !important;
+}
+body:has(.lumea-home) header nav button svg { color:#71D2FF !important; }
+body:has(.lumea-home) header > div > div > div > a[href="/contact"] {
+  background:linear-gradient(135deg,#16B8F0,#087FC5) !important;
+  color:#FFFFFF !important;
+  border:0 !important;
+  box-shadow:0 7px 22px rgba(0,158,225,.28) !important;
+}
+body:has(.lumea-home) header > div > div > div > a[href="/contact"]:hover {
+  background:linear-gradient(135deg,#43C9F7,#1199DF) !important;
+}
+body:has(.lumea-home) header button[aria-label="Toggle navigation menu"] {
+  color:#FFFFFF !important;
+  background:rgba(12,51,91,.95) !important;
+  border:1px solid rgba(91,180,244,.24) !important;
+}
+body:has(.lumea-home) header img[src*="lumea-group-crop"],
+body:has(.lumea-home) footer img[src*="lumea-group-crop"] {
+  filter:brightness(0) invert(1) !important;
+}
+
+/* The brand icon marks sit on high-contrast white tiles so every colour logo reads clearly. */
+.lumea-home .lumea-orbit-node > span:first-child {
+  background:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.92) !important;
+  border-radius:11px !important;
+  box-shadow:0 3px 12px rgba(0,0,0,.18),inset 0 0 0 1px rgba(5,35,70,.06);
+}
+.lumea-home .lumea-orbit-node > span:first-child img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:2px;
+  filter:none !important;
+  opacity:1 !important;
+}
+.lumea-home .lumea-orbit-core img {
+  background:#FFFFFF;
+  border-radius:12px;
+  padding:3px;
+  filter:none !important;
+}
+
+/* Regulatory notice: solid surface and legible type, without faint grey-on-grey copy. */
+footer .regulatory-notice {
+  background:linear-gradient(145deg,rgba(10,48,87,.98),rgba(4,27,57,.98)) !important;
+  border:1px solid rgba(105,187,245,.32) !important;
+  color:#DCEBFA !important;
+}
+footer .regulatory-notice :is(h3,h4,strong) { color:#FFFFFF !important; }
+footer .regulatory-notice p { color:#DCEBFA !important; }
+footer .regulatory-notice svg { color:#FFC66D !important; }
+body:has(.lumea-home) footer .regulatory-notice {
+  background:linear-gradient(145deg,#0A315B,#061F40) !important;
+  border-color:rgba(101,191,255,.32) !important;
+}
+body:has(.lumea-home) footer .regulatory-notice p { color:#E2F0FF !important; }
+
+/* Remove faint white hairline borders from navigation while keeping section separators subtle. */
+body:has(.lumea-home) header.border-b { border-bottom-color:rgba(83,171,232,.2) !important; }
