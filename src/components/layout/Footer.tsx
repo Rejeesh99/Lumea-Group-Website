@@ -71,7 +71,7 @@ export function Footer() {
                 <Link href="/brands/lumeanursing" className="group flex items-center justify-between text-slate-300 hover:text-white">
                   <div>
                     <span className="font-semibold text-white group-hover:text-[#2DD4BF] transition-colors">LumeaNursing</span>
-                    <span className="block text-[11px] text-silver">Nursing Education Technology</span>
+                    <span className="block text-[11px] text-silver">App-Based Nursing Learning</span>
                   </div>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#2DD4BF]" />
                 </Link>
@@ -79,19 +79,19 @@ export function Footer() {
               <li>
                 <Link href="/brands/lumeaskill" className="group flex items-center justify-between text-slate-300 hover:text-white">
                   <div>
-                    <span className="font-semibold text-white group-hover:text-rose transition-colors">LumeaSkill</span>
+                    <span className="font-semibold text-white group-hover:text-[#2563EB] transition-colors">LumeaSkill</span>
                     <span className="block text-[11px] text-silver">Skills, Languages & Careers</span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-rose" />
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#2563EB]" />
                 </Link>
               </li>
               <li>
                 <Link href="/brands/lumeago" className="group flex items-center justify-between text-slate-300 hover:text-white">
                   <div>
-                    <span className="font-semibold text-white group-hover:text-[#F59E0B] transition-colors">LumeaGo</span>
+                    <span className="font-semibold text-white group-hover:text-[#0E91C8] transition-colors">LumeaGo</span>
                     <span className="block text-[11px] text-silver">Global Education Guidance</span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#F59E0B]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#0E91C8]" />
                 </Link>
               </li>
               <li className="pt-2 border-t border-graphite/40">
@@ -171,7 +171,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/advisors" className="hover:text-rose transition-colors">
+                <Link href="/advisors" className="hover:text-[#2563EB] transition-colors">
                   Advisors
                 </Link>
               </li>
