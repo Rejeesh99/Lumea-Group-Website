@@ -5,6 +5,7 @@ import { ShieldCheck, LockKeyhole, ArrowRight, CheckCircle2, BrainCircuit, Gradu
 import { BRANDS } from '@/data/brands';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Accordion } from '@/components/ui/Accordion';
+import { BrandPhoto } from '@/components/ui/BrandPhoto';
 
 export const metadata: Metadata = {
   title: 'LumeaCyber — Cybersecurity, AI & Data Science',
@@ -36,6 +37,8 @@ export default function LumeaCyberPage() {
           </div>
         </div>
       </section>
+
+      <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6"><BrandPhoto src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=85" alt="Secure server infrastructure in a data centre" label="Resilient digital infrastructure" accent="#B026FF" className="h-[230px] sm:h-[340px]" /></section>
 
       <section className="border-y border-graphite/60 bg-charcoal/45 px-4 py-16 sm:px-6">
         <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-12">
