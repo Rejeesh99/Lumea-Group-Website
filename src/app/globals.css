@@ -978,3 +978,71 @@ body:has(.lumea-home) footer .regulatory-notice p { color:#E2F0FF !important; }
 
 /* Remove faint white hairline borders from navigation while keeping section separators subtle. */
 body:has(.lumea-home) header.border-b { border-bottom-color:rgba(83,171,232,.2) !important; }
+
+
+/* NAV DROPDOWNS — independent dark-glass panel so menu text stays readable
+   over both the navy homepage header and the light brand-page headers. */
+header .lumea-nav-dropdown {
+  position:absolute;
+  z-index:100;
+  isolation:isolate;
+  color:#F4F9FF !important;
+  background:linear-gradient(155deg,#0B2D55 0%,#061B38 100%) !important;
+  border:1px solid rgba(93,177,239,.38) !important;
+  box-shadow:0 22px 56px rgba(0,12,32,.36),inset 0 1px rgba(255,255,255,.08) !important;
+  opacity:1 !important;
+  -webkit-backdrop-filter:blur(22px);
+  backdrop-filter:blur(22px);
+}
+header .lumea-nav-dropdown :is(div,span,p,a) {
+  color:#EAF4FF !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+header .lumea-nav-dropdown > div:first-child {
+  color:#8DDCFF !important;
+  font-weight:800 !important;
+  letter-spacing:.14em !important;
+}
+header .lumea-nav-dropdown a {
+  background:transparent !important;
+  border-color:rgba(126,190,245,.24) !important;
+  color:#FFFFFF !important;
+}
+header .lumea-nav-dropdown a:hover,
+header .lumea-nav-dropdown a:focus-visible {
+  background:rgba(24,151,218,.2) !important;
+  border-color:rgba(93,199,255,.55) !important;
+  outline:none;
+}
+header .lumea-nav-dropdown a span,
+header .lumea-nav-dropdown a p {
+  color:#EAF4FF !important;
+}
+header .lumea-nav-dropdown a span:first-child,
+header .lumea-nav-dropdown a .font-bold {
+  color:#FFFFFF !important;
+}
+header .lumea-nav-dropdown a p {
+  color:#C5D9EE !important;
+}
+header .lumea-nav-dropdown a > div:first-child {
+  background:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.85) !important;
+}
+header .lumea-nav-dropdown a > div:first-child img {
+  object-fit:contain;
+  opacity:1 !important;
+  filter:none !important;
+}
+header .lumea-nav-dropdown .bg-jet,
+header .lumea-nav-dropdown [class*="bg-jet"] {
+  background:rgba(255,255,255,.12) !important;
+}
+header .lumea-nav-dropdown [class*="border-graphite"] {
+  border-color:rgba(126,190,245,.28) !important;
+}
+header .lumea-nav-dropdown svg { color:#75D6FF !important; }
+header .lumea-nav-dropdown .text-cerulean { color:#72D8FF !important; }
+header .lumea-nav-dropdown .text-silver,
+header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
