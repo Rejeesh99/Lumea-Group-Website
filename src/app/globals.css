@@ -508,3 +508,83 @@ main :is(.text-slate-300) { color: #DCEAF6 !important; }
 .brand-theme--skill [class*="text-white"], .brand-theme--skill [class*="text-silver"], .brand-theme--skill [class*="text-slate-300"] { color:#29466E !important; }
 .brand-theme--skill [class*="bg-amber-950"], .brand-theme--skill [class*="text-amber-"] { color:#1D4ED8 !important; }
 .brand-theme--skill [class*="bg-amber-950"] { background:rgba(219,234,254,.85) !important; }
+
+
+/* WHITE-FIRST ECOSYSTEM OVERRIDE — keep each brand's own signature colours. */
+.lumea-home {
+  color:#102B4E !important;
+  background:
+    radial-gradient(ellipse at 10% 8%,rgba(56,189,248,.20),transparent 35%),
+    radial-gradient(ellipse at 92% 26%,rgba(37,99,235,.13),transparent 38%),
+    linear-gradient(145deg,#FFFFFF 0%,#F1F8FF 54%,#EAF5FF 100%) !important;
+}
+.lumea-home :is(h1,h2,h3,h4,strong) { color:#09264A !important; }
+.lumea-home :is(p,li,small,label,blockquote) { color:#35516F !important; }
+.lumea-home :is(.text-slate-300,.text-slate-400,.text-silver) { color:#48627E !important; }
+.lumea-home :is(.bg-charcoal,.bg-charcoal\/45,.bg-charcoal\/70,.bg-charcoal\/80,.bg-charcoal\/95,.bg-jet\/80) {
+  background:rgba(255,255,255,.84) !important;
+  backdrop-filter:blur(16px);
+}
+.lumea-home :is(.border-graphite,.border-graphite\/60,.border-graphite\/70,.border-graphite\/80) {
+  border-color:rgba(37,99,235,.18) !important;
+}
+.lumea-home .lumea-orbit-core { background:rgba(255,255,255,.96) !important; border-color:rgba(14,165,233,.55) !important; }
+.lumea-home .lumea-orbit-node { background:rgba(255,255,255,.94) !important; border-color:rgba(37,99,235,.28) !important; }
+
+/* All four brand pages now use a clean white/light canvas, not a black page.
+   Their accents, glow and card borders remain distinct. */
+.brand-theme--cyber {
+  color:#21133B !important;
+  background:
+    radial-gradient(ellipse at 82% 10%,rgba(217,70,239,.18),transparent 36%),
+    radial-gradient(ellipse at 12% 68%,rgba(124,58,237,.12),transparent 40%),
+    linear-gradient(145deg,#FFFFFF 0%,#F8F3FF 58%,#F1EAFE 100%) !important;
+}
+.brand-theme--cyber :is(h1,h2,h3,h4,strong) { color:#21133B !important; }
+.brand-theme--cyber :is(p,li,small,label) { color:#514365 !important; }
+.brand-theme--cyber [class*="bg-charcoal"], .brand-theme--cyber [class*="bg-jet"] {
+  background:rgba(255,255,255,.86) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--cyber [class*="border-graphite"] { border-color:rgba(168,85,247,.24) !important; }
+.brand-theme--cyber [class*="text-white"], .brand-theme--cyber [class*="text-silver"], .brand-theme--cyber [class*="text-slate-300"] { color:#514365 !important; }
+.brand-theme--cyber [class*="text-cerulean"] { color:#A21CAF !important; }
+
+.brand-theme--nursing {
+  color:#123B45 !important;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(45,212,191,.28),transparent 38%),
+    radial-gradient(ellipse at 8% 72%,rgba(153,246,228,.48),transparent 42%),
+    linear-gradient(145deg,#FFFFFF 0%,#E9FBF7 55%,#F5FFFD 100%) !important;
+}
+.brand-theme--nursing :is(h1,h2,h3,h4,strong) { color:#073B49 !important; }
+.brand-theme--nursing :is(p,li,small,label) { color:#315B62 !important; }
+.brand-theme--nursing [class*="bg-charcoal"], .brand-theme--nursing [class*="bg-jet"] { background:rgba(255,255,255,.84) !important; }
+
+.brand-theme--go {
+  color:#123451 !important;
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(125,211,252,.34),transparent 38%),
+    radial-gradient(ellipse at 12% 78%,rgba(45,212,191,.20),transparent 40%),
+    linear-gradient(145deg,#FFFFFF 0%,#EAF7FF 56%,#F2FCFF 100%) !important;
+}
+.brand-theme--go :is(h1,h2,h3,h4,strong) { color:#07345B !important; }
+.brand-theme--go :is(p,li,small,label) { color:#31536D !important; }
+.brand-theme--go [class*="bg-charcoal"], .brand-theme--go [class*="bg-jet"] { background:rgba(255,255,255,.84) !important; }
+.brand-theme--go [class*="border-graphite"] { border-color:rgba(14,165,233,.24) !important; }
+.brand-theme--go [class*="text-white"], .brand-theme--go [class*="text-silver"], .brand-theme--go [class*="text-slate-300"] { color:#31536D !important; }
+
+.brand-theme--skill {
+  color:#10264F !important;
+  background:
+    radial-gradient(ellipse at 88% 10%,rgba(147,197,253,.42),transparent 38%),
+    radial-gradient(ellipse at 8% 78%,rgba(191,219,254,.56),transparent 42%),
+    linear-gradient(145deg,#FFFFFF 0%,#EAF4FF 54%,#F7FBFF 100%) !important;
+}
+.brand-theme--skill :is(h1,h2,h3,h4,strong) { color:#10264F !important; }
+.brand-theme--skill :is(p,li,small,label) { color:#345477 !important; }
+.brand-theme--skill [class*="bg-charcoal"], .brand-theme--skill [class*="bg-jet"] { background:rgba(255,255,255,.88) !important; }
+.brand-theme--skill [class*="border-graphite"] { border-color:rgba(37,99,235,.2) !important; }
+
+/* Preserve white text on saturated brand-colour buttons and badges. */
+.brand-theme :is(a,button)[class*="bg-\\[\\#"], .lumea-home :is(a,button)[class*="bg-cerulean"] { color:#FFFFFF !important; }
