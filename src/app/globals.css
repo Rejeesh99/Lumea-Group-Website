@@ -1488,3 +1488,8 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   .nursing-solution-grid,.nursing-reason-grid,.nursing-audience-grid { grid-template-columns:1fr; }
   .nursing-hero h1 { font-size:2.35rem; }
 }
+
+.nursing-brand-lockup { margin-bottom:1.35rem; }
+.nursing-brand-lockup img { display:block; width:auto; height:62px; max-width:220px; object-fit:contain; }
+.nursing-brand-lockup .logo-trademark::after { color:#07877F; text-shadow:none; }
+@media (max-width:640px) { .nursing-brand-lockup img { height:52px; } }
