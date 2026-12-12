@@ -115,19 +115,19 @@ export default function HomePage() {
               </div>
 
               <Link href="/brands/lumeacyber" className="absolute left-1/2 top-[1%] z-20 flex w-[158px] -translate-x-1/2 items-center gap-2.5 rounded-xl border border-cerulean/50 bg-charcoal/95 p-3 shadow-glass transition-transform hover:-translate-y-1 sm:w-[184px] lumea-orbit-node lumea-float">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cerulean/10"><img src="/logos/lumea-cyber-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-white/90 shadow-md"><img src="/logos/lumea-cyber-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
                 <span><strong className="block text-xs text-white sm:text-sm">LumeaCyber</strong><small className="text-[10px] text-silver">Digital technology & AI</small></span>
               </Link>
               <Link href="/brands/lumeanursing" className="absolute right-[-1%] top-1/2 z-20 flex w-[158px] -translate-y-1/2 items-center gap-2.5 rounded-xl border border-cyan-300/40 bg-charcoal/95 p-3 shadow-glass transition-transform hover:translate-x-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-1">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-300/10"><img src="/logos/lumea-nursing-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-white/90 shadow-md"><img src="/logos/lumea-nursing-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
                 <span><strong className="block text-xs text-white sm:text-sm">LumeaNursing</strong><small className="text-[10px] text-silver">App-based nursing learning</small></span>
               </Link>
               <Link href="/brands/lumeago" className="absolute bottom-[1%] left-1/2 z-20 flex w-[158px] -translate-x-1/2 items-center gap-2.5 rounded-xl border border-sky-300/40 bg-charcoal/95 p-3 shadow-glass transition-transform hover:translate-y-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-2">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-300/10"><img src="/logos/lumea-go-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-white/90 shadow-md"><img src="/logos/lumea-go-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
                 <span><strong className="block text-xs text-white sm:text-sm">LumeaGo</strong><small className="text-[10px] text-silver">Global education</small></span>
               </Link>
               <Link href="/brands/lumeaskill" className="absolute left-[-1%] top-1/2 z-20 flex w-[158px] -translate-y-1/2 items-center gap-2.5 rounded-xl border border-sky-300/50 bg-charcoal/95 p-3 shadow-glass transition-transform hover:-translate-x-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-300/10"><img src="/logos/lumea-skill-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-white/90 shadow-md"><img src="/logos/lumea-skill-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
                 <span><strong className="block text-xs text-white sm:text-sm">LumeaSkill</strong><small className="text-[10px] text-silver">Skills & languages</small></span>
               </Link>
             </div>
