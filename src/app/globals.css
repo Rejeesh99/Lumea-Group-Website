@@ -410,4 +410,4 @@ main :is(.text-slate-300) { color: #DCEAF6 !important; }
 .brand-theme--nursing :is(h1,h2,h3,h4) { color: #073B49 !important; }
 .brand-theme--skill :is(h1,h2,h3,h4) { color: #10264F !important; }
 .brand-theme :is(a,button):focus-visible { outline-color: var(--brand-accent); }
-.brand-theme--cyber :is(.text-\\[\\#B026FF\\]) { color: #D946EF !important; }
+.brand-theme--skill a.bg-\\[\\#2563EB\\] { color: #fff !important; }
