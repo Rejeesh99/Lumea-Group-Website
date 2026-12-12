@@ -760,3 +760,14 @@ figure.relative.isolate figcaption { letter-spacing:.01em; }
   .lumea-home .lumea-orbit-node small { font-size:.56rem !important; }
   .brand-theme section { scroll-margin-top:5rem; }
 }
+
+
+/* Keep the four orbital brand markers individually recognisable on the light homepage. */
+.lumea-home a.lumea-orbit-node[href="/brands/lumeacyber"] { border-color:rgba(162,28,175,.34) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeacyber"] > span:first-child { background:rgba(162,28,175,.09) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeanursing"] { border-color:rgba(13,148,136,.32) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeanursing"] > span:first-child { background:rgba(13,148,136,.09) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeago"] { border-color:rgba(14,145,200,.32) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeago"] > span:first-child { background:rgba(14,145,200,.09) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeaskill"] { border-color:rgba(37,99,235,.32) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeaskill"] > span:first-child { background:rgba(37,99,235,.09) !important; }
