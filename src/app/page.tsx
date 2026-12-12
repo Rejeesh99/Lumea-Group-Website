@@ -29,11 +29,11 @@ export default function HomePage() {
   const cyberBrand = BRANDS.cyber;
 
   return (
-    <div className="relative bg-jet text-silver overflow-hidden">
+    <div className="lumea-home relative text-slate-900 overflow-hidden">
       {/* Background Subtle Tech Grid & Ambient Glows */}
       <div className="absolute inset-0 bg-tech-grid opacity-30 pointer-events-none" />
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-cerulean/15 via-cerulean/5 to-transparent blur-3xl pointer-events-none" />
-      <div className="absolute top-[800px] right-0 w-[500px] h-[500px] bg-rose/10 blur-[120px] pointer-events-none" />
+      <div className="absolute top-[800px] right-0 w-[500px] h-[500px] bg-sky-300/10 blur-[120px] pointer-events-none" />
 
       {/* SECTION 2 — HOMEPAGE HERO */}
       <ScrollReveal delay={0.000}>
@@ -51,11 +51,11 @@ export default function HomePage() {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cerulean">Four brands. One shared purpose.</p>
               <h1 className="font-display text-5xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-6xl xl:text-7xl lumea-hero-title">
                 Securing the<br className="hidden sm:block" /> digital world.
-                <span className="mt-2 block bg-gradient-to-r from-cerulean via-sky-300 to-rose bg-clip-text text-transparent">
+                <span className="mt-2 block bg-gradient-to-r from-cerulean via-sky-300 to-sky-300 bg-clip-text text-transparent">
                   Enabling human progress.
                 </span>
               </h1>
-              <div className="h-1 w-16 rounded-full bg-gradient-to-r from-cerulean to-rose" />
+              <div className="h-1 w-16 rounded-full bg-gradient-to-r from-cerulean to-sky-300" />
             </div>
 
             <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -92,7 +92,7 @@ export default function HomePage() {
             <div className="relative aspect-square w-full max-w-[540px] lumea-orbit-stage lumea-orbit-scene">
               <div className="absolute inset-[8%] rounded-full border border-dashed border-cerulean/25 lumea-orbit-ring" />
               <div className="absolute inset-[20%] rounded-full border border-graphite/80 lumea-orbit-ring-reverse" />
-              <div className="absolute inset-[32%] rounded-full border border-dashed border-rose/25 lumea-orbit-ring" />
+              <div className="absolute inset-[32%] rounded-full border border-dashed border-sky-300/25 lumea-orbit-ring" />
               <svg viewBox="0 0 500 500" className="absolute inset-0 h-full w-full" aria-hidden="true">
                 <path d="M250 250 L250 45 M250 250 L455 250 M250 250 L250 455 M250 250 L45 250" stroke="#00AEEF" strokeOpacity=".48" strokeWidth="1.5" fill="none" />
                 <circle cx="250" cy="45" r="4" fill="#FF2E88" />
@@ -111,16 +111,16 @@ export default function HomePage() {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cerulean/10"><img src="/logos/lumea-cyber-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
                 <span><strong className="block text-xs text-white sm:text-sm">LumeaCyber</strong><small className="text-[10px] text-silver">Digital technology & AI</small></span>
               </Link>
-              <Link href="/brands/lumeanursing" className="absolute right-[-1%] top-1/2 z-20 flex w-[158px] -translate-y-1/2 items-center gap-2.5 rounded-xl border border-teal-400/40 bg-charcoal/95 p-3 shadow-glass transition-transform hover:translate-x-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-1">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-400/10"><img src="/logos/lumea-nursing-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
+              <Link href="/brands/lumeanursing" className="absolute right-[-1%] top-1/2 z-20 flex w-[158px] -translate-y-1/2 items-center gap-2.5 rounded-xl border border-cyan-300/40 bg-charcoal/95 p-3 shadow-glass transition-transform hover:translate-x-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-1">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-300/10"><img src="/logos/lumea-nursing-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
                 <span><strong className="block text-xs text-white sm:text-sm">LumeaNursing</strong><small className="text-[10px] text-silver">App-based nursing learning</small></span>
               </Link>
-              <Link href="/brands/lumeago" className="absolute bottom-[1%] left-1/2 z-20 flex w-[158px] -translate-x-1/2 items-center gap-2.5 rounded-xl border border-amber-400/40 bg-charcoal/95 p-3 shadow-glass transition-transform hover:translate-y-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-2">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-400/10"><img src="/logos/lumea-go-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
+              <Link href="/brands/lumeago" className="absolute bottom-[1%] left-1/2 z-20 flex w-[158px] -translate-x-1/2 items-center gap-2.5 rounded-xl border border-sky-300/40 bg-charcoal/95 p-3 shadow-glass transition-transform hover:translate-y-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-2">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-300/10"><img src="/logos/lumea-go-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
                 <span><strong className="block text-xs text-white sm:text-sm">LumeaGo</strong><small className="text-[10px] text-silver">Global education</small></span>
               </Link>
-              <Link href="/brands/lumeaskill" className="absolute left-[-1%] top-1/2 z-20 flex w-[158px] -translate-y-1/2 items-center gap-2.5 rounded-xl border border-rose/50 bg-charcoal/95 p-3 shadow-glass transition-transform hover:-translate-x-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-rose/10"><img src="/logos/lumea-skill-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
+              <Link href="/brands/lumeaskill" className="absolute left-[-1%] top-1/2 z-20 flex w-[158px] -translate-y-1/2 items-center gap-2.5 rounded-xl border border-sky-300/50 bg-charcoal/95 p-3 shadow-glass transition-transform hover:-translate-x-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-300/10"><img src="/logos/lumea-skill-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
                 <span><strong className="block text-xs text-white sm:text-sm">LumeaSkill</strong><small className="text-[10px] text-silver">Skills & languages</small></span>
               </Link>
             </div>
@@ -158,18 +158,18 @@ export default function HomePage() {
               <h3 className="text-lg font-bold text-white">Technology & AI</h3>
               <p className="text-sm leading-relaxed text-silver">Digital services, thoughtful technology adoption and applied intelligence that help organisations work with greater clarity.</p>
             </div>
-            <div className="space-y-2.5 rounded-2xl border border-graphite bg-charcoal/80 p-6 transition-colors hover:border-rose/50">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose/15 text-rose"><GraduationCap className="h-5 w-5" /></div>
+            <div className="space-y-2.5 rounded-2xl border border-graphite bg-charcoal/80 p-6 transition-colors hover:border-sky-300/50">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-300/15 text-sky-300"><GraduationCap className="h-5 w-5" /></div>
               <h3 className="text-lg font-bold text-white">Skills & Careers</h3>
               <p className="text-sm leading-relaxed text-silver">Language learning, professional development and practical skills that help people take their next step.</p>
             </div>
-            <div className="space-y-2.5 rounded-2xl border border-graphite bg-charcoal/80 p-6 transition-colors hover:border-teal-400/50">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-400/15 text-teal-300"><HeartPulse className="h-5 w-5" /></div>
+            <div className="space-y-2.5 rounded-2xl border border-graphite bg-charcoal/80 p-6 transition-colors hover:border-cyan-300/50">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300/15 text-cyan-200"><HeartPulse className="h-5 w-5" /></div>
               <h3 className="text-lg font-bold text-white">App-Based Nursing Learning</h3>
               <p className="text-sm leading-relaxed text-silver">An app-based learning platform with digital resources for nursing students and professionals.</p>
             </div>
-            <div className="space-y-2.5 rounded-2xl border border-graphite bg-charcoal/80 p-6 transition-colors hover:border-amber-400/50">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300"><Globe2 className="h-5 w-5" /></div>
+            <div className="space-y-2.5 rounded-2xl border border-graphite bg-charcoal/80 p-6 transition-colors hover:border-sky-300/50">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-300/15 text-sky-200"><Globe2 className="h-5 w-5" /></div>
               <h3 className="text-lg font-bold text-white">Global Education</h3>
               <p className="text-sm leading-relaxed text-silver">Clear, personal guidance for students and families exploring international study opportunities.</p>
             </div>
