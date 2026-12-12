@@ -24,9 +24,16 @@ import { AUDIENCE_PATHWAYS } from '@/data/audiences';
 import { RESEARCH_AREAS, RESEARCH_NOTE } from '@/data/insights';
 import { BrandOrbit } from '@/components/ui/BrandOrbit';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { BrandPhoto } from '@/components/ui/BrandPhoto';
 
 export default function HomePage() {
   const cyberBrand = BRANDS.cyber;
+  const brandVisuals: Record<string, { src: string; alt: string; label: string }> = {
+    cyber: { src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85', alt: 'Secure server infrastructure in a data centre', label: 'Cybersecurity & digital infrastructure' },
+    nursing: { src: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85', alt: 'Healthcare professional using a digital device', label: 'App-based nursing learning' },
+    go: { src: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85', alt: 'University campus building', label: 'Global education opportunities' },
+    skill: { src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85', alt: 'Students collaborating around a laptop', label: 'Language & professional skills' },
+  };
 
   return (
     <div className="lumea-home relative text-slate-900 overflow-hidden">
@@ -206,6 +213,7 @@ export default function HomePage() {
               />
 
               <div>
+                <BrandPhoto src={brandVisuals[brand.id]?.src ?? 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85'} alt={brandVisuals[brand.id]?.alt ?? 'Technology circuit board'} label={brandVisuals[brand.id]?.label ?? brand.name} accent={brand.accentColor} className="mb-6 h-44 sm:h-52" />
                 <div className="flex items-center justify-between mb-4">
                   <span
                     className="text-xs uppercase tracking-wider font-semibold px-3 py-1 rounded-full border"
