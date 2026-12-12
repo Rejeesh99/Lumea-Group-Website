@@ -588,3 +588,175 @@ main :is(.text-slate-300) { color: #DCEAF6 !important; }
 
 /* Preserve white text on saturated brand-colour buttons and badges. */
 .brand-theme :is(a,button)[class*="bg-\\[\\#"], .lumea-home :is(a,button)[class*="bg-cerulean"] { color:#FFFFFF !important; }
+
+
+/* LUMEA FINAL POLISH — unified light surfaces, legible navigation and balanced imagery. */
+:root {
+  color-scheme: light;
+  --color-jet: #F7FAFE;
+  --color-charcoal: #FFFFFF;
+  --color-graphite: #DCE7F2;
+  --color-silver: #49627E;
+  --color-lightbg: #F5F9FE;
+}
+html { color-scheme: light; }
+body {
+  background: #F7FAFE !important;
+  color: #173653 !important;
+}
+::selection { background:#BFE8FF; color:#09264A; }
+::-webkit-scrollbar-track { background:#EEF4FA; }
+::-webkit-scrollbar-thumb { background:#B8CBE0; }
+::-webkit-scrollbar-thumb:hover { background:#159FE0; }
+
+/* Shared site chrome: clean white header and footer instead of retaining the old dark shell. */
+header, footer {
+  color:#173653 !important;
+  background:rgba(255,255,255,.96) !important;
+  border-color:#DCE7F2 !important;
+}
+header [class*="bg-charcoal"], header [class*="bg-jet"],
+footer [class*="bg-charcoal"], footer [class*="bg-jet"] {
+  background:rgba(246,250,255,.96) !important;
+}
+header [class*="border-graphite"], footer [class*="border-graphite"] {
+  border-color:#DCE7F2 !important;
+}
+header :is(.text-white,.text-silver,.text-slate-300,.text-slate-400),
+footer :is(.text-white,.text-silver,.text-slate-300,.text-slate-400) {
+  color:#36536F !important;
+}
+header :is(a,button):hover, footer a:hover { color:#087DBB !important; }
+header img, footer img { object-fit:contain; }
+footer h4, footer strong { color:#102E4D !important; }
+footer p { color:#49627E !important; }
+
+/* LUMEA Group: white and ice-blue canvas with deep navy type and cerulean accents. */
+.lumea-home {
+  color:#173653 !important;
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(56,189,248,.16),transparent 34%),
+    radial-gradient(ellipse at 92% 28%,rgba(37,99,235,.09),transparent 38%),
+    linear-gradient(145deg,#FFFFFF 0%,#F5FAFF 56%,#EAF5FF 100%) !important;
+}
+.lumea-home :is(h1,h2,h3,h4,strong,.text-white) { color:#102E4D !important; }
+.lumea-home :is(p,li,small,label,blockquote,.text-silver,.text-slate-300,.text-slate-400) { color:#49627E !important; }
+.lumea-home :is(.bg-charcoal,.bg-charcoal\/45,.bg-charcoal\/70,.bg-charcoal\/80,.bg-charcoal\/95,.bg-jet\/80) {
+  background:rgba(255,255,255,.91) !important;
+  backdrop-filter:blur(16px);
+}
+.lumea-home :is(.border-graphite,.border-graphite\/60,.border-graphite\/70,.border-graphite\/80) {
+  border-color:rgba(31,112,174,.17) !important;
+}
+.lumea-home .lumea-orbit-core {
+  background:rgba(255,255,255,.98) !important;
+  border-color:rgba(0,154,218,.48) !important;
+  box-shadow:0 18px 55px rgba(13,91,145,.12) !important;
+}
+.lumea-home .lumea-orbit-node {
+  background:rgba(255,255,255,.98) !important;
+  border-color:rgba(37,99,235,.2) !important;
+  box-shadow:0 12px 32px rgba(17,66,112,.1) !important;
+}
+.lumea-home .lumea-orbit-node :is(strong,.text-white) { color:#102E4D !important; }
+.lumea-home .lumea-orbit-node small { color:#58728E !important; }
+.lumea-home .lumea-orbit-ring, .lumea-home .lumea-orbit-ring-reverse { border-color:rgba(14,116,180,.2) !important; }
+.lumea-home .lumea-orbit-core .text-cerulean,
+.lumea-home .text-cerulean { color:#087FB9 !important; }
+.lumea-home a.bg-cerulean, .lumea-home a[class*="bg-cerulean"] {
+  background:#087FB9 !important; color:#FFFFFF !important;
+  box-shadow:0 10px 24px rgba(8,127,185,.2);
+}
+.lumea-home a.border-graphite { color:#173653 !important; }
+.lumea-home .lumea-depth-card {
+  background:rgba(255,255,255,.94) !important;
+  border-color:#DCE8F3 !important;
+  box-shadow:0 18px 48px rgba(19,61,99,.07);
+}
+.lumea-home .lumea-depth-card:hover { box-shadow:0 24px 56px rgba(19,61,99,.12); }
+
+/* Each brand keeps its own palette while sharing the same bright, premium design language. */
+.brand-theme {
+  min-height:100vh;
+  color:#294762 !important;
+  background:#FFFFFF !important;
+}
+.brand-theme--cyber {
+  --brand-accent:#A21CAF;
+  --brand-accent-soft:rgba(162,28,175,.12);
+  --brand-ink:#29143E;
+  background:
+    radial-gradient(ellipse at 82% 8%,rgba(217,70,239,.14),transparent 36%),
+    radial-gradient(ellipse at 10% 68%,rgba(124,58,237,.09),transparent 40%),
+    linear-gradient(145deg,#FFFFFF 0%,#FBF7FF 56%,#F4EDFF 100%) !important;
+  color:#39264F !important;
+}
+.brand-theme--nursing {
+  --brand-accent:#0D9488;
+  --brand-accent-soft:rgba(13,148,136,.12);
+  --brand-ink:#073B49;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(45,212,191,.2),transparent 38%),
+    radial-gradient(ellipse at 8% 72%,rgba(153,246,228,.32),transparent 42%),
+    linear-gradient(145deg,#FFFFFF 0%,#F0FCF9 55%,#E9FAF6 100%) !important;
+  color:#315B62 !important;
+}
+.brand-theme--go {
+  --brand-accent:#0E91C8;
+  --brand-accent-soft:rgba(14,145,200,.13);
+  --brand-ink:#07345B;
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(125,211,252,.25),transparent 38%),
+    radial-gradient(ellipse at 12% 78%,rgba(45,212,191,.14),transparent 40%),
+    linear-gradient(145deg,#FFFFFF 0%,#EFF9FF 56%,#E8F7FC 100%) !important;
+  color:#31536D !important;
+}
+.brand-theme--skill {
+  --brand-accent:#2563EB;
+  --brand-accent-soft:rgba(37,99,235,.12);
+  --brand-ink:#10264F;
+  background:
+    radial-gradient(ellipse at 88% 10%,rgba(147,197,253,.3),transparent 38%),
+    radial-gradient(ellipse at 8% 78%,rgba(191,219,254,.36),transparent 42%),
+    linear-gradient(145deg,#FFFFFF 0%,#F0F6FF 54%,#EAF3FF 100%) !important;
+  color:#345477 !important;
+}
+.brand-theme :is(h1,h2,h3,h4,strong) { color:var(--brand-ink) !important; }
+.brand-theme :is(p,li,small,label) { color:inherit; }
+.brand-theme [class*="bg-charcoal"], .brand-theme [class*="bg-jet"] {
+  background:rgba(255,255,255,.9) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme [class*="border-graphite"] { border-color:var(--brand-accent-soft) !important; }
+.brand-theme--cyber [class*="text-white"], .brand-theme--cyber [class*="text-silver"], .brand-theme--cyber [class*="text-slate-300"] { color:#514365 !important; }
+.brand-theme--nursing [class*="text-white"], .brand-theme--nursing [class*="text-silver"], .brand-theme--nursing [class*="text-slate-300"] { color:#315B62 !important; }
+.brand-theme--go [class*="text-white"], .brand-theme--go [class*="text-silver"], .brand-theme--go [class*="text-slate-300"] { color:#31536D !important; }
+.brand-theme--skill [class*="text-white"], .brand-theme--skill [class*="text-silver"], .brand-theme--skill [class*="text-slate-300"] { color:#345477 !important; }
+.brand-theme--cyber [class*="text-cerulean"] { color:#A21CAF !important; }
+.brand-theme--nursing [class*="text-cerulean"] { color:#0D9488 !important; }
+.brand-theme--go [class*="text-amber"] { color:#0E91C8 !important; }
+.brand-theme--go [class*="border-amber"] { border-color:rgba(14,145,200,.25) !important; }
+
+/* Keep saturated calls-to-action readable against the light theme. */
+.brand-theme a[class*="bg-[#"], .brand-theme button[class*="bg-[#"] {
+  color:#FFFFFF !important;
+}
+.brand-theme--cyber a.bg-\[\#B026FF\] { background:#A21CAF !important; }
+.brand-theme--go a.bg-\[\#38BDF8\] { background:#087FB9 !important; }
+
+/* Photography should feel editorial and intentional, not like generic dark-caption tiles. */
+figure.relative.isolate {
+  border-radius:1.5rem;
+  box-shadow:0 22px 60px rgba(18,55,91,.12);
+}
+figure.relative.isolate img { object-position:center; }
+figure.relative.isolate figcaption { letter-spacing:.01em; }
+.lumea-home figure.relative.isolate { border:1px solid rgba(37,99,235,.14); }
+.brand-theme figure.relative.isolate { border:1px solid var(--brand-accent-soft); }
+@media (max-width:640px) {
+  .lumea-home .lumea-orbit-stage { max-width:430px; }
+  .lumea-home .lumea-orbit-node { width:132px !important; padding:.6rem !important; }
+  .lumea-home .lumea-orbit-node strong { font-size:.68rem !important; }
+  .lumea-home .lumea-orbit-node small { font-size:.56rem !important; }
+  .brand-theme section { scroll-margin-top:5rem; }
+}
