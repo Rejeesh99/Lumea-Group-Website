@@ -16,19 +16,19 @@ export default function LumeaCyberPage() {
   const brand = BRANDS.cyber;
   return (
     <main className="brand-theme brand-theme--cyber text-silver">
-      <section className="relative mx-auto max-w-7xl overflow-hidden px-4 pb-20 pt-20 sm:px-6 md:pb-28 md:pt-28">
+      <section className="relative mx-auto max-w-7xl overflow-hidden px-4 pb-10 pt-8 sm:px-6 md:pb-14 md:pt-12">
         <div className="pointer-events-none absolute left-1/2 top-0 h-96 w-[760px] -translate-x-1/2 bg-[#B026FF]/10 blur-[130px]" />
-        <div className="relative z-10 mx-auto max-w-4xl space-y-7 text-center">
+        <div className="relative z-10 mx-auto max-w-5xl space-y-5 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#B026FF]/30 bg-charcoal px-4 py-2 font-mono text-xs font-semibold text-[#B026FF]">
             <ShieldCheck className="h-4 w-4" /> CYBERSECURITY · AI · DATA SCIENCE
           </div>
           <div className="flex w-full justify-center">
             <span className="logo-trademark"><img src={brand.logoUrl} alt="LumeaCyber" className="block h-auto max-h-20 w-auto max-w-[min(82vw,420px)] object-contain" /></span>
           </div>
-          <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl">
-            Understand your digital risks.<br /><span className="text-[#B026FF]">Make technology work smarter.</span>
+          <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl md:text-7xl">
+            Smarter Security.<br /><span className="text-[#D946EF]">Stronger Tomorrow.</span>
           </h1>
-          <p className="mx-auto max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mx-auto max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg">
             LumeaCyber helps organisations understand their security exposure, apply artificial intelligence and data responsibly, and build practical cybersecurity skills through hands-on learning.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
@@ -38,7 +38,7 @@ export default function LumeaCyberPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6"><BrandPhoto src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=85" alt="Secure server infrastructure in a data centre" label="Resilient digital infrastructure" accent="#B026FF" className="h-[230px] sm:h-[340px]" /></section>
+      <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6"><BrandPhoto src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=85" alt="Secure server infrastructure in a data centre" label="Resilient digital infrastructure" accent="#B026FF" className="h-[260px] sm:h-[420px] md:h-[500px]" /></section>
 
       <section className="border-y border-graphite/60 bg-charcoal/45 px-4 py-16 sm:px-6">
         <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-12">
