@@ -1046,3 +1046,72 @@ header .lumea-nav-dropdown svg { color:#75D6FF !important; }
 header .lumea-nav-dropdown .text-cerulean { color:#72D8FF !important; }
 header .lumea-nav-dropdown .text-silver,
 header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
+
+
+/* LumeaCyber: match the supplied black / midnight-purple visual direction. */
+.brand-theme--cyber {
+  --brand-accent:#D946EF;
+  --brand-accent-soft:rgba(217,70,239,.2);
+  --brand-ink:#FFFFFF;
+  color:#E9E7F5 !important;
+  background:
+    radial-gradient(ellipse at 78% 8%,rgba(168,35,220,.22),transparent 38%),
+    radial-gradient(ellipse at 10% 42%,rgba(80,30,160,.16),transparent 42%),
+    linear-gradient(145deg,#05040D 0%,#0B0718 48%,#10051D 100%) !important;
+}
+.brand-theme--cyber :is(h1,h2,h3,h4,strong) { color:#FFFFFF !important; }
+.brand-theme--cyber :is(p,li,small,label,figcaption) { color:#D7D2E7 !important; }
+.brand-theme--cyber .text-silver,
+.brand-theme--cyber [class*="text-silver/"],
+.brand-theme--cyber [class*="text-slate-300"],
+.brand-theme--cyber [class*="text-slate-400"] { color:#D7D2E7 !important; }
+.brand-theme--cyber [class*="bg-charcoal"],
+.brand-theme--cyber [class*="bg-jet"] {
+  background:linear-gradient(145deg,rgba(24,17,43,.96),rgba(9,8,22,.96)) !important;
+  backdrop-filter:blur(16px);
+}
+.brand-theme--cyber [class*="border-graphite"] { border-color:rgba(196,91,255,.24) !important; }
+.brand-theme--cyber [class*="text-[#B026FF]"],
+.brand-theme--cyber [class*="text-[#D946EF]"] { color:#F06BFF !important; }
+.brand-theme--cyber a[class*="bg-[#B026FF]"],
+.brand-theme--cyber a[class*="bg-[#D946EF]"] {
+  background:linear-gradient(110deg,#A914C9,#E11D9B) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 8px 26px rgba(195,28,203,.28);
+}
+.brand-theme--cyber a[class*="border-graphite"] { color:#FFFFFF !important; }
+.brand-theme--cyber article,
+.brand-theme--cyber .faq-accordion-item {
+  background:linear-gradient(145deg,rgba(24,17,43,.98),rgba(9,8,22,.98)) !important;
+  border-color:rgba(196,91,255,.24) !important;
+  box-shadow:0 16px 42px rgba(0,0,0,.22);
+}
+.brand-theme--cyber .faq-accordion-item [data-faq-question] { color:#FFFFFF !important; }
+.brand-theme--cyber .faq-accordion-item [data-faq-answer] { color:#D7D2E7 !important; }
+.brand-theme--cyber .faq-accordion-item svg { color:#F06BFF !important; }
+.brand-theme--cyber figure.relative.isolate {
+  border-color:rgba(217,70,239,.35) !important;
+  box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 35px rgba(183,35,224,.12);
+}
+.brand-theme--cyber .logo-trademark img { filter:drop-shadow(0 0 16px rgba(217,70,239,.2)); }
+
+/* Homepage first viewport: never leave the hero hidden or pushed below a blank spacer. */
+.homepage-hero-visible {
+  display:block !important;
+  min-height:0 !important;
+  height:auto !important;
+  padding:0 !important;
+  margin:0 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.homepage-hero-visible > section {
+  display:block !important;
+  min-height:0 !important;
+  padding-top:clamp(1rem,2.2vw,2rem) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.homepage-hero-visible :is(h1,h2,h3,p,a,span,img,svg) {
+  visibility:visible;
+}
