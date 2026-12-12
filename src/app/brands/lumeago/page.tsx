@@ -5,6 +5,7 @@ import { Compass, Globe2, FileText, CheckCircle2, AlertCircle, ArrowRight, Shiel
 import { BRANDS } from '@/data/brands';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Accordion } from '@/components/ui/Accordion';
+import { BrandPhoto } from '@/components/ui/BrandPhoto';
 
 export const metadata: Metadata = {
   title: 'LumeaGo — Global Education Guidance',
@@ -60,6 +61,8 @@ export default function LumeaGoPage() {
           </div>
         </div>
       </div>
+
+      <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6"><BrandPhoto src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85" alt="University campus building" label="A world of education opportunities" accent="#38BDF8" className="h-[230px] sm:h-[340px]" /></section>
 
       {/* Mandatory Ethical & Privacy Disclaimer Notice */}
       <section className="border-y border-graphite/60 bg-charcoal/50 py-6 px-4 sm:px-6">
