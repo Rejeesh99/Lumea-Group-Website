@@ -18,7 +18,7 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <img
-                src="/logos/lumea-group-white.png"
+                src="/logos/lumea-group-crop.png"
                 alt="LUMEA Group"
                 className="h-10 w-auto object-contain"
               />
@@ -71,7 +71,7 @@ export function Footer() {
                 <Link href="/brands/lumeanursing" className="group flex items-center justify-between text-slate-300 hover:text-white">
                   <div>
                     <span className="font-semibold text-white group-hover:text-[#2DD4BF] transition-colors">LumeaNursing</span>
-                    <span className="block text-[11px] text-silver">Nursing Education Technology</span>
+                    <span className="block text-[11px] text-silver">App-Based Nursing Learning</span>
                   </div>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#2DD4BF]" />
                 </Link>
@@ -79,19 +79,19 @@ export function Footer() {
               <li>
                 <Link href="/brands/lumeaskill" className="group flex items-center justify-between text-slate-300 hover:text-white">
                   <div>
-                    <span className="font-semibold text-white group-hover:text-rose transition-colors">LumeaSkill</span>
+                    <span className="font-semibold text-white group-hover:text-[#2563EB] transition-colors">LumeaSkill</span>
                     <span className="block text-[11px] text-silver">Skills, Languages & Careers</span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-rose" />
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#2563EB]" />
                 </Link>
               </li>
               <li>
                 <Link href="/brands/lumeago" className="group flex items-center justify-between text-slate-300 hover:text-white">
                   <div>
-                    <span className="font-semibold text-white group-hover:text-[#F59E0B] transition-colors">LumeaGo</span>
+                    <span className="font-semibold text-white group-hover:text-[#0E91C8] transition-colors">LumeaGo</span>
                     <span className="block text-[11px] text-silver">Global Education Guidance</span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#F59E0B]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#0E91C8]" />
                 </Link>
               </li>
               <li className="pt-2 border-t border-graphite/40">
@@ -112,7 +112,7 @@ export function Footer() {
                 <ul className="space-y-1.5 text-xs">
                   <li>
                     <Link href="/solutions/cybersecurity" className="hover:text-white transition-colors">
-                      Cybersecurity & Defensive Assessments
+                      Cybersecurity & Digital Risk
                     </Link>
                   </li>
                   <li>
@@ -171,7 +171,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/advisors" className="hover:text-rose transition-colors">
+                <Link href="/advisors" className="hover:text-[#2563EB] transition-colors">
                   Advisors
                 </Link>
               </li>
@@ -212,16 +212,16 @@ export function Footer() {
 
         {/* Regulatory, Compliance & Ethics Disclaimers */}
         <div className="py-6 border-b border-graphite/40">
-          <div className="p-4 rounded-xl bg-charcoal/40 border border-graphite/60 space-y-2 text-[11px] text-silver leading-relaxed">
-            <div className="flex items-center gap-2 text-slate-300 font-semibold uppercase tracking-wider text-[10px]">
+          <div className="regulatory-notice p-4 rounded-xl bg-charcoal/40 border border-graphite/60 space-y-2 text-[11px] text-slate-200 leading-relaxed">
+            <div className="flex items-center gap-2 text-white font-semibold uppercase tracking-wider text-[10px]">
               <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>Corporate Governance & Regulatory Notice</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1">
-              <p>• <strong>Cybersecurity Testing:</strong> Vulnerability assessments and testing are conducted strictly pursuant to executed bilateral nondisclosure agreements and written authorization. No guarantee of complete invulnerability is made.</p>
-              <p>• <strong>Nursing Education:</strong> LumeaNursing provides supplementary digital educational resources. It does not replace statutory nursing education programs, confer registration, or guarantee employment.</p>
-              <p>• <strong>Global Education Guidance:</strong> LumeaGo offers ethical counseling. We strictly never guarantee university admissions, visas, or scholarships. Initial enquiries never require passport documentation.</p>
-              <p>• <strong>Language & Exam Prep:</strong> German language batches and IELTS/OET coaching schedules are subject to administrator confirmation. Exam outcomes depend on individual learner mastery.</p>
+              <p>• <strong className="text-white">Cybersecurity Testing:</strong> Vulnerability assessments and testing are conducted strictly pursuant to executed bilateral nondisclosure agreements and written authorization. No guarantee of complete invulnerability is made.</p>
+              <p>• <strong className="text-white">Nursing Education:</strong> LumeaNursing provides supplementary digital educational resources. It does not replace statutory nursing education programs, confer registration, or guarantee employment.</p>
+              <p>• <strong className="text-white">Global Education Guidance:</strong> LumeaGo offers ethical counseling. We strictly never guarantee university admissions, visas, or scholarships. Initial enquiries never require passport documentation.</p>
+              <p>• <strong className="text-white">Language & Exam Prep:</strong> German language batches and IELTS/OET coaching schedules are subject to administrator confirmation. Exam outcomes depend on individual learner mastery.</p>
             </div>
           </div>
         </div>

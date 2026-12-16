@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: '/brands/lumeanursing', priority: 0.8, changeFrequency: 'weekly' as const },
     { url: '/brands/lumeaskill', priority: 0.8, changeFrequency: 'weekly' as const },
     { url: '/brands/lumeago', priority: 0.8, changeFrequency: 'weekly' as const },
+    { url: '/services', priority: 0.9, changeFrequency: 'monthly' as const },
+    { url: '/careers', priority: 0.8, changeFrequency: 'weekly' as const },
     { url: '/solutions/cybersecurity', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/solutions/technology', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/solutions/learning', priority: 0.8, changeFrequency: 'monthly' as const },

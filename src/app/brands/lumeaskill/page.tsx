@@ -5,6 +5,7 @@ import { GraduationCap, Languages, Award, ArrowRight, CheckCircle2, AlertCircle,
 import { BRANDS } from '@/data/brands';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Accordion } from '@/components/ui/Accordion';
+import { BrandPhoto } from '@/components/ui/BrandPhoto';
 
 export const metadata: Metadata = {
   title: 'LumeaSkill — Skills, Languages & Careers',
@@ -15,38 +16,38 @@ export default function LumeaSkillPage() {
   const brand = BRANDS.skill;
 
   return (
-    <div className="bg-jet text-silver">
+    <div className="brand-theme brand-theme--skill text-slate-900">
       {/* Hero Section */}
       <div className="relative pt-16 pb-20 md:pt-24 md:pb-28 px-4 sm:px-6 max-w-7xl mx-auto overflow-hidden">
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-rose/10 blur-[130px] pointer-events-none" />
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#2563EB]/10 blur-[130px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-rose/30 text-rose text-xs font-mono font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-[#2563EB]/30 text-[#2563EB] text-xs font-mono font-semibold">
             <GraduationCap className="w-3.5 h-3.5" />
             <span>SKILLS, LANGUAGES & CAREERS</span>
           </div>
 
           <div className="py-2">
-            <img
-              src={brand.logoWhiteUrl}
+            <span className="logo-trademark mx-auto"><img
+              src={brand.logoUrl}
               alt="LumeaSkill"
-              className="h-14 sm:h-16 w-auto mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(255,46,136,0.35)]"
-            />
+              className="h-auto max-h-20 w-auto max-w-[min(82vw,420px)] mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(37,99,235,0.32)]"
+            /></span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-display">
-            Skills and languages<br />
-            <span className="text-rose">that open the next door.</span>
+            Learn Skills Today<br />
+            <span className="text-[#2563EB]">Empower Tomorrow</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            {brand.lede}
+            <span className="mb-1 block text-lg font-bold text-white">Language isn’t a limit.</span>{brand.lede}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
               href="/contact?brand=skill"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-rose text-white hover:bg-rose-600 transition-all shadow-glow-rose"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-lg"
             >
               <span>Enquire About Learning</span>
               <ArrowRight className="w-4 h-4" />
@@ -60,6 +61,8 @@ export default function LumeaSkillPage() {
           </div>
         </div>
       </div>
+
+      <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6"><BrandPhoto src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85" alt="Students collaborating around a laptop" label="Build skills through shared learning" accent="#2563EB" className="h-[230px] sm:h-[340px]" /></section>
 
       {/* Notice regarding Confirmation Requirements */}
       <section className="border-y border-graphite/60 bg-charcoal/50 py-6 px-4 sm:px-6">
@@ -81,7 +84,7 @@ export default function LumeaSkillPage() {
       {/* Services Section */}
       <section id="services" className="py-20 px-4 sm:px-6 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs uppercase tracking-widest font-mono text-rose font-semibold">
+          <span className="text-xs uppercase tracking-widest font-mono text-[#2563EB] font-semibold">
             Instructional Offerings
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
@@ -96,14 +99,14 @@ export default function LumeaSkillPage() {
           {brand.services.map((s) => (
             <div
               key={s.id}
-              className="p-6 rounded-2xl bg-charcoal/70 border border-graphite hover:border-rose/40 transition-colors flex flex-col justify-between space-y-4"
+              className="p-6 rounded-2xl bg-charcoal/70 border border-graphite hover:border-[#2563EB]/40 transition-colors flex flex-col justify-between space-y-4"
             >
               <div className="space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="text-lg font-bold text-white font-display">{s.name}</h3>
                   <StatusBadge status={s.status} note={s.statusNote} className="shrink-0" />
                 </div>
-                <p className="text-xs sm:text-sm text-silver leading-relaxed">
+                <p className="text-sm sm:text-base text-silver leading-relaxed">
                   {s.description}
                 </p>
               </div>
@@ -122,7 +125,7 @@ export default function LumeaSkillPage() {
       <section className="py-20 bg-charcoal/40 border-y border-graphite/60 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs uppercase tracking-widest font-mono text-rose font-semibold">
+            <span className="text-xs uppercase tracking-widest font-mono text-[#2563EB] font-semibold">
               Learner Pathways
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
@@ -134,11 +137,11 @@ export default function LumeaSkillPage() {
             {brand.targetAudiences.map((aud, idx) => (
               <div key={idx} className="p-6 rounded-2xl bg-jet/90 border border-graphite space-y-4">
                 <h3 className="text-xl font-bold text-white font-display">{aud.title}</h3>
-                <p className="text-xs text-silver leading-relaxed">{aud.description}</p>
-                <ul className="space-y-1.5 text-xs text-slate-300 pt-2 border-t border-graphite/40">
+                <p className="text-sm text-silver leading-relaxed">{aud.description}</p>
+                <ul className="space-y-1.5 text-sm text-slate-300 pt-2 border-t border-graphite/40">
                   {aud.points.map((p, pIdx) => (
                     <li key={pIdx} className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-rose shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
                       <span>{p}</span>
                     </li>
                   ))}
@@ -152,14 +155,14 @@ export default function LumeaSkillPage() {
       {/* FAQs */}
       <section className="py-20 px-4 sm:px-6 max-w-4xl mx-auto space-y-8">
         <div className="text-center space-y-2">
-          <span className="text-xs uppercase tracking-widest font-mono text-rose font-semibold">
+          <span className="text-xs uppercase tracking-widest font-mono text-[#2563EB] font-semibold">
             Questions & Schedules
           </span>
           <h2 className="text-3xl font-extrabold text-white font-display">
             Frequently Asked Questions
           </h2>
         </div>
-        <Accordion items={brand.faqs} accentColor="#FF2E88" />
+        <Accordion items={brand.faqs} accentColor="#2563EB" />
       </section>
 
       {/* Contact CTA */}
@@ -174,7 +177,7 @@ export default function LumeaSkillPage() {
           <div className="pt-2">
             <Link
               href="/contact?brand=skill"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold bg-rose text-white hover:bg-rose-600 transition-all shadow-glow-rose"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-all shadow-lg"
             >
               <span>{brand.ctaText}</span>
               <ArrowRight className="w-4 h-4" />

@@ -8,7 +8,7 @@
   --color-graphite: #202630;
   --color-cerulean: #00AEEF;
   --color-rose: #FF2E88;
-  --color-silver: #A7ADB8;
+  --color-silver: #E2EAF2;
   --color-lightbg: #F5F7FA;
 }
 
@@ -19,7 +19,7 @@ html {
 
 body {
   background-color: #08090D;
-  color: #A7ADB8;
+  color: #E2EAF2;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   overflow-x: hidden;
   selection-background-color: #00AEEF;
@@ -108,4 +108,1235 @@ main :is(h1, h2, h3) {
 main :is(a, button):focus-visible {
   outline: 2px solid var(--color-cerulean);
   outline-offset: 3px;
+}
+
+
+/* LUMEA motion system: restrained depth, ambient movement and reduced-motion support. */
+@keyframes lumea-orbit-rotate {
+  to { rotate: 360deg; }
+}
+
+@keyframes lumea-orbit-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@keyframes lumea-core-breathe {
+  0%, 100% {
+    box-shadow: 0 0 38px rgba(0, 174, 239, 0.14), inset 0 0 24px rgba(0, 174, 239, 0.035);
+  }
+  50% {
+    box-shadow: 0 0 62px rgba(0, 174, 239, 0.28), inset 0 0 30px rgba(0, 174, 239, 0.07);
+  }
+}
+
+.lumea-orbit-ring {
+  transform-origin: center;
+  animation: lumea-orbit-rotate 42s linear infinite;
+}
+
+.lumea-orbit-ring-reverse {
+  transform-origin: center;
+  animation: lumea-orbit-rotate 58s linear infinite reverse;
+}
+
+.lumea-orbit-core {
+  animation: lumea-core-breathe 5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.lumea-orbit-node {
+  transform-style: preserve-3d;
+  transition: rotate 300ms ease, translate 300ms ease, box-shadow 300ms ease;
+  will-change: translate;
+}
+
+.lumea-orbit-node:hover {
+  rotate: x 3deg y -3deg;
+  translate: 0 -5px;
+  box-shadow: 0 18px 38px rgba(0, 174, 239, 0.16);
+}
+
+.lumea-float {
+  animation: lumea-orbit-float 5.8s ease-in-out infinite;
+}
+
+.lumea-float-delay-1 { animation-delay: -1.45s; }
+.lumea-float-delay-2 { animation-delay: -2.9s; }
+.lumea-float-delay-3 { animation-delay: -4.35s; }
+
+.lumea-depth-card {
+  transform-style: preserve-3d;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 380ms ease, border-color 380ms ease;
+}
+
+.lumea-depth-card:hover {
+  transform: perspective(1100px) translateY(-7px) rotateX(1deg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28), 0 0 28px rgba(0, 174, 239, 0.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumea-orbit-ring,
+  .lumea-orbit-ring-reverse,
+  .lumea-orbit-core,
+  .lumea-float {
+    animation: none !important;
+  }
+
+  .lumea-orbit-node,
+  .lumea-depth-card {
+    transition: none !important;
+  }
+
+  .lumea-orbit-node:hover,
+  .lumea-depth-card:hover {
+    rotate: none;
+    translate: none;
+    transform: none;
+  }
+}
+
+
+/* Premium homepage motion: atmospheric light, orbit depth and tactile interactions. */
+@keyframes lumea-ambient-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(1.2%, -1.4%, 0) scale(1.035); }
+}
+
+@keyframes lumea-grid-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 40px 40px, -40px 40px; }
+}
+
+@keyframes lumea-title-rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes lumea-orbit-pulse {
+  0%, 100% { opacity: .28; transform: scale(.985); }
+  50% { opacity: .7; transform: scale(1.015); }
+}
+
+@keyframes lumea-orbit-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lumea-cta-glint {
+  0%, 65% { transform: translateX(-160%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+@keyframes lumea-card-enter {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.lumea-hero-scene::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(68vw, 760px);
+  aspect-ratio: 1;
+  top: -14%;
+  right: -16%;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(0,174,239,.105), rgba(45,212,191,.045) 36%, transparent 70%);
+  filter: blur(26px);
+  animation: lumea-ambient-drift 13s ease-in-out infinite;
+}
+
+.lumea-hero-title {
+  animation: lumea-title-rise .9s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: .12s;
+}
+
+.lumea-orbit-scene::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(from 20deg, transparent 0 68%, rgba(0,174,239,.28) 76%, rgba(45,212,191,.58) 79%, transparent 84% 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  opacity: .65;
+  animation: lumea-orbit-sweep 34s linear infinite;
+}
+
+.lumea-orbit-stage {
+  isolation: isolate;
+}
+
+.lumea-orbit-stage > svg {
+  animation: lumea-orbit-pulse 7s ease-in-out infinite;
+}
+
+.lumea-cta-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.lumea-cta-shine::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto -30% -30%;
+  width: 32%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+  pointer-events: none;
+  animation: lumea-cta-glint 5.8s ease-in-out infinite;
+}
+
+.lumea-depth-card {
+  animation: lumea-card-enter .7s cubic-bezier(.22,1,.36,1) both;
+}
+
+.lumea-depth-card:nth-child(2) { animation-delay: .08s; }
+.lumea-depth-card:nth-child(3) { animation-delay: .16s; }
+.lumea-depth-card:nth-child(4) { animation-delay: .24s; }
+
+.lumea-depth-card:hover {
+  border-color: rgba(0,174,239,.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumea-hero-scene::before,
+  .lumea-hero-title,
+  .lumea-orbit-scene::after,
+  .lumea-orbit-stage > svg,
+  .lumea-cta-shine::after,
+  .lumea-depth-card {
+    animation: none !important;
+  }
+}
+
+
+/* Final readability pass: improve supporting text contrast. */
+:root { --color-silver: #E2EAF2; }
+body { color: #E2EAF2; }
+main p, main li { color: #E2EAF2; }
+main small, main label { color: #D6E2ED; }
+
+
+/* High-contrast typography pass for section headings and supporting copy. */
+main :is(h2, h3, h4) { color: #F2F8FF; font-weight: 750; }
+main :is(p, li, small, label) { color: #DCEAF6; font-weight: 550; }
+main :is(.text-slate-400, .text-slate-500, .text-silver\/60) { color: #C5D7E7 !important; }
+main :is(.text-slate-300) { color: #DCEAF6 !important; }
+
+
+/* Small, correctly proportioned superscript trademark for brand logo lockups. */
+.logo-trademark {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: 100%;
+}
+.logo-trademark::after {
+  content: "™";
+  position: absolute;
+  top: -0.38rem;
+  right: -1.15rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+  line-height: 1;
+  font-weight: 800;
+  text-shadow: 0 0 4px rgba(0, 174, 239, 0.45);
+}
+
+
+/* Distinct brand identities based on the LUMEA ecosystem colour reference. */
+.brand-theme {
+  --brand-accent: #38BDF8;
+  --brand-accent-soft: rgba(56,189,248,.18);
+  --brand-ink: #071B35;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.brand-theme--cyber {
+  --brand-accent: #C026FF;
+  --brand-accent-soft: rgba(192,38,255,.2);
+  --brand-ink: #F8F3FF;
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(157,23,255,.24), transparent 34%),
+    radial-gradient(ellipse at 12% 52%, rgba(15,30,110,.3), transparent 42%),
+    linear-gradient(155deg,#03030B 0%,#09051B 52%,#02040D 100%) !important;
+}
+.brand-theme--nursing {
+  --brand-accent: #0D9488;
+  --brand-accent-soft: rgba(13,148,136,.16);
+  --brand-ink: #073B49;
+  background:
+    radial-gradient(ellipse at 85% 8%,rgba(45,212,191,.34),transparent 38%),
+    radial-gradient(ellipse at 8% 72%,rgba(153,246,228,.55),transparent 42%),
+    linear-gradient(145deg,#F0FDFA 0%,#D8F7F2 52%,#ECFEFF 100%) !important;
+  color: #123B45 !important;
+}
+.brand-theme--go {
+  --brand-accent: #38BDF8;
+  --brand-accent-soft: rgba(56,189,248,.2);
+  --brand-ink: #EAF8FF;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(125,211,252,.3),transparent 38%),
+    radial-gradient(ellipse at 12% 78%,rgba(14,116,144,.35),transparent 42%),
+    linear-gradient(150deg,#062A4A 0%,#075985 48%,#0C4A6E 100%) !important;
+}
+.brand-theme--skill {
+  --brand-accent: #2563EB;
+  --brand-accent-soft: rgba(37,99,235,.16);
+  --brand-ink: #10264F;
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(147,197,253,.55),transparent 38%),
+    radial-gradient(ellipse at 8% 78%,rgba(191,219,254,.75),transparent 42%),
+    linear-gradient(145deg,#F8FCFF 0%,#E7F3FF 54%,#F2F8FF 100%) !important;
+  color: #10264F !important;
+}
+/* Brand-specific surfaces: retain component layout, but make each page feel native to its palette. */
+.brand-theme--nursing :is(.bg-jet,.bg-charcoal,.bg-charcoal\/50,.bg-charcoal\/70,.bg-jet\/80,.bg-jet\/90) {
+  background-color: rgba(255,255,255,.62) !important;
+}
+.brand-theme--skill :is(.bg-jet,.bg-charcoal,.bg-charcoal\/40,.bg-charcoal\/50,.bg-charcoal\/60,.bg-charcoal\/70,.bg-jet\/80,.bg-jet\/90) {
+  background-color: rgba(255,255,255,.68) !important;
+}
+.brand-theme--nursing :is(.text-white,.text-silver,.text-slate-300,.text-slate-400) { color: #123B45 !important; }
+.brand-theme--skill :is(.text-white,.text-silver,.text-slate-300,.text-slate-400) { color: #10264F !important; }
+.brand-theme--nursing :is(.border-graphite,.border-graphite\/60,.border-graphite\/40) { border-color: rgba(13,148,136,.2) !important; }
+.brand-theme--skill :is(.border-graphite,.border-graphite\/60,.border-graphite\/40) { border-color: rgba(37,99,235,.18) !important; }
+.brand-theme--nursing :is(h1,h2,h3,h4) { color: #073B49 !important; }
+.brand-theme--skill :is(h1,h2,h3,h4) { color: #10264F !important; }
+.brand-theme :is(a,button):focus-visible { outline-color: var(--brand-accent); }
+.brand-theme--skill a.bg-\\[\\#2563EB\\] { color: #fff !important; }
+
+
+/* Full visual theme pass — aligned to the supplied LUMEA ecosystem reference. */
+/* GROUP HOMEPAGE: premium layered blue, icy highlights and glass surfaces. */
+.lumea-home {
+  color: #EAF6FF !important;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(14,165,233,.34), transparent 34%),
+    radial-gradient(ellipse at 88% 28%, rgba(37,99,235,.28), transparent 36%),
+    radial-gradient(ellipse at 48% 88%, rgba(6,182,212,.2), transparent 42%),
+    linear-gradient(145deg,#04152F 0%,#062B59 46%,#071B3C 100%) !important;
+}
+.lumea-home::before {
+  content:"";
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(125,211,252,.16),transparent 48%),
+    linear-gradient(115deg,transparent 0 42%,rgba(56,189,248,.07) 50%,transparent 58%);
+}
+.lumea-home > * { position:relative; z-index:1; }
+.lumea-home .bg-tech-grid { opacity:.16 !important; }
+.lumea-home :is(.bg-charcoal,.bg-charcoal\/45,.bg-charcoal\/70,.bg-charcoal\/80,.bg-charcoal\/95,.bg-jet\/80) {
+  background: rgba(9,38,78,.72) !important;
+  backdrop-filter: blur(18px);
+}
+.lumea-home :is(.border-graphite,.border-graphite\/60,.border-graphite\/70,.border-graphite\/80) {
+  border-color: rgba(125,211,252,.3) !important;
+}
+.lumea-home :is(h1,h2,h3,h4,strong) { color:#F5FBFF !important; }
+.lumea-home :is(p,small,li,blockquote) { color:#D8EDFF !important; }
+.lumea-home :is(.text-slate-300,.text-slate-400,.text-silver) { color:#D8EDFF !important; }
+.lumea-home :is(.text-cerulean,.text-sky-300,.text-cyan-200) { color:#67D5FF !important; }
+.lumea-home :is(.bg-cerulean,.bg-sky-300) { background-color:#159FE0 !important; }
+.lumea-home a[class*="rounded-2xl"], .lumea-home article, .lumea-home .lumea-depth-card {
+  box-shadow: 0 16px 46px rgba(0,12,35,.22), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.lumea-home .lumea-orbit-core { background:rgba(4,28,63,.96) !important; border-color:rgba(103,213,255,.65) !important; }
+.lumea-home .lumea-orbit-node { background:rgba(7,42,83,.94) !important; border-color:rgba(103,213,255,.42) !important; }
+
+/* LumeaCyber: retain a dramatic near-black canvas with purple and electric-magenta light. */
+.brand-theme--cyber {
+  background:
+    radial-gradient(ellipse at 78% 12%,rgba(192,38,255,.3),transparent 34%),
+    radial-gradient(ellipse at 12% 58%,rgba(76,29,149,.32),transparent 42%),
+    linear-gradient(155deg,#02030A 0%,#09051B 54%,#03040D 100%) !important;
+}
+.brand-theme--cyber [class*="bg-charcoal"], .brand-theme--cyber [class*="bg-jet"] {
+  background-color:rgba(12,8,30,.86) !important;
+}
+.brand-theme--cyber [class*="border-graphite"] { border-color:rgba(192,38,255,.28) !important; }
+.brand-theme--cyber [class*="text-cerulean"] { color:#D946EF !important; }
+
+/* LumeaNursing: preserve the lighter aqua direction and make all panels coherent. */
+.brand-theme--nursing {
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(45,212,191,.36),transparent 38%),
+    radial-gradient(ellipse at 8% 72%,rgba(153,246,228,.62),transparent 42%),
+    linear-gradient(145deg,#F2FFFC 0%,#D9F8F3 52%,#F0FDFA 100%) !important;
+}
+.brand-theme--nursing [class*="bg-charcoal"], .brand-theme--nursing [class*="bg-jet"] {
+  background:rgba(255,255,255,.72) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--nursing [class*="border-graphite"] { border-color:rgba(13,148,136,.22) !important; }
+
+/* LumeaGo: ocean-blue and turquoise, not amber; rich blue glass panels. */
+.brand-theme--go {
+  background:
+    radial-gradient(ellipse at 80% 12%,rgba(125,211,252,.42),transparent 38%),
+    radial-gradient(ellipse at 10% 80%,rgba(45,212,191,.22),transparent 40%),
+    linear-gradient(145deg,#07345B 0%,#075985 48%,#0B4568 100%) !important;
+}
+.brand-theme--go [class*="bg-charcoal"], .brand-theme--go [class*="bg-jet"] {
+  background:rgba(5,44,78,.74) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--go [class*="border-graphite"] { border-color:rgba(125,211,252,.32) !important; }
+.brand-theme--go [class*="text-amber"] { color:#9BE7F5 !important; }
+.brand-theme--go [class*="border-amber"] { border-color:rgba(103,213,255,.42) !important; }
+
+/* LumeaSkill: bright icy-blue/white surfaces with clear royal-blue accents. */
+.brand-theme--skill {
+  background:
+    radial-gradient(ellipse at 88% 10%,rgba(147,197,253,.62),transparent 38%),
+    radial-gradient(ellipse at 8% 78%,rgba(191,219,254,.8),transparent 42%),
+    linear-gradient(145deg,#FBFDFF 0%,#E6F2FF 54%,#F5FAFF 100%) !important;
+}
+.brand-theme--skill [class*="bg-charcoal"], .brand-theme--skill [class*="bg-jet"] {
+  background:rgba(255,255,255,.78) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--skill [class*="border-graphite"] { border-color:rgba(37,99,235,.2) !important; }
+.brand-theme--skill :is(h1,h2,h3,h4,strong) { color:#10264F !important; }
+.brand-theme--skill :is(p,li,small) { color:#29466E !important; }
+.brand-theme--skill [class*="text-white"], .brand-theme--skill [class*="text-silver"], .brand-theme--skill [class*="text-slate-300"] { color:#29466E !important; }
+.brand-theme--skill [class*="bg-amber-950"], .brand-theme--skill [class*="text-amber-"] { color:#1D4ED8 !important; }
+.brand-theme--skill [class*="bg-amber-950"] { background:rgba(219,234,254,.85) !important; }
+
+
+/* WHITE-FIRST ECOSYSTEM OVERRIDE — keep each brand's own signature colours. */
+.lumea-home {
+  color:#102B4E !important;
+  background:
+    radial-gradient(ellipse at 10% 8%,rgba(56,189,248,.20),transparent 35%),
+    radial-gradient(ellipse at 92% 26%,rgba(37,99,235,.13),transparent 38%),
+    linear-gradient(145deg,#FFFFFF 0%,#F1F8FF 54%,#EAF5FF 100%) !important;
+}
+.lumea-home :is(h1,h2,h3,h4,strong) { color:#09264A !important; }
+.lumea-home :is(p,li,small,label,blockquote) { color:#35516F !important; }
+.lumea-home :is(.text-slate-300,.text-slate-400,.text-silver) { color:#48627E !important; }
+.lumea-home :is(.bg-charcoal,.bg-charcoal\/45,.bg-charcoal\/70,.bg-charcoal\/80,.bg-charcoal\/95,.bg-jet\/80) {
+  background:rgba(255,255,255,.84) !important;
+  backdrop-filter:blur(16px);
+}
+.lumea-home :is(.border-graphite,.border-graphite\/60,.border-graphite\/70,.border-graphite\/80) {
+  border-color:rgba(37,99,235,.18) !important;
+}
+.lumea-home .lumea-orbit-core { background:rgba(255,255,255,.96) !important; border-color:rgba(14,165,233,.55) !important; }
+.lumea-home .lumea-orbit-node { background:rgba(255,255,255,.94) !important; border-color:rgba(37,99,235,.28) !important; }
+
+/* All four brand pages now use a clean white/light canvas, not a black page.
+   Their accents, glow and card borders remain distinct. */
+.brand-theme--cyber {
+  color:#21133B !important;
+  background:
+    radial-gradient(ellipse at 82% 10%,rgba(217,70,239,.18),transparent 36%),
+    radial-gradient(ellipse at 12% 68%,rgba(124,58,237,.12),transparent 40%),
+    linear-gradient(145deg,#FFFFFF 0%,#F8F3FF 58%,#F1EAFE 100%) !important;
+}
+.brand-theme--cyber :is(h1,h2,h3,h4,strong) { color:#21133B !important; }
+.brand-theme--cyber :is(p,li,small,label) { color:#514365 !important; }
+.brand-theme--cyber [class*="bg-charcoal"], .brand-theme--cyber [class*="bg-jet"] {
+  background:rgba(255,255,255,.86) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--cyber [class*="border-graphite"] { border-color:rgba(168,85,247,.24) !important; }
+.brand-theme--cyber [class*="text-white"], .brand-theme--cyber [class*="text-silver"], .brand-theme--cyber [class*="text-slate-300"] { color:#514365 !important; }
+.brand-theme--cyber [class*="text-cerulean"] { color:#A21CAF !important; }
+
+.brand-theme--nursing {
+  color:#123B45 !important;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(45,212,191,.28),transparent 38%),
+    radial-gradient(ellipse at 8% 72%,rgba(153,246,228,.48),transparent 42%),
+    linear-gradient(145deg,#FFFFFF 0%,#E9FBF7 55%,#F5FFFD 100%) !important;
+}
+.brand-theme--nursing :is(h1,h2,h3,h4,strong) { color:#073B49 !important; }
+.brand-theme--nursing :is(p,li,small,label) { color:#315B62 !important; }
+.brand-theme--nursing [class*="bg-charcoal"], .brand-theme--nursing [class*="bg-jet"] { background:rgba(255,255,255,.84) !important; }
+
+.brand-theme--go {
+  color:#123451 !important;
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(125,211,252,.34),transparent 38%),
+    radial-gradient(ellipse at 12% 78%,rgba(45,212,191,.20),transparent 40%),
+    linear-gradient(145deg,#FFFFFF 0%,#EAF7FF 56%,#F2FCFF 100%) !important;
+}
+.brand-theme--go :is(h1,h2,h3,h4,strong) { color:#07345B !important; }
+.brand-theme--go :is(p,li,small,label) { color:#31536D !important; }
+.brand-theme--go [class*="bg-charcoal"], .brand-theme--go [class*="bg-jet"] { background:rgba(255,255,255,.84) !important; }
+.brand-theme--go [class*="border-graphite"] { border-color:rgba(14,165,233,.24) !important; }
+.brand-theme--go [class*="text-white"], .brand-theme--go [class*="text-silver"], .brand-theme--go [class*="text-slate-300"] { color:#31536D !important; }
+
+.brand-theme--skill {
+  color:#10264F !important;
+  background:
+    radial-gradient(ellipse at 88% 10%,rgba(147,197,253,.42),transparent 38%),
+    radial-gradient(ellipse at 8% 78%,rgba(191,219,254,.56),transparent 42%),
+    linear-gradient(145deg,#FFFFFF 0%,#EAF4FF 54%,#F7FBFF 100%) !important;
+}
+.brand-theme--skill :is(h1,h2,h3,h4,strong) { color:#10264F !important; }
+.brand-theme--skill :is(p,li,small,label) { color:#345477 !important; }
+.brand-theme--skill [class*="bg-charcoal"], .brand-theme--skill [class*="bg-jet"] { background:rgba(255,255,255,.88) !important; }
+.brand-theme--skill [class*="border-graphite"] { border-color:rgba(37,99,235,.2) !important; }
+
+/* Preserve white text on saturated brand-colour buttons and badges. */
+.brand-theme :is(a,button)[class*="bg-\\[\\#"], .lumea-home :is(a,button)[class*="bg-cerulean"] { color:#FFFFFF !important; }
+
+
+/* LUMEA FINAL POLISH — unified light surfaces, legible navigation and balanced imagery. */
+:root {
+  color-scheme: light;
+  --color-jet: #F7FAFE;
+  --color-charcoal: #FFFFFF;
+  --color-graphite: #DCE7F2;
+  --color-silver: #49627E;
+  --color-lightbg: #F5F9FE;
+}
+html { color-scheme: light; }
+body {
+  background: #F7FAFE !important;
+  color: #173653 !important;
+}
+::selection { background:#BFE8FF; color:#09264A; }
+::-webkit-scrollbar-track { background:#EEF4FA; }
+::-webkit-scrollbar-thumb { background:#B8CBE0; }
+::-webkit-scrollbar-thumb:hover { background:#159FE0; }
+
+/* Shared site chrome: clean white header and footer instead of retaining the old dark shell. */
+header, footer {
+  color:#173653 !important;
+  background:rgba(255,255,255,.96) !important;
+  border-color:#DCE7F2 !important;
+}
+header [class*="bg-charcoal"], header [class*="bg-jet"],
+footer [class*="bg-charcoal"], footer [class*="bg-jet"] {
+  background:rgba(246,250,255,.96) !important;
+}
+header [class*="border-graphite"], footer [class*="border-graphite"] {
+  border-color:#DCE7F2 !important;
+}
+header :is(.text-white,.text-silver,.text-slate-300,.text-slate-400),
+footer :is(.text-white,.text-silver,.text-slate-300,.text-slate-400) {
+  color:#36536F !important;
+}
+header :is(a,button):hover, footer a:hover { color:#087DBB !important; }
+header img, footer img { object-fit:contain; }
+footer h4, footer strong { color:#102E4D !important; }
+footer p { color:#49627E !important; }
+
+/* LUMEA Group: white and ice-blue canvas with deep navy type and cerulean accents. */
+.lumea-home {
+  color:#173653 !important;
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(56,189,248,.16),transparent 34%),
+    radial-gradient(ellipse at 92% 28%,rgba(37,99,235,.09),transparent 38%),
+    linear-gradient(145deg,#FFFFFF 0%,#F5FAFF 56%,#EAF5FF 100%) !important;
+}
+.lumea-home :is(h1,h2,h3,h4,strong,.text-white) { color:#102E4D !important; }
+.lumea-home :is(p,li,small,label,blockquote,.text-silver,.text-slate-300,.text-slate-400) { color:#49627E !important; }
+.lumea-home :is(.bg-charcoal,.bg-charcoal\/45,.bg-charcoal\/70,.bg-charcoal\/80,.bg-charcoal\/95,.bg-jet\/80) {
+  background:rgba(255,255,255,.91) !important;
+  backdrop-filter:blur(16px);
+}
+.lumea-home :is(.border-graphite,.border-graphite\/60,.border-graphite\/70,.border-graphite\/80) {
+  border-color:rgba(31,112,174,.17) !important;
+}
+.lumea-home .lumea-orbit-core {
+  background:rgba(255,255,255,.98) !important;
+  border-color:rgba(0,154,218,.48) !important;
+  box-shadow:0 18px 55px rgba(13,91,145,.12) !important;
+}
+.lumea-home .lumea-orbit-node {
+  background:rgba(255,255,255,.98) !important;
+  border-color:rgba(37,99,235,.2) !important;
+  box-shadow:0 12px 32px rgba(17,66,112,.1) !important;
+}
+.lumea-home .lumea-orbit-node :is(strong,.text-white) { color:#102E4D !important; }
+.lumea-home .lumea-orbit-node small { color:#58728E !important; }
+.lumea-home .lumea-orbit-ring, .lumea-home .lumea-orbit-ring-reverse { border-color:rgba(14,116,180,.2) !important; }
+.lumea-home .lumea-orbit-core .text-cerulean,
+.lumea-home .text-cerulean { color:#087FB9 !important; }
+.lumea-home a.bg-cerulean, .lumea-home a[class*="bg-cerulean"] {
+  background:#087FB9 !important; color:#FFFFFF !important;
+  box-shadow:0 10px 24px rgba(8,127,185,.2);
+}
+.lumea-home a.border-graphite { color:#173653 !important; }
+.lumea-home .lumea-depth-card {
+  background:rgba(255,255,255,.94) !important;
+  border-color:#DCE8F3 !important;
+  box-shadow:0 18px 48px rgba(19,61,99,.07);
+}
+.lumea-home .lumea-depth-card:hover { box-shadow:0 24px 56px rgba(19,61,99,.12); }
+
+/* Each brand keeps its own palette while sharing the same bright, premium design language. */
+.brand-theme {
+  min-height:100vh;
+  color:#294762 !important;
+  background:#FFFFFF !important;
+}
+.brand-theme--cyber {
+  --brand-accent:#A21CAF;
+  --brand-accent-soft:rgba(162,28,175,.12);
+  --brand-ink:#29143E;
+  background:
+    radial-gradient(ellipse at 82% 8%,rgba(217,70,239,.14),transparent 36%),
+    radial-gradient(ellipse at 10% 68%,rgba(124,58,237,.09),transparent 40%),
+    linear-gradient(145deg,#FFFFFF 0%,#FBF7FF 56%,#F4EDFF 100%) !important;
+  color:#39264F !important;
+}
+.brand-theme--nursing {
+  --brand-accent:#0D9488;
+  --brand-accent-soft:rgba(13,148,136,.12);
+  --brand-ink:#073B49;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(45,212,191,.2),transparent 38%),
+    radial-gradient(ellipse at 8% 72%,rgba(153,246,228,.32),transparent 42%),
+    linear-gradient(145deg,#FFFFFF 0%,#F0FCF9 55%,#E9FAF6 100%) !important;
+  color:#315B62 !important;
+}
+.brand-theme--go {
+  --brand-accent:#0E91C8;
+  --brand-accent-soft:rgba(14,145,200,.13);
+  --brand-ink:#07345B;
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(125,211,252,.25),transparent 38%),
+    radial-gradient(ellipse at 12% 78%,rgba(45,212,191,.14),transparent 40%),
+    linear-gradient(145deg,#FFFFFF 0%,#EFF9FF 56%,#E8F7FC 100%) !important;
+  color:#31536D !important;
+}
+.brand-theme--skill {
+  --brand-accent:#2563EB;
+  --brand-accent-soft:rgba(37,99,235,.12);
+  --brand-ink:#10264F;
+  background:
+    radial-gradient(ellipse at 88% 10%,rgba(147,197,253,.3),transparent 38%),
+    radial-gradient(ellipse at 8% 78%,rgba(191,219,254,.36),transparent 42%),
+    linear-gradient(145deg,#FFFFFF 0%,#F0F6FF 54%,#EAF3FF 100%) !important;
+  color:#345477 !important;
+}
+.brand-theme :is(h1,h2,h3,h4,strong) { color:var(--brand-ink) !important; }
+.brand-theme :is(p,li,small,label) { color:inherit; }
+.brand-theme [class*="bg-charcoal"], .brand-theme [class*="bg-jet"] {
+  background:rgba(255,255,255,.9) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme [class*="border-graphite"] { border-color:var(--brand-accent-soft) !important; }
+.brand-theme--cyber [class*="text-white"], .brand-theme--cyber [class*="text-silver"], .brand-theme--cyber [class*="text-slate-300"] { color:#514365 !important; }
+.brand-theme--nursing [class*="text-white"], .brand-theme--nursing [class*="text-silver"], .brand-theme--nursing [class*="text-slate-300"] { color:#315B62 !important; }
+.brand-theme--go [class*="text-white"], .brand-theme--go [class*="text-silver"], .brand-theme--go [class*="text-slate-300"] { color:#31536D !important; }
+.brand-theme--skill [class*="text-white"], .brand-theme--skill [class*="text-silver"], .brand-theme--skill [class*="text-slate-300"] { color:#345477 !important; }
+.brand-theme--cyber [class*="text-cerulean"] { color:#A21CAF !important; }
+.brand-theme--nursing [class*="text-cerulean"] { color:#0D9488 !important; }
+.brand-theme--go [class*="text-amber"] { color:#0E91C8 !important; }
+.brand-theme--go [class*="border-amber"] { border-color:rgba(14,145,200,.25) !important; }
+
+/* Keep saturated calls-to-action readable against the light theme. */
+.brand-theme a[class*="bg-[#"], .brand-theme button[class*="bg-[#"] {
+  color:#FFFFFF !important;
+}
+.brand-theme--cyber a.bg-\[\#B026FF\] { background:#A21CAF !important; }
+.brand-theme--go a.bg-\[\#38BDF8\] { background:#087FB9 !important; }
+
+/* Photography should feel editorial and intentional, not like generic dark-caption tiles. */
+figure.relative.isolate {
+  border-radius:1.5rem;
+  box-shadow:0 22px 60px rgba(18,55,91,.12);
+}
+figure.relative.isolate img { object-position:center; }
+figure.relative.isolate figcaption { letter-spacing:.01em; }
+.lumea-home figure.relative.isolate { border:1px solid rgba(37,99,235,.14); }
+.brand-theme figure.relative.isolate { border:1px solid var(--brand-accent-soft); }
+@media (max-width:640px) {
+  .lumea-home .lumea-orbit-stage { max-width:430px; }
+  .lumea-home .lumea-orbit-node { width:132px !important; padding:.6rem !important; }
+  .lumea-home .lumea-orbit-node strong { font-size:.68rem !important; }
+  .lumea-home .lumea-orbit-node small { font-size:.56rem !important; }
+  .brand-theme section { scroll-margin-top:5rem; }
+}
+
+
+/* Keep the four orbital brand markers individually recognisable on the light homepage. */
+.lumea-home a.lumea-orbit-node[href="/brands/lumeacyber"] { border-color:rgba(162,28,175,.34) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeacyber"] > span:first-child { background:rgba(162,28,175,.09) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeanursing"] { border-color:rgba(13,148,136,.32) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeanursing"] > span:first-child { background:rgba(13,148,136,.09) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeago"] { border-color:rgba(14,145,200,.32) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeago"] > span:first-child { background:rgba(14,145,200,.09) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeaskill"] { border-color:rgba(37,99,235,.32) !important; }
+.lumea-home a.lumea-orbit-node[href="/brands/lumeaskill"] > span:first-child { background:rgba(37,99,235,.09) !important; }
+
+
+/* HOMEPAGE REFERENCE THEME — deep LUMEA blue hero, crisp white type, bright cyan detail.
+   Scoped only to the homepage; the four brand landing pages keep their own themes. */
+.lumea-home {
+  isolation:isolate;
+  color:#F5FAFF !important;
+  background:
+    radial-gradient(ellipse at 4% 10%,rgba(0,151,255,.42),transparent 36%),
+    radial-gradient(ellipse at 95% 28%,rgba(18,103,207,.34),transparent 42%),
+    radial-gradient(ellipse at 50% 92%,rgba(0,174,239,.16),transparent 44%),
+    linear-gradient(145deg,#03142F 0%,#062B59 48%,#03152F 100%) !important;
+}
+.lumea-home::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.26;
+  background-image:
+    linear-gradient(rgba(111,190,255,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(111,190,255,.12) 1px,transparent 1px);
+  background-size:54px 54px;
+  mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+.lumea-home :is(h1,h2,h3,h4,h5,strong) { color:#FFFFFF !important; }
+.lumea-home :is(p,li,small,label,blockquote,figcaption) { color:#E5F2FF !important; }
+.lumea-home :is(.text-slate-300,.text-slate-400,.text-silver,.text-silver\/50,.text-silver\/70) { color:#C7DDF3 !important; }
+.lumea-home :is(.text-slate-100,.text-slate-200) { color:#EAF5FF !important; }
+.lumea-home .text-cerulean { color:#45C8FF !important; }
+.lumea-home .text-transparent { color:transparent !important; }
+.lumea-home .bg-tech-grid { opacity:.2; }
+
+/* The homepage's cards and content sections use deep blue glass, matching the reference. */
+.lumea-home :is(.bg-charcoal,.bg-charcoal\/30,.bg-charcoal\/40,.bg-charcoal\/45,.bg-charcoal\/60,.bg-charcoal\/70,.bg-charcoal\/80,.bg-charcoal\/95,.bg-jet\/80) {
+  background:rgba(4,28,61,.82) !important;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.lumea-home :is(.border-graphite,.border-graphite\/40,.border-graphite\/60,.border-graphite\/70,.border-graphite\/80) {
+  border-color:rgba(126,190,245,.3) !important;
+}
+.lumea-home .lumea-depth-card {
+  background:linear-gradient(150deg,rgba(9,47,91,.96),rgba(3,22,51,.94)) !important;
+  border-color:rgba(101,183,255,.35) !important;
+  box-shadow:0 22px 55px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08);
+}
+.lumea-home .lumea-depth-card :is(p,li,span:not([style]),small) { color:#D9EAFE; }
+.lumea-home .lumea-orbit-core,
+.lumea-home .lumea-orbit-node {
+  color:#FFFFFF !important;
+  background:rgba(3,24,54,.96) !important;
+  border-color:rgba(71,184,255,.62) !important;
+  box-shadow:0 14px 42px rgba(0,0,0,.28),0 0 24px rgba(0,174,239,.12) !important;
+}
+.lumea-home .lumea-orbit-node strong { color:#FFFFFF !important; }
+.lumea-home .lumea-orbit-node small { color:#C6DDF5 !important; }
+.lumea-home .lumea-orbit-ring,
+.lumea-home .lumea-orbit-ring-reverse { border-color:rgba(82,183,255,.3) !important; }
+.lumea-home :is(a,button).bg-cerulean,
+.lumea-home :is(a,button)[class*="bg-cerulean"] {
+  background:#079FE3 !important;
+  color:#FFFFFF !important;
+  border-color:#079FE3 !important;
+}
+.lumea-home :is(a,button).border-graphite { color:#FFFFFF !important; }
+.lumea-home :is(a,button):focus-visible { outline-color:#67D2FF; }
+.lumea-home .lumea-hero-scene { padding-top:clamp(2rem,5vw,4.5rem); }
+.lumea-home figure.relative.isolate {
+  border-color:rgba(119,194,255,.28) !important;
+  box-shadow:0 20px 50px rgba(0,0,0,.28);
+}
+.lumea-home figure.relative.isolate figcaption {
+  color:#FFFFFF !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.85);
+}
+
+/* Make the Integrated Enterprise Solutions descriptions and every muted homepage label readable. */
+.lumea-home .text-silver,
+.lumea-home [class*="text-silver/"],
+.lumea-home [class*="text-slate-300"],
+.lumea-home [class*="text-slate-400"] { color:#C7DDF3 !important; }
+.lumea-home .text-white,
+.lumea-home [class*="text-white"] { color:#FFFFFF !important; }
+.lumea-home .text-cerulean,
+.lumea-home [class*="text-cerulean"] { color:#53CBFF !important; }
+
+/* Match the reference's blue navigation/footer only while the homepage is rendered. */
+body:has(.lumea-home) header {
+  color:#FFFFFF !important;
+  background:rgba(3,20,47,.96) !important;
+  border-color:rgba(105,184,255,.28) !important;
+}
+body:has(.lumea-home) header :is(a,button,.text-white,.text-silver,.text-slate-300,.text-slate-400) { color:#F4FAFF !important; }
+body:has(.lumea-home) header a:hover { color:#54C9FF !important; }
+body:has(.lumea-home) header img[src*="lumea-group-crop"] { filter:brightness(0) invert(1); }
+body:has(.lumea-home) footer {
+  color:#EAF5FF !important;
+  background:linear-gradient(145deg,#03142F,#062B59) !important;
+  border-color:rgba(105,184,255,.28) !important;
+}
+body:has(.lumea-home) footer :is(h1,h2,h3,h4,strong) { color:#FFFFFF !important; }
+body:has(.lumea-home) footer :is(p,a,span,.text-silver,.text-slate-300,.text-slate-400) { color:#D5E8FA !important; }
+body:has(.lumea-home) footer a:hover { color:#59CEFF !important; }
+
+/* Responsive orbital layout and readable small labels. */
+@media (max-width:640px) {
+  .lumea-home .lumea-orbit-node { background:rgba(3,24,54,.98) !important; }
+  .lumea-home .lumea-orbit-node strong { color:#FFFFFF !important; }
+  .lumea-home .lumea-orbit-node small { color:#D5E8FA !important; }
+  .lumea-home :is(p,li,small) { text-shadow:none; }
+}
+
+/* FAQ accordion: light, high-contrast surfaces across the brand pages. */
+.faq-accordion-item {
+  background:#FFFFFF !important;
+  border:1px solid #D8E5F0 !important;
+  box-shadow:0 8px 24px rgba(14,45,76,.06);
+}
+.faq-accordion-item [data-faq-question] { color:#102E4D !important; }
+.faq-accordion-item [data-faq-answer] { color:#36536F !important; }
+.faq-accordion-item svg { color:#087FB9; }
+
+
+/* FINAL HOMEPAGE CHROME + LOGO CONTRAST FIXES */
+body:has(.lumea-home) header {
+  border-bottom:1px solid rgba(76,169,235,.2) !important;
+  box-shadow:0 8px 30px rgba(0,8,25,.2) !important;
+}
+body:has(.lumea-home) header nav a,
+body:has(.lumea-home) header nav button {
+  color:#EAF5FF !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:999px !important;
+  font-weight:600 !important;
+  text-shadow:none !important;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease !important;
+}
+body:has(.lumea-home) header nav a:hover,
+body:has(.lumea-home) header nav button:hover,
+body:has(.lumea-home) header nav a[aria-current="page"] {
+  color:#FFFFFF !important;
+  background:rgba(20,145,220,.2) !important;
+  box-shadow:inset 0 0 0 1px rgba(75,190,255,.24) !important;
+}
+body:has(.lumea-home) header nav button svg { color:#71D2FF !important; }
+body:has(.lumea-home) header > div > div > div > a[href="/contact"] {
+  background:linear-gradient(135deg,#16B8F0,#087FC5) !important;
+  color:#FFFFFF !important;
+  border:0 !important;
+  box-shadow:0 7px 22px rgba(0,158,225,.28) !important;
+}
+body:has(.lumea-home) header > div > div > div > a[href="/contact"]:hover {
+  background:linear-gradient(135deg,#43C9F7,#1199DF) !important;
+}
+body:has(.lumea-home) header button[aria-label="Toggle navigation menu"] {
+  color:#FFFFFF !important;
+  background:rgba(12,51,91,.95) !important;
+  border:1px solid rgba(91,180,244,.24) !important;
+}
+body:has(.lumea-home) header img[src*="lumea-group-crop"],
+body:has(.lumea-home) footer img[src*="lumea-group-crop"] {
+  filter:brightness(0) invert(1) !important;
+}
+
+/* The brand icon marks sit on high-contrast white tiles so every colour logo reads clearly. */
+.lumea-home .lumea-orbit-node > span:first-child {
+  background:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.92) !important;
+  border-radius:11px !important;
+  box-shadow:0 3px 12px rgba(0,0,0,.18),inset 0 0 0 1px rgba(5,35,70,.06);
+}
+.lumea-home .lumea-orbit-node > span:first-child img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:2px;
+  filter:none !important;
+  opacity:1 !important;
+}
+.lumea-home .lumea-orbit-core img {
+  background:#FFFFFF;
+  border-radius:12px;
+  padding:3px;
+  filter:none !important;
+}
+
+/* Regulatory notice: solid surface and legible type, without faint grey-on-grey copy. */
+footer .regulatory-notice {
+  background:linear-gradient(145deg,rgba(10,48,87,.98),rgba(4,27,57,.98)) !important;
+  border:1px solid rgba(105,187,245,.32) !important;
+  color:#DCEBFA !important;
+}
+footer .regulatory-notice :is(h3,h4,strong) { color:#FFFFFF !important; }
+footer .regulatory-notice p { color:#DCEBFA !important; }
+footer .regulatory-notice svg { color:#FFC66D !important; }
+body:has(.lumea-home) footer .regulatory-notice {
+  background:linear-gradient(145deg,#0A315B,#061F40) !important;
+  border-color:rgba(101,191,255,.32) !important;
+}
+body:has(.lumea-home) footer .regulatory-notice p { color:#E2F0FF !important; }
+
+/* Remove faint white hairline borders from navigation while keeping section separators subtle. */
+body:has(.lumea-home) header.border-b { border-bottom-color:rgba(83,171,232,.2) !important; }
+
+
+/* NAV DROPDOWNS — independent dark-glass panel so menu text stays readable
+   over both the navy homepage header and the light brand-page headers. */
+header .lumea-nav-dropdown {
+  position:absolute;
+  z-index:100;
+  isolation:isolate;
+  color:#F4F9FF !important;
+  background:linear-gradient(155deg,#0B2D55 0%,#061B38 100%) !important;
+  border:1px solid rgba(93,177,239,.38) !important;
+  box-shadow:0 22px 56px rgba(0,12,32,.36),inset 0 1px rgba(255,255,255,.08) !important;
+  opacity:1 !important;
+  -webkit-backdrop-filter:blur(22px);
+  backdrop-filter:blur(22px);
+}
+header .lumea-nav-dropdown :is(div,span,p,a) {
+  color:#EAF4FF !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+header .lumea-nav-dropdown > div:first-child {
+  color:#8DDCFF !important;
+  font-weight:800 !important;
+  letter-spacing:.14em !important;
+}
+header .lumea-nav-dropdown a {
+  background:transparent !important;
+  border-color:rgba(126,190,245,.24) !important;
+  color:#FFFFFF !important;
+}
+header .lumea-nav-dropdown a:hover,
+header .lumea-nav-dropdown a:focus-visible {
+  background:rgba(24,151,218,.2) !important;
+  border-color:rgba(93,199,255,.55) !important;
+  outline:none;
+}
+header .lumea-nav-dropdown a span,
+header .lumea-nav-dropdown a p {
+  color:#EAF4FF !important;
+}
+header .lumea-nav-dropdown a span:first-child,
+header .lumea-nav-dropdown a .font-bold {
+  color:#FFFFFF !important;
+}
+header .lumea-nav-dropdown a p {
+  color:#C5D9EE !important;
+}
+header .lumea-nav-dropdown a > div:first-child {
+  background:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.85) !important;
+}
+header .lumea-nav-dropdown a > div:first-child img {
+  object-fit:contain;
+  opacity:1 !important;
+  filter:none !important;
+}
+header .lumea-nav-dropdown .bg-jet,
+header .lumea-nav-dropdown [class*="bg-jet"] {
+  background:rgba(255,255,255,.12) !important;
+}
+header .lumea-nav-dropdown [class*="border-graphite"] {
+  border-color:rgba(126,190,245,.28) !important;
+}
+header .lumea-nav-dropdown svg { color:#75D6FF !important; }
+header .lumea-nav-dropdown .text-cerulean { color:#72D8FF !important; }
+header .lumea-nav-dropdown .text-silver,
+header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
+
+
+/* LumeaCyber: match the supplied black / midnight-purple visual direction. */
+.brand-theme--cyber {
+  --brand-accent:#D946EF;
+  --brand-accent-soft:rgba(217,70,239,.2);
+  --brand-ink:#FFFFFF;
+  color:#E9E7F5 !important;
+  background:
+    radial-gradient(ellipse at 78% 8%,rgba(168,35,220,.22),transparent 38%),
+    radial-gradient(ellipse at 10% 42%,rgba(80,30,160,.16),transparent 42%),
+    linear-gradient(145deg,#05040D 0%,#0B0718 48%,#10051D 100%) !important;
+}
+.brand-theme--cyber :is(h1,h2,h3,h4,strong) { color:#FFFFFF !important; }
+.brand-theme--cyber :is(p,li,small,label,figcaption) { color:#D7D2E7 !important; }
+.brand-theme--cyber .text-silver,
+.brand-theme--cyber [class*="text-silver/"],
+.brand-theme--cyber [class*="text-slate-300"],
+.brand-theme--cyber [class*="text-slate-400"] { color:#D7D2E7 !important; }
+.brand-theme--cyber [class*="bg-charcoal"],
+.brand-theme--cyber [class*="bg-jet"] {
+  background:linear-gradient(145deg,rgba(24,17,43,.96),rgba(9,8,22,.96)) !important;
+  backdrop-filter:blur(16px);
+}
+.brand-theme--cyber [class*="border-graphite"] { border-color:rgba(196,91,255,.24) !important; }
+.brand-theme--cyber [class*="text-[#B026FF]"],
+.brand-theme--cyber [class*="text-[#D946EF]"] { color:#F06BFF !important; }
+.brand-theme--cyber a[class*="bg-[#B026FF]"],
+.brand-theme--cyber a[class*="bg-[#D946EF]"] {
+  background:linear-gradient(110deg,#A914C9,#E11D9B) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 8px 26px rgba(195,28,203,.28);
+}
+.brand-theme--cyber a[class*="border-graphite"] { color:#FFFFFF !important; }
+.brand-theme--cyber article,
+.brand-theme--cyber .faq-accordion-item {
+  background:linear-gradient(145deg,rgba(24,17,43,.98),rgba(9,8,22,.98)) !important;
+  border-color:rgba(196,91,255,.24) !important;
+  box-shadow:0 16px 42px rgba(0,0,0,.22);
+}
+.brand-theme--cyber .faq-accordion-item [data-faq-question] { color:#FFFFFF !important; }
+.brand-theme--cyber .faq-accordion-item [data-faq-answer] { color:#D7D2E7 !important; }
+.brand-theme--cyber .faq-accordion-item svg { color:#F06BFF !important; }
+.brand-theme--cyber figure.relative.isolate {
+  border-color:rgba(217,70,239,.35) !important;
+  box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 35px rgba(183,35,224,.12);
+}
+.brand-theme--cyber .logo-trademark img { filter:drop-shadow(0 0 16px rgba(217,70,239,.2)); }
+
+/* Homepage first viewport: never leave the hero hidden or pushed below a blank spacer. */
+.homepage-hero-visible {
+  display:block !important;
+  min-height:0 !important;
+  height:auto !important;
+  padding:0 !important;
+  margin:0 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.homepage-hero-visible > section {
+  display:block !important;
+  min-height:0 !important;
+  padding-top:clamp(1rem,2.2vw,2rem) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.homepage-hero-visible :is(h1,h2,h3,p,a,span,img,svg) {
+  visibility:visible;
+}
+
+
+/* HOMEPAGE HERO: harden first-viewport visibility and remove the oversized blank canvas. */
+.lumea-home .homepage-hero-visible {
+  position:relative !important;
+  display:block !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.lumea-home .homepage-hero-visible > .lumea-hero-scene {
+  display:flex !important;
+  align-items:center !important;
+  min-height:min(760px,calc(100svh - 110px)) !important;
+  height:auto !important;
+  padding-top:clamp(1rem,2.2vw,2rem) !important;
+  padding-bottom:clamp(1.5rem,3vw,2.5rem) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.lumea-home .homepage-hero-content,
+.lumea-home .homepage-hero-content > *,
+.lumea-home .homepage-hero-content :is(h1,h2,h3,p,a,span,strong,small,img,svg) {
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.lumea-home .homepage-hero-content > div:first-child {
+  position:relative !important;
+  z-index:5 !important;
+}
+.lumea-home .homepage-hero-content > div:last-child {
+  position:relative !important;
+  z-index:4 !important;
+}
+.lumea-home .homepage-hero-content h1 {
+  color:#FFFFFF !important;
+  text-shadow:0 3px 24px rgba(0,12,36,.32);
+}
+.lumea-home .homepage-hero-content p { color:#E7F3FF !important; }
+.lumea-home .homepage-hero-content .text-cerulean { color:#61D2FF !important; }
+@media (max-width:1023px) {
+  .lumea-home .homepage-hero-visible > .lumea-hero-scene {
+    min-height:0 !important;
+    padding-top:2rem !important;
+    padding-bottom:3rem !important;
+  }
+}
+@media (max-width:640px) {
+  .lumea-home .homepage-hero-visible > .lumea-hero-scene {
+    padding-top:1.25rem !important;
+    padding-bottom:2rem !important;
+  }
+}
+
+/* Cyber typography: larger, brighter, and comfortable to read throughout the page. */
+.brand-theme--cyber {
+  color:#F0EAF8 !important;
+}
+.brand-theme--cyber :is(p,li) {
+  color:#E7DFF2 !important;
+  font-size:1.0625rem !important;
+  line-height:1.8 !important;
+}
+.brand-theme--cyber :is(h1) {
+  color:#FFFFFF !important;
+  font-size:clamp(2.8rem,5vw,4.8rem) !important;
+  line-height:1.08 !important;
+  text-shadow:0 3px 28px rgba(0,0,0,.4);
+}
+.brand-theme--cyber :is(h2) {
+  color:#FFFFFF !important;
+  font-size:clamp(1.9rem,3vw,2.65rem) !important;
+  line-height:1.2 !important;
+}
+.brand-theme--cyber :is(h3) {
+  color:#FFFFFF !important;
+  font-size:1.2rem !important;
+  line-height:1.35 !important;
+}
+.brand-theme--cyber :is(small, .font-mono.text-xs, span.text-xs) {
+  color:#E9B8F5 !important;
+  font-size:.82rem !important;
+}
+.brand-theme--cyber :is(.text-silver,[class*="text-slate-300"],[class*="text-slate-400"]) {
+  color:#E1D8ED !important;
+}
+.brand-theme--cyber :is(a,button) {
+  font-size:1rem !important;
+}
+.brand-theme--cyber article {
+  background:linear-gradient(145deg,rgba(27,17,45,.98),rgba(10,8,23,.98)) !important;
+  border-color:rgba(211,108,255,.32) !important;
+}
+.brand-theme--cyber article p { color:#E6DDF0 !important; }
+.brand-theme--cyber .faq-accordion-item {
+  background:linear-gradient(145deg,#1B112D,#0A0817) !important;
+  border-color:rgba(211,108,255,.38) !important;
+}
+.brand-theme--cyber .faq-accordion-item [data-faq-question] {
+  color:#FFFFFF !important;
+  font-size:1.08rem !important;
+  font-weight:700 !important;
+}
+.brand-theme--cyber .faq-accordion-item [data-faq-answer] {
+  color:#E7DFF2 !important;
+  font-size:1rem !important;
+  line-height:1.8 !important;
+}
+
+
+/* LumeaCyber final contrast pass: deep, cinematic charcoal-violet surfaces
+   with luminous headings and readable body copy. Scoped to Cyber only. */
+.brand-theme--cyber {
+  color: #F4EFFF !important;
+  background:
+    radial-gradient(ellipse at 82% 8%, rgba(168,85,247,.22), transparent 34%),
+    radial-gradient(ellipse at 8% 58%, rgba(79,36,130,.22), transparent 40%),
+    linear-gradient(145deg, #05030D 0%, #0B0718 48%, #03040B 100%) !important;
+}
+.brand-theme--cyber :is(h1,h2,h3,h4,strong) {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 18px rgba(168,85,247,.16);
+}
+.brand-theme--cyber :is(p,li,small,label,blockquote) {
+  color: #E8DDF8 !important;
+}
+.brand-theme--cyber :is(.text-silver,.text-slate-300,.text-slate-400,.text-slate-500) {
+  color: #E8DDF8 !important;
+}
+.brand-theme--cyber [class*="bg-charcoal"],
+.brand-theme--cyber [class*="bg-jet"] {
+  background: rgba(10,7,23,.92) !important;
+  backdrop-filter: blur(16px);
+}
+.brand-theme--cyber [class*="border-graphite"] {
+  border-color: rgba(192,132,252,.34) !important;
+}
+.brand-theme--cyber [class*="text-cerulean"],
+.brand-theme--cyber [class*="text-\\[\\#B026FF\\]"] {
+  color: #E879F9 !important;
+}
+.brand-theme--cyber a[class*="rounded-full"][class*="border"] {
+  color: #F8F2FF !important;
+  border-color: rgba(216,180,254,.48) !important;
+}
+.brand-theme--cyber section {
+  scroll-margin-top: 6rem;
+}
+.brand-theme--cyber .font-mono {
+  color: #F0ABFC !important;
+}
+.brand-theme--cyber h1 {
+  font-size: clamp(2.7rem, 5.5vw, 5rem) !important;
+  line-height: 1.08 !important;
+}
+.brand-theme--cyber h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.14;
+}
+.brand-theme--cyber article p,
+.brand-theme--cyber section p,
+.brand-theme--cyber li {
+  font-size: clamp(1rem, 1.15vw, 1.125rem) !important;
+  line-height: 1.75 !important;
+}
+
+
+/* FINAL FIX — remove the forced desktop hero canvas that was creating the
+   oversized empty opening area. Let the actual hero content determine height. */
+.lumea-home .homepage-hero-visible,
+.lumea-home .homepage-hero-visible > .lumea-hero-scene {
+  min-height: 0 !important;
+  height: auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.lumea-home .homepage-hero-visible > .lumea-hero-scene {
+  align-items: flex-start !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+.lumea-home .homepage-hero-content {
+  align-items: start !important;
+}
+@media (min-width: 1024px) {
+  .lumea-home .homepage-hero-content {
+    min-height: 0 !important;
+  }
+  .lumea-home .homepage-hero-visible > .lumea-hero-scene {
+    min-height: 0 !important;
+  }
+}
+
+/* Cyber contrast correction: make every heading and supporting line crisp,
+   not pale or low-opacity against the dark violet surfaces. */
+.brand-theme--cyber {
+  color: #FFFFFF !important;
+}
+.brand-theme--cyber :is(h1,h2,h3,h4,h5,strong,b,[class*="font-semibold"],[class*="font-bold"]) {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 16px rgba(186, 85, 255, .20);
+}
+.brand-theme--cyber :is(p,li,label,blockquote,figcaption,small) {
+  color: #F1EAF8 !important;
+  opacity: 1 !important;
+}
+.brand-theme--cyber :is(.text-silver,.text-slate-300,.text-slate-400,.text-slate-500,[class*="text-silver/"],[class*="text-slate-300"],[class*="text-slate-400"]) {
+  color: #E8DDF4 !important;
+  opacity: 1 !important;
+}
+.brand-theme--cyber :is(.font-mono,.uppercase) {
+  color: #F3A7FF !important;
+  opacity: 1 !important;
+}
+.brand-theme--cyber a,
+.brand-theme--cyber button {
+  opacity: 1 !important;
+}
+.brand-theme--cyber :is(.faq-accordion-item [data-faq-question],.faq-accordion-item [data-faq-answer]) {
+  opacity: 1 !important;
 }

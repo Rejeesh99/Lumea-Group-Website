@@ -16,7 +16,7 @@ LUMEA Group connects four autonomous business verticals under one unified standa
    *Focus:* Risk posture discovery, authorized penetration testing, applied data science/AI, security awareness training, and institutional lab setup.  
    *Governance:* Security assessments strictly require prior written legal authorization. Tooling and automated telemetry platforms are planned features.
 2. **LumeaNursing** — *Nursing Education Technology*  
-   *Headline:* "Better nursing education, built with care and supported by technology."  
+   *Headline:* "An app-based nursing learning platform, built with care and supported by technology."  
    *Focus:* Supplementary digital nursing pedagogy, clinical judgment case studies, and continuing professional development (CPD).  
    *Governance:* Does not replace accredited degree programs, grant nursing registrations, or guarantee employment. AI triage and VR simulations are planned.
 3. **LumeaSkill** — *Skills, Languages & Careers*  

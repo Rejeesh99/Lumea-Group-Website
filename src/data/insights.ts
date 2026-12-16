@@ -44,7 +44,7 @@ export const RESEARCH_AREAS: ResearchArea[] = [
   {
     id: 'healthcare-simulation-pedagogy',
     category: 'Healthcare & Pedagogy',
-    title: 'Bridging Clinical Judgment: The Role of Digital Simulation in Modern Nursing Education',
+    title: 'Bridging Clinical Judgment: App-Based Learning and Digital Simulation in Nursing',
     abstract: 'How digital case-study scaffolding and high-fidelity simulation protocols enhance clinical reasoning and medication calculation safety among early-career nurses.',
     date: 'Pedagogical Analysis',
     readTime: '7 min read',

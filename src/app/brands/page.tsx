@@ -48,11 +48,11 @@ export default function BrandsOverviewPage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="py-2">
-                  <img
-                    src={b.logoWhiteUrl}
+                  <span className="logo-trademark"><img
+                    src={b.logoUrl}
                     alt={b.name}
-                    className="h-10 sm:h-12 w-auto object-contain"
-                  />
+                    className="h-auto max-h-14 w-auto max-w-[220px] object-contain"
+                  /></span>
                 </div>
                 <span
                   className="text-xs uppercase px-2.5 py-1 rounded-full font-semibold border"

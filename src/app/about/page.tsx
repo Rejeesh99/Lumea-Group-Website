@@ -6,7 +6,7 @@ import { PHILOSOPHY_PILLARS, WHY_LUMEA_PRINCIPLES, CONTACT_INFO } from '@/data/b
 
 export const metadata: Metadata = {
   title: 'About Us — Corporate Identity & Guiding Philosophy',
-  description: 'Learn about LUMEA Group: an internationally ambitious, cybersecurity-led technology group based in Kochi, Kerala, uniting cybersecurity, AI, healthcare pedagogy, and global education.',
+  description: 'Learn about LUMEA Group, a technology and innovation group based in Kochi, Kerala, bringing together cybersecurity, AI, healthcare learning, and global education.',
 };
 
 export default function AboutPage() {
@@ -21,7 +21,7 @@ export default function AboutPage() {
           About LUMEA Group
         </h1>
         <p className="text-base text-slate-300 leading-relaxed">
-          An internationally ambitious, cybersecurity-led technology group bringing together cybersecurity, AI, software engineering, and human-centred learning to protect what matters and prepare for what comes next.
+          A technology and innovation group bringing together cybersecurity, AI, software engineering, healthcare learning, and global education to create practical solutions and opportunities.
         </p>
       </div>
 
@@ -35,7 +35,7 @@ export default function AboutPage() {
             Securing the digital world. Enabling human progress.
           </h2>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Headquartered in Kochi, Kerala, India, LUMEA Group was established to bridge the gap between technological security and human potential. In modern corporate environments, technical defenses and human capabilities are too often treated as isolated concerns.
+            Headquartered in Kochi, Kerala, India, LUMEA Group brings technology, learning and practical innovation together to help organisations and people move forward with confidence.
           </p>
           <p className="text-xs sm:text-sm text-silver leading-relaxed">
             We hold that true organizational resilience requires both: impenetrable digital boundaries backed by authorized vulnerability testing, paired with educated, confident human practitioners who understand risk and know how to seize global opportunities.
@@ -68,7 +68,7 @@ export default function AboutPage() {
             </div>
             <div>
               <span className="text-silver/60 uppercase text-[10px] block">Primary Focus</span>
-              <span className="text-white font-medium">Defensive Cyber, AI Engineering, Health Pedagogy & Education</span>
+              <span className="text-white font-medium">Cybersecurity, AI Engineering, Healthcare Learning & Education</span>
             </div>
             <div>
               <span className="text-silver/60 uppercase text-[10px] block">Direct Contact</span>

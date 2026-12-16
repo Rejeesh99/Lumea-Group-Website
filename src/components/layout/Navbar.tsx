@@ -48,7 +48,7 @@ export function Navbar() {
       href: '/brands/lumeacyber',
       desc: 'Protect Your Digital World',
       mark: '/logos/lumea-cyber-mark.png',
-      accent: 'border-l-[#00AEEF]',
+      accent: 'border-l-[#A21CAF]',
       badge: 'Flagship'
     },
     {
@@ -64,7 +64,7 @@ export function Navbar() {
       href: '/brands/lumeaskill',
       desc: "Language isn't a limit",
       mark: '/logos/lumea-skill-mark.png',
-      accent: 'border-l-[#FF2E88]',
+      accent: 'border-l-[#2563EB]',
       badge: 'Languages'
     },
     {
@@ -72,16 +72,16 @@ export function Navbar() {
       href: '/brands/lumeago',
       desc: 'Study Beyond Borders',
       mark: '/logos/lumea-go-mark.png',
-      accent: 'border-l-[#F59E0B]',
+      accent: 'border-l-[#0E91C8]',
       badge: 'Study Abroad'
     }
   ];
 
   const solutionsList = [
     {
-      name: 'Cybersecurity & Defence',
+      name: 'Cybersecurity & Risk Management',
       href: '/solutions/cybersecurity',
-      desc: 'Authorised risk assessments, defensive postures & awareness',
+      desc: 'Authorised security assessments, cyber risk management & awareness',
       icon: <Lock className="w-4 h-4 text-cerulean" />
     },
     {
@@ -137,17 +137,18 @@ export function Navbar() {
             <div className="relative h-10 w-auto flex items-center">
               {/* Official LUMEA Group white logo */}
               <img
-                src="/logos/lumea-group-white.png"
+                src="/logos/lumea-group-crop.png"
                 alt="LUMEA Group"
                 className="h-9 w-auto object-contain hidden sm:block"
               />
+              <span aria-label="Trademark" className="hidden sm:inline ml-1.5 -mt-4 text-[9px] font-semibold text-white">™</span>
               <div className="flex items-center gap-2 sm:hidden">
                 <img
                   src="/logos/lumea-group-mark.png"
                   alt="LUMEA Group"
                   className="h-8 w-auto object-contain"
                 />
-                <span className="font-display font-extrabold text-lg tracking-wider text-white">LUMEA</span>
+                <span className="font-display font-extrabold text-lg tracking-wider text-white">LUMEA<span aria-label="Trademark" className="ml-2 inline-block -translate-y-2 text-[8px] font-semibold">™</span></span>
               </div>
             </div>
           </Link>
@@ -168,9 +169,14 @@ export function Navbar() {
               className="relative"
               onMouseEnter={() => setBrandsOpen(true)}
               onMouseLeave={() => setBrandsOpen(false)}
+              onFocus={() => setBrandsOpen(true)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setBrandsOpen(false);
+              }}
             >
               <button
-                onClick={() => setBrandsOpen(!brandsOpen)}
+                onClick={() => setBrandsOpen(true)}
+                aria-haspopup="true"
                 aria-expanded={brandsOpen}
                 className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   pathname.startsWith('/brands') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
@@ -182,7 +188,7 @@ export function Navbar() {
 
               {/* Brands Dropdown Menu */}
               {brandsOpen && (
-                <div className="absolute top-full left-0 w-80 p-2 mt-1 rounded-2xl bg-charcoal border border-graphite shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="lumea-nav-dropdown absolute top-full left-0 z-[100] w-80 p-2 rounded-2xl shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="text-[10px] uppercase tracking-wider font-semibold text-silver/60 px-3 py-1.5">
                     Operating Verticals
                   </div>
@@ -228,9 +234,14 @@ export function Navbar() {
               className="relative"
               onMouseEnter={() => setSolutionsOpen(true)}
               onMouseLeave={() => setSolutionsOpen(false)}
+              onFocus={() => setSolutionsOpen(true)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSolutionsOpen(false);
+              }}
             >
               <button
-                onClick={() => setSolutionsOpen(!solutionsOpen)}
+                onClick={() => setSolutionsOpen(true)}
+                aria-haspopup="true"
                 aria-expanded={solutionsOpen}
                 className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   pathname.startsWith('/solutions') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
@@ -242,7 +253,7 @@ export function Navbar() {
 
               {/* Solutions Dropdown Menu */}
               {solutionsOpen && (
-                <div className="absolute top-full left-0 w-80 p-2 mt-1 rounded-2xl bg-charcoal border border-graphite shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="lumea-nav-dropdown absolute top-full left-0 z-[100] w-80 p-2 rounded-2xl shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="text-[10px] uppercase tracking-wider font-semibold text-silver/60 px-3 py-1.5">
                     Core Capabilities
                   </div>
@@ -279,6 +290,14 @@ export function Navbar() {
             </Link>
 
             <Link
+              href="/services"
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                pathname.startsWith('/services') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
+              }`}
+            >
+              Services
+            </Link>
+            <Link
               href="/about"
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 pathname === '/about' ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
@@ -299,7 +318,7 @@ export function Navbar() {
               href="/advisors"
               aria-current={pathname.startsWith('/advisors') ? 'page' : undefined}
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                pathname.startsWith('/advisors') ? 'text-rose bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
+                pathname.startsWith('/advisors') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
               Advisors
@@ -312,6 +331,16 @@ export function Navbar() {
               }`}
             >
               Insights
+            </Link>
+
+            <Link
+              href="/careers"
+              aria-current={pathname.startsWith('/careers') ? 'page' : undefined}
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                pathname.startsWith('/careers') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
+              }`}
+            >
+              Careers
             </Link>
 
             <Link
@@ -404,6 +433,9 @@ export function Navbar() {
               >
                 Who We Help
               </Link>
+              <Link href="/services" className="block p-3 rounded-xl text-base font-semibold text-white hover:bg-charcoal">
+                Services
+              </Link>
               <Link
                 href="/about"
                 className="block p-3 rounded-xl text-base font-semibold text-white hover:bg-charcoal"
@@ -429,6 +461,13 @@ export function Navbar() {
                 className="block p-3 rounded-xl text-base font-semibold text-white hover:bg-charcoal"
               >
                 Insights & Research
+              </Link>
+              <Link
+                href="/careers"
+                aria-current={pathname.startsWith('/careers') ? 'page' : undefined}
+                className={`block p-3 rounded-xl text-base font-semibold hover:bg-charcoal ${pathname.startsWith('/careers') ? 'text-cerulean' : 'text-white'}`}
+              >
+                Careers
               </Link>
               <Link
                 href="/contact"
