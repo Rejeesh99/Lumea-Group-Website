@@ -29,10 +29,10 @@ import { BrandPhoto } from '@/components/ui/BrandPhoto';
 export default function HomePage() {
   const cyberBrand = BRANDS.cyber;
   const brandVisuals: Record<string, { src: string; alt: string; label: string }> = {
-    cyber: { src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85', alt: 'Secure server infrastructure in a data centre', label: 'Cybersecurity & digital infrastructure' },
-    nursing: { src: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85', alt: 'Healthcare professional using a digital device', label: 'App-based nursing learning' },
-    go: { src: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85', alt: 'University campus building', label: 'Global education opportunities' },
-    skill: { src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85', alt: 'Students collaborating around a laptop', label: 'Language & professional skills' },
+    cyber: { src: '/images/home-cyber-infra.jpg', alt: 'Secure server infrastructure in a data centre', label: 'Cybersecurity & digital infrastructure' },
+    nursing: { src: '/images/home-nursing-digital.jpg', alt: 'Healthcare professional using a digital device', label: 'App-based nursing learning' },
+    go: { src: '/images/go-campus-hero.jpg', alt: 'University campus building', label: 'Global education opportunities' },
+    skill: { src: '/images/home-skill-study.jpg', alt: 'Students collaborating around a laptop', label: 'Language & professional skills' },
   };
 
   return (
@@ -140,10 +140,10 @@ export default function HomePage() {
           <h2>Ideas that make a difference in everyday life.</h2>
         </div>
         <div className="homepage-image-ribbon-grid">
-          <figure><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85" alt="Modern data centre infrastructure" /><figcaption>Secure digital foundations</figcaption></figure>
-          <figure><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="Healthcare professional using digital technology" /><figcaption>Technology in healthcare</figcaption></figure>
-          <figure><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="Students collaborating on learning" /><figcaption>Skills for the future</figcaption></figure>
-          <figure><img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=85" alt="University campus" /><figcaption>Global education pathways</figcaption></figure>
+          <figure><img src="/images/home-cyber-infra.jpg" alt="Modern cybersecurity and digital infrastructure" /><figcaption>Secure digital foundations</figcaption></figure>
+          <figure><img src="/images/home-nursing-digital.jpg" alt="Healthcare professional using digital technology" /><figcaption>Technology in healthcare</figcaption></figure>
+          <figure><img src="/images/home-skill-study.jpg" alt="Learner building digital and professional skills" /><figcaption>Skills for the future</figcaption></figure>
+          <figure><img src="/images/go-campus-hero.jpg" alt="University campus and global education opportunities" /><figcaption>Global education pathways</figcaption></figure>
         </div>
       </section>
 
