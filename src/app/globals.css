@@ -2015,3 +2015,61 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   background:#050505 !important;
   color:#F4F8FC !important;
 }
+
+
+/* Subtle healthcare watermark illustrations across LumeaNursing. */
+.nursing-page .nursing-hero,
+.nursing-page .nursing-section,
+.nursing-page .nursing-final-cta,
+.nursing-page .nursing-notice {
+  position:relative;
+  isolation:isolate;
+}
+.nursing-page .nursing-hero::after,
+.nursing-page .nursing-feature-band::after,
+.nursing-page .nursing-section-heading::after,
+.nursing-page .nursing-final-cta::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  width:clamp(150px,22vw,290px);
+  height:clamp(150px,22vw,290px);
+  right:clamp(.5rem,4vw,3.5rem);
+  top:50%;
+  transform:translateY(-50%);
+  opacity:.075;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240' fill='none' stroke='%23a8fff0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='120' cy='120' r='96' stroke-dasharray='5 10'/%3E%3Cpath d='M30 122h42l18-34 28 67 25-92 24 59h41'/%3E%3Cpath d='M120 37c-18-22-55-10-55 20 0 28 55 66 55 66s55-38 55-66c0-30-37-42-55-20Z' opacity='.7'/%3E%3C/svg%3E");
+}
+.nursing-page .nursing-feature-band::after {
+  right:2.5rem;
+  opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240' fill='none' stroke='%23b7fff3' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M120 24v42m-21-21h42M120 174v42m-21-21h42M24 120h42m-21-21v42M174 120h42m-21-21v42' opacity='.55'/%3E%3Cpath d='M120 66c-18-23-55-11-55 19 0 29 55 69 55 69s55-40 55-69c0-30-37-42-55-19Z'/%3E%3C/svg%3E");
+}
+.nursing-page .nursing-section-heading::after {
+  width:130px;
+  height:130px;
+  right:-2.5rem;
+  top:35%;
+  opacity:.06;
+}
+.nursing-page .nursing-final-cta::after {
+  right:1.5rem;
+  opacity:.11;
+}
+.nursing-page .nursing-image-gallery figure::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(135deg,rgba(111,229,214,.10),transparent 55%);
+}
+@media (max-width:640px) {
+  .nursing-page .nursing-hero::after,
+  .nursing-page .nursing-feature-band::after,
+  .nursing-page .nursing-final-cta::after { width:130px; height:130px; right:.5rem; opacity:.055; }
+  .nursing-page .nursing-section-heading::after { display:none; }
+}
