@@ -16,7 +16,7 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
   const accentRing = accent === 'blue' ? 'border-cerulean/30' : 'border-rose/30';
 
   return (
-    <div className="relative isolate overflow-hidden bg-jet text-silver">
+    <div className="lumea-leadership-page relative isolate overflow-hidden bg-jet text-silver">
       <div className={`pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full blur-[120px] ${accent === 'blue' ? 'bg-cerulean/10' : 'bg-rose/10'}`} />
       <div className="relative mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 md:py-28">
         <header className="mb-12 max-w-4xl space-y-4 md:mb-16">
@@ -31,7 +31,7 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
               key={profile.id}
               className={`group flex h-full flex-col rounded-2xl border border-graphite bg-charcoal/80 p-5 shadow-glass transition-all duration-300 ${accentBorder} ${index === 4 ? 'lg:col-start-2 lg:col-span-2 lg:w-1/2 lg:justify-self-center' : ''}`}
             >
-              <div className={`relative mb-5 aspect-[4/3] overflow-hidden rounded-xl border bg-[#102d35] ${accentRing}`}>
+              <div className={`relative mb-5 aspect-[4/3] overflow-hidden rounded-xl border border-transparent bg-[#102d35] ${accentRing}`}>
                 {profile.photo ? (
                   <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
                 ) : (
