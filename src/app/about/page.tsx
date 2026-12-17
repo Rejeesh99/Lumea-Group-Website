@@ -26,31 +26,16 @@ export default function AboutPage() {
       </div>
 
       {/* Visual overview of LUMEA's connected areas of work */}
-      <section aria-label="LUMEA across technology, care, learning and global opportunity" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <figure className="group relative col-span-2 row-span-2 min-h-[260px] overflow-hidden rounded-2xl border border-sky-300/20 sm:min-h-[340px]">
+      <section aria-label="LUMEA innovation and global outlook" className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <figure className="group relative min-h-[260px] overflow-hidden rounded-2xl border border-sky-300/20 sm:min-h-[340px]">
           <img src="/images/home-ai-innovation.jpg" alt="Technology and AI innovation" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#03142F]/90 via-[#03142F]/10 to-transparent" />
           <figcaption className="absolute bottom-0 left-0 p-5 text-lg font-bold text-white sm:p-6">Technology that moves ideas forward</figcaption>
         </figure>
-        <figure className="group relative min-h-[170px] overflow-hidden rounded-2xl border border-sky-300/20">
-          <img src="/images/home-cyber-infra.jpg" alt="Cybersecurity and secure digital infrastructure" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#03142F]/90 to-transparent" />
-          <figcaption className="absolute bottom-0 left-0 p-4 text-sm font-semibold text-white">Cybersecurity</figcaption>
-        </figure>
-        <figure className="group relative min-h-[170px] overflow-hidden rounded-2xl border border-sky-300/20">
-          <img src="/images/home-nursing-digital.jpg" alt="Healthcare and app-based nursing learning" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#03142F]/90 to-transparent" />
-          <figcaption className="absolute bottom-0 left-0 p-4 text-sm font-semibold text-white">Nursing learning</figcaption>
-        </figure>
-        <figure className="group relative min-h-[170px] overflow-hidden rounded-2xl border border-sky-300/20">
-          <img src="/images/home-skill-study.jpg" alt="Professional skills and collaborative learning" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#03142F]/90 to-transparent" />
-          <figcaption className="absolute bottom-0 left-0 p-4 text-sm font-semibold text-white">Skills and learning</figcaption>
-        </figure>
-        <figure className="group relative min-h-[170px] overflow-hidden rounded-2xl border border-sky-300/20">
+        <figure className="group relative min-h-[260px] overflow-hidden rounded-2xl border border-sky-300/20 sm:min-h-[340px]">
           <img src="/images/home-global-horizons.jpg" alt="Global education and international connections" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#03142F]/90 to-transparent" />
-          <figcaption className="absolute bottom-0 left-0 p-4 text-sm font-semibold text-white">Global opportunities</figcaption>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#03142F]/90 via-[#03142F]/10 to-transparent" />
+          <figcaption className="absolute bottom-0 left-0 p-5 text-lg font-bold text-white sm:p-6">Global opportunities and connections</figcaption>
         </figure>
       </section>
 
