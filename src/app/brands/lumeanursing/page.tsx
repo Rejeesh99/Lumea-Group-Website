@@ -29,6 +29,7 @@ export default function LumeaNursingPage() {
     <div className="brand-theme brand-theme--nursing nursing-page">
       <section className="nursing-hero">
         <div className="nursing-hero-copy">
+          <div className="nursing-brand-lockup"><span className="logo-trademark"><img src={brand.logoUrl} alt="LumeaNursing" /></span></div>
           <span className="nursing-kicker"><HeartPulse size={16} /> APP-BASED NURSING LEARNING</span>
           <h1>Better nursing education, <span>built with care.</span></h1>
           <p>Empowering nursing students with modern digital tools and an app-based learning platform.</p>
@@ -45,6 +46,14 @@ export default function LumeaNursingPage() {
           />
           <div className="nursing-image-badge"><HeartPulse size={18} /><span>Care meets<br /><strong>technology</strong></span></div>
         </div>
+      </section>
+
+
+
+      <section className="nursing-image-gallery" aria-label="Nursing learning in practice">
+        <figure><img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=85" alt="Healthcare professional reviewing clinical information" /><figcaption>Clinical knowledge</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85" alt="Nursing professional supporting a patient" /><figcaption>Patient-centred care</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=85" alt="Healthcare team learning together" /><figcaption>Learning together</figcaption></figure>
       </section>
 
       <section className="nursing-section nursing-solutions" id="services">
