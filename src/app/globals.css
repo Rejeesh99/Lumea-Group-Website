@@ -1984,3 +1984,34 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   min-height:100vh;
   box-sizing:border-box;
 }
+
+
+/* Leadership page title area: remove inherited light panel and enforce readable contrast. */
+.lumea-leadership-page header {
+  background:transparent !important;
+  background-color:transparent !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  padding:0 !important;
+}
+.lumea-leadership-page header h1 {
+  color:#FFFFFF !important;
+  background:transparent !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  text-shadow:none !important;
+}
+.lumea-leadership-page header p {
+  color:#D7E7F7 !important;
+  background:transparent !important;
+  -webkit-text-fill-color:#D7E7F7 !important;
+}
+.lumea-leadership-page header p:first-child {
+  color:#53CBFF !important;
+  -webkit-text-fill-color:#53CBFF !important;
+}
+.lumea-leadership-page {
+  background:#050505 !important;
+  color:#F4F8FC !important;
+}
