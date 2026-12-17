@@ -14,7 +14,8 @@ export default function LearningSolutionPage() {
   const solution = GROUP_SOLUTIONS.find(s => s.id === 'learning')!;
 
   return (
-    <div className="solution-detail-page bg-jet text-silver py-16 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto space-y-16">
+    <div className="solution-detail-page w-full min-h-screen bg-[#050505] text-silver py-16 md:py-24 px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-7xl space-y-16">
       {/* Header */}
       <div className="max-w-4xl mx-auto text-center space-y-4">
         <span className="text-xs uppercase tracking-widest font-mono text-cerulean font-semibold">
@@ -108,6 +109,7 @@ export default function LearningSolutionPage() {
           <span>Enquire Regarding Learning</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
+      </div>
       </div>
     </div>
   );
