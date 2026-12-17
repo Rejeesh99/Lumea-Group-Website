@@ -1970,3 +1970,17 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   .nursing-community { grid-template-columns:1fr; gap:.75rem; margin:2.5rem 1rem; }
   .nursing-pulse-art { height:125px; }
 }
+
+
+/* Full-bleed black canvas for the Learning & Human Progress route. */
+.solution-detail-page {
+  position:relative !important;
+  left:50% !important;
+  width:100vw !important;
+  max-width:none !important;
+  margin-left:-50vw !important;
+  margin-right:-50vw !important;
+  background:#000000 !important;
+  min-height:100vh;
+  box-sizing:border-box;
+}
