@@ -430,7 +430,8 @@ main :is(.text-slate-300) { color: #DCEAF6 !important; }
     radial-gradient(ellipse at 50% 0%,rgba(125,211,252,.16),transparent 48%),
     linear-gradient(115deg,transparent 0 42%,rgba(56,189,248,.07) 50%,transparent 58%);
 }
-.lumea-home > * { position:relative; z-index:1; }
+.lumea-home > :not(.absolute) { position:relative; z-index:1; }
+.lumea-home > .absolute { position:absolute !important; z-index:0 !important; }
 .lumea-home .bg-tech-grid { opacity:.16 !important; }
 .lumea-home :is(.bg-charcoal,.bg-charcoal\/45,.bg-charcoal\/70,.bg-charcoal\/80,.bg-charcoal\/95,.bg-jet\/80) {
   background: rgba(9,38,78,.72) !important;
