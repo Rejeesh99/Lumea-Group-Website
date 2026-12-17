@@ -43,7 +43,6 @@ export default function HomePage() {
       <div className="absolute top-[800px] right-0 w-[500px] h-[500px] bg-sky-300/10 blur-[120px] pointer-events-none" />
 
       {/* SECTION 2 — HOMEPAGE HERO */}
-      <div className="homepage-hero-visible">
       <section className="relative mx-auto flex w-full max-w-7xl items-start px-4 py-6 sm:px-6 md:py-8 !min-h-0 lumea-hero-scene">
         <div className="homepage-hero-content grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="relative z-10 space-y-6 text-left lg:col-span-5">
@@ -134,9 +133,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      </div>
-
-
 
       <section className="homepage-image-ribbon" aria-label="LUMEA areas of work">
         <div className="homepage-image-ribbon-heading">
