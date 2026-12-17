@@ -1824,3 +1824,62 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
     margin: 0 auto !important;
   }
 }
+
+
+/* LumeaNursing: balanced hero photography and compact editorial image gallery. */
+.nursing-hero-visual { min-height:340px; }
+.nursing-hero-visual img {
+  width:min(100%,390px);
+  height:360px;
+  border-radius:42% 42% 1.6rem 1.6rem;
+  box-shadow:0 20px 48px rgba(10,95,99,.14);
+}
+.nursing-image-glow { width:72%; height:78%; right:8%; }
+.nursing-image-badge { left:clamp(.5rem,4vw,2rem); bottom:1.8rem; }
+.nursing-image-gallery {
+  width:min(100% - 2.5rem, 900px);
+  margin:1.25rem auto 3.25rem;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1.15rem;
+  align-items:stretch;
+}
+.nursing-image-gallery figure {
+  position:relative;
+  min-width:0;
+  height:clamp(155px,22vw,230px);
+  overflow:hidden;
+  border:1px solid rgba(13,148,136,.18);
+  border-radius:1.15rem;
+  background:#E8F7F5;
+  box-shadow:0 12px 30px rgba(8,75,80,.09);
+}
+.nursing-image-gallery img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .45s ease;
+}
+.nursing-image-gallery figure:hover img { transform:scale(1.035); }
+.nursing-image-gallery figcaption {
+  position:absolute;
+  inset:auto 0 0;
+  padding:1.8rem 1rem .85rem;
+  color:#fff;
+  font-size:.88rem;
+  font-weight:750;
+  letter-spacing:.01em;
+  background:linear-gradient(transparent,rgba(3,35,51,.82));
+}
+@media (max-width:640px) {
+  .nursing-hero-visual { min-height:290px; }
+  .nursing-hero-visual img { width:min(100%,310px); height:300px; }
+  .nursing-image-gallery { width:calc(100% - 2rem); gap:.75rem; margin:1rem auto 2.5rem; }
+  .nursing-image-gallery figure { height:155px; border-radius:.9rem; }
+  .nursing-image-gallery figcaption { padding:1.5rem .7rem .65rem; font-size:.76rem; }
+}
+@media (max-width:390px) {
+  .nursing-image-gallery { grid-template-columns:1fr; max-width:330px; }
+  .nursing-image-gallery figure { height:175px; }
+}
