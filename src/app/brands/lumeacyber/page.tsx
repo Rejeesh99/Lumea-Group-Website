@@ -43,9 +43,9 @@ export default function LumeaCyberPage() {
 
 
       <section className="brand-image-gallery" aria-label="Cybersecurity environments">
-        <figure><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85" alt="Digital cybersecurity network visualisation" /><figcaption>Digital threat intelligence</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Computer circuit board and digital hardware" /><figcaption>Secure technology systems</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85" alt="Enterprise data centre servers" /><figcaption>Resilient infrastructure</figcaption></figure>
+        <figure><img src="/images/cyber-ai-architecture.jpg" alt="Digital cybersecurity network visualisation" /><figcaption>Digital threat intelligence</figcaption></figure>
+        <figure><img src="/images/home-cyber-infra.jpg" alt="Computer circuit board and digital hardware" /><figcaption>Secure technology systems</figcaption></figure>
+        <figure><img src="/images/lumeacyber-hero.webp" alt="Enterprise data centre servers" /><figcaption>Resilient infrastructure</figcaption></figure>
       </section>
 
       <section className="border-y border-graphite/60 bg-charcoal/45 px-4 py-16 sm:px-6">
