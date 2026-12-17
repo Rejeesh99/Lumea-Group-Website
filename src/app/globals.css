@@ -2106,3 +2106,70 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   line-height:1.75;
   letter-spacing:0;
 }
+
+
+/* Brand palette update: LumeaSkill ocean/ice/cyan and LumeaCyber midnight/neon. */
+.brand-theme--skill {
+  --brand-accent:#087EA4;
+  --brand-accent-soft:rgba(8,126,164,.14);
+  --skill-ocean:#087EA4;
+  --skill-ice:#EAF7FC;
+  --skill-cyan:#66D9EA;
+  color:#123B52 !important;
+  background:
+    radial-gradient(ellipse at 88% 10%,rgba(102,217,234,.35),transparent 38%),
+    radial-gradient(ellipse at 8% 78%,rgba(194,232,244,.72),transparent 42%),
+    linear-gradient(145deg,#F9FDFF 0%,#EAF7FC 52%,#F3FBFE 100%) !important;
+}
+.brand-theme--skill :is(h1,h2,h3,h4,h5,h6,strong,b) { color:#103B55 !important; }
+.brand-theme--skill :is(p,li,small,label,blockquote) { color:#31566B !important; }
+.brand-theme--skill [class*="bg-charcoal"], .brand-theme--skill [class*="bg-jet"] {
+  background:rgba(255,255,255,.84) !important;
+  border-color:rgba(8,126,164,.18) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--skill [class*="border-graphite"] { border-color:rgba(8,126,164,.24) !important; }
+.brand-theme--skill [class*="text-\[\#2563EB\]"],
+.brand-theme--skill [class*="text-cerulean"] { color:#087EA4 !important; }
+.brand-theme--skill [class*="bg-\[\#2563EB\]"] {
+  background:linear-gradient(135deg,#087EA4,#20B8CF) !important;
+  color:#FFFFFF !important;
+}
+.brand-theme--skill a:hover { color:#05617F; }
+.brand-theme--skill :is(.logo-trademark) img { filter:drop-shadow(0 0 20px rgba(8,126,164,.2)); }
+
+.brand-theme--cyber {
+  --brand-accent:#FF35C8;
+  --brand-accent-soft:rgba(255,53,200,.18);
+  --cyber-midnight:#07040D;
+  --cyber-purple:#30104D;
+  --cyber-magenta:#E000A8;
+  --cyber-pink:#FF55D6;
+  color:#FDF5FF !important;
+  background:
+    radial-gradient(ellipse at 12% 10%,rgba(224,0,168,.24),transparent 34%),
+    radial-gradient(ellipse at 88% 20%,rgba(116,35,190,.30),transparent 38%),
+    radial-gradient(ellipse at 52% 94%,rgba(255,53,200,.12),transparent 42%),
+    linear-gradient(145deg,#07040D 0%,#13091F 48%,#090510 100%) !important;
+}
+.brand-theme--cyber :is(h1,h2,h3,h4,h5,h6,strong,b) {
+  color:#FFF8FF !important;
+  text-shadow:0 0 18px rgba(255,53,200,.12);
+}
+.brand-theme--cyber :is(p,li,label,blockquote,figcaption,small) { color:#F0DFF2 !important; }
+.brand-theme--cyber [class*="bg-charcoal"], .brand-theme--cyber [class*="bg-jet"] {
+  background:linear-gradient(145deg,rgba(30,12,47,.94),rgba(13,7,22,.96)) !important;
+  border-color:rgba(255,53,200,.22) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--cyber [class*="border-graphite"] { border-color:rgba(255,85,214,.3) !important; }
+.brand-theme--cyber [class*="text-\[\#B026FF\]"],
+.brand-theme--cyber [class*="text-\[\#D946EF\]"],
+.brand-theme--cyber [class*="text-cerulean"] { color:#FF55D6 !important; }
+.brand-theme--cyber [class*="bg-\[\#B026FF\]"] {
+  background:linear-gradient(135deg,#A90083,#FF35C8) !important;
+  color:#FFFFFF !important;
+}
+.brand-theme--cyber :is(a,button):hover { filter:brightness(1.12); }
+.brand-theme--cyber :is(.logo-trademark) img { filter:drop-shadow(0 0 22px rgba(255,53,200,.28)); }
+.brand-theme--cyber .shadow-glow-blue { box-shadow:0 0 28px rgba(255,53,200,.25) !important; }
