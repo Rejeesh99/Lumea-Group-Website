@@ -82,6 +82,14 @@ export default function LumeaSkillPage() {
       </section>
 
       {/* Services Section */}
+
+
+      <section className="brand-image-gallery" aria-label="Skills and learning environments">
+        <figure><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="University students studying together" /><figcaption>Collaborative learning</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=85" alt="Student preparing notes for an examination" /><figcaption>Exam preparation</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" alt="Professionals learning together in a workshop" /><figcaption>Career development</figcaption></figure>
+      </section>
+
       <section id="services" className="py-20 px-4 sm:px-6 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-xs uppercase tracking-widest font-mono text-[#2563EB] font-semibold">
