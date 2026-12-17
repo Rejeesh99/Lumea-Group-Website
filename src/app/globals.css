@@ -2230,3 +2230,63 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 }
 .brand-theme--skill :is(h1,h2,h3,h4,h5,h6,strong,b) { color:#062B45 !important; }
 .brand-theme--skill :is(p,li,small,label,blockquote,figcaption) { color:#103F5B !important; }
+
+
+/* LumeaGo: full sky-blue and ice-blue identity inspired by the supplied reference. */
+.brand-theme--go {
+  --brand-accent:#28AEE8;
+  --brand-accent-soft:rgba(40,174,232,.18);
+  --brand-ink:#103B5B;
+  color:#153F5D !important;
+  background:
+    radial-gradient(ellipse at 84% 8%,rgba(87,202,246,.48),transparent 38%),
+    radial-gradient(ellipse at 8% 72%,rgba(104,194,235,.34),transparent 42%),
+    linear-gradient(145deg,#DDF5FD 0%,#C5EAF9 48%,#E7F8FE 100%) !important;
+}
+.brand-theme--go :is(h1,h2,h3,h4,h5,h6,strong,b) {
+  color:#103B5B !important;
+  text-shadow:none !important;
+}
+.brand-theme--go :is(p,li,small,label,blockquote,figcaption) {
+  color:#315B78 !important;
+}
+.brand-theme--go [class*="bg-charcoal"],
+.brand-theme--go [class*="bg-jet"] {
+  background:linear-gradient(145deg,rgba(220,244,253,.96),rgba(193,230,247,.96)) !important;
+  border-color:rgba(25,145,204,.25) !important;
+  color:#153F5D !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--go [class*="bg-charcoal"] :is(h1,h2,h3,h4,h5,h6,strong,b),
+.brand-theme--go [class*="bg-jet"] :is(h1,h2,h3,h4,h5,h6,strong,b) {
+  color:#103B5B !important;
+}
+.brand-theme--go [class*="bg-charcoal"] :is(p,li,small,label),
+.brand-theme--go [class*="bg-jet"] :is(p,li,small,label) {
+  color:#315B78 !important;
+}
+.brand-theme--go [class*="border-graphite"] {
+  border-color:rgba(25,145,204,.26) !important;
+}
+.brand-theme--go [class*="text-white"],
+.brand-theme--go [class*="text-silver"],
+.brand-theme--go [class*="text-slate-300"],
+.brand-theme--go [class*="text-slate-400"] {
+  color:#315B78 !important;
+}
+.brand-theme--go [class*="text-amber"] { color:#168BC4 !important; }
+.brand-theme--go [class*="border-amber"] { border-color:rgba(40,174,232,.42) !important; }
+.brand-theme--go [class*="bg-amber"] { background:rgba(117,204,239,.22) !important; }
+.brand-theme--go a[class*="bg-[#38BDF8]"],
+.brand-theme--go a[class*="bg-\[\#38BDF8\]"] {
+  background:linear-gradient(135deg,#28AEE8,#168FD0) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 10px 28px rgba(22,143,208,.22) !important;
+}
+.brand-theme--go a[class*="bg-[#38BDF8]"]:hover,
+.brand-theme--go a[class*="bg-\[\#38BDF8\]"]:hover {
+  background:#087FBF !important;
+}
+.brand-theme--go .logo-trademark img {
+  filter:drop-shadow(0 0 18px rgba(40,174,232,.25));
+}
