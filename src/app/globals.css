@@ -1493,3 +1493,52 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .nursing-brand-lockup img { display:block; width:auto; height:62px; max-width:220px; object-fit:contain; }
 .nursing-brand-lockup .logo-trademark::after { color:#07877F; text-shadow:none; }
 @media (max-width:640px) { .nursing-brand-lockup img { height:52px; } }
+
+
+/* HOMEPAGE SPACER REMOVAL — final authoritative hero sizing.
+   The earlier 760px min-height rule was leaving a tall empty opening canvas.
+   Keep the hero content-led at every breakpoint. */
+.lumea-home {
+  padding-top: 0 !important;
+}
+.lumea-home .homepage-hero-visible {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+  display: flex !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding-top: 1rem !important;
+  padding-bottom: 1.25rem !important;
+  align-items: center !important;
+}
+.lumea-home .homepage-hero-content {
+  display: grid !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  align-items: center !important;
+  margin: 0 auto !important;
+}
+@media (max-width: 1023px) {
+  .lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+    min-height: 0 !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+}
+@media (max-width: 640px) {
+  .lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+    padding-top: .75rem !important;
+    padding-bottom: 1rem !important;
+  }
+}
