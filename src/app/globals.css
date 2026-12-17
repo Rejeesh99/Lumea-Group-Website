@@ -2499,3 +2499,74 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
     padding-right:1.25rem;
   }
 }
+
+
+/* Brand-specific FAQ surfaces: replace plain white accordions with each brand's
+   own palette while keeping question and answer text high-contrast. */
+.brand-theme--skill .faq-accordion-item {
+  background:linear-gradient(145deg,#14577D 0%,#0B4268 100%) !important;
+  border:1px solid rgba(125,215,244,.34) !important;
+  box-shadow:0 12px 30px rgba(5,48,78,.16) !important;
+}
+.brand-theme--skill .faq-accordion-item [data-faq-question],
+.brand-theme--skill .faq-accordion-item [data-faq-question] * {
+  color:#F4FCFF !important;
+  opacity:1 !important;
+}
+.brand-theme--skill .faq-accordion-item [data-faq-answer],
+.brand-theme--skill .faq-accordion-item [data-faq-answer] * {
+  color:#D9F1FC !important;
+  opacity:1 !important;
+}
+.brand-theme--skill .faq-accordion-item svg { color:#75DDF5 !important; }
+
+.brand-theme--go .faq-accordion-item {
+  background:linear-gradient(145deg,#176D9D 0%,#0B4F7A 100%) !important;
+  border:1px solid rgba(164,225,250,.42) !important;
+  box-shadow:0 12px 30px rgba(5,54,88,.18) !important;
+}
+.brand-theme--go .faq-accordion-item [data-faq-question],
+.brand-theme--go .faq-accordion-item [data-faq-question] * {
+  color:#FFFFFF !important;
+  opacity:1 !important;
+}
+.brand-theme--go .faq-accordion-item [data-faq-answer],
+.brand-theme--go .faq-accordion-item [data-faq-answer] * {
+  color:#DDF3FF !important;
+  opacity:1 !important;
+}
+.brand-theme--go .faq-accordion-item svg { color:#8FE1FF !important; }
+
+.nursing-page .faq-accordion-item {
+  background:linear-gradient(145deg,#075B5D 0%,#06464F 100%) !important;
+  border:1px solid rgba(130,235,220,.38) !important;
+  box-shadow:0 12px 30px rgba(4,73,75,.14) !important;
+}
+.nursing-page .faq-accordion-item [data-faq-question],
+.nursing-page .faq-accordion-item [data-faq-question] * {
+  color:#F4FFFD !important;
+  opacity:1 !important;
+}
+.nursing-page .faq-accordion-item [data-faq-answer],
+.nursing-page .faq-accordion-item [data-faq-answer] * {
+  color:#D7F7F1 !important;
+  opacity:1 !important;
+}
+.nursing-page .faq-accordion-item svg { color:#79E4D4 !important; }
+
+.brand-theme--cyber .faq-accordion-item {
+  background:linear-gradient(145deg,#211333 0%,#10091F 100%) !important;
+  border:1px solid rgba(220,120,255,.42) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 18px rgba(191,75,255,.08) !important;
+}
+.brand-theme--cyber .faq-accordion-item [data-faq-question],
+.brand-theme--cyber .faq-accordion-item [data-faq-question] * {
+  color:#FFFFFF !important;
+  opacity:1 !important;
+}
+.brand-theme--cyber .faq-accordion-item [data-faq-answer],
+.brand-theme--cyber .faq-accordion-item [data-faq-answer] * {
+  color:#F0E3FA !important;
+  opacity:1 !important;
+}
+.brand-theme--cyber .faq-accordion-item svg { color:#F08BFF !important; }
