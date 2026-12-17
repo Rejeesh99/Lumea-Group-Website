@@ -18,7 +18,7 @@ export default function WhoWeHelpPage() {
   };
 
   return (
-    <div className="bg-jet text-silver py-16 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto space-y-20">
+    <div className="industries-page bg-jet text-silver py-16 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto space-y-20">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <span className="text-xs uppercase tracking-widest font-mono text-cerulean font-semibold">
