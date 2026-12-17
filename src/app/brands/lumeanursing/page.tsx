@@ -50,6 +50,20 @@ export default function LumeaNursingPage() {
 
 
 
+      <section className="nursing-feature-band nursing-feature-band--learning">
+        <div className="nursing-feature-copy">
+          <span className="nursing-kicker"><BookOpen size={16} /> LEARNING THAT FITS YOUR JOURNEY</span>
+          <h2>Build knowledge. <span>Grow confidence.</span></h2>
+          <p>Explore accessible learning resources designed to help nursing students strengthen their understanding, one step at a time.</p>
+          <Link href="/contact?brand=nursing" className="nursing-button nursing-button-light">Discover the platform <ArrowRight size={17} /></Link>
+        </div>
+        <div className="nursing-feature-art" aria-hidden="true">
+          <div className="nursing-feature-orbit"><BookOpen size={54} strokeWidth={1.1} /></div>
+          <svg viewBox="0 0 560 180" preserveAspectRatio="none"><path d="M0 100 H125 L155 100 L178 72 L205 132 L232 20 L260 154 L286 100 H340 L365 100 L390 80 L415 118 L440 100 H560" /></svg>
+          <span className="pulse-plus pulse-plus-one">+</span><span className="pulse-plus pulse-plus-two">+</span>
+        </div>
+      </section>
+
       <section className="nursing-image-gallery" aria-label="Nursing learning in practice">
         <figure><img src="/images/nursing-clinical-lab.jpg" alt="Healthcare professional reviewing clinical information" /><figcaption>Clinical knowledge</figcaption></figure>
         <figure><img src="/images/nursing-platform-hero.jpg" alt="Nursing professional supporting a patient" /><figcaption>Patient-centred care</figcaption></figure>
@@ -73,6 +87,20 @@ export default function LumeaNursingPage() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="nursing-feature-band nursing-feature-band--care">
+        <div className="nursing-feature-copy">
+          <span className="nursing-kicker"><HeartPulse size={16} /> SUPPORTING THOSE WHO CARE</span>
+          <h2>Care begins with <span>confidence.</span></h2>
+          <p>Bring learning closer to everyday practice with clear, thoughtful resources for the people who make a difference in healthcare.</p>
+          <Link href="/contact?brand=nursing" className="nursing-button nursing-button-light">Connect with our team <ArrowRight size={17} /></Link>
+        </div>
+        <div className="nursing-feature-art nursing-feature-art--care" aria-hidden="true">
+          <div className="nursing-feature-orbit"><HeartPulse size={58} strokeWidth={1.1} /></div>
+          <svg viewBox="0 0 560 180" preserveAspectRatio="none"><path d="M0 100 H95 L130 100 L160 78 L185 120 L218 35 L250 145 L278 100 H350 L382 100 L405 72 L432 126 L458 100 H560" /></svg>
+          <span className="pulse-plus pulse-plus-one">+</span><span className="pulse-plus pulse-plus-two">+</span>
         </div>
       </section>
 
@@ -108,6 +136,20 @@ export default function LumeaNursingPage() {
           </svg>
           <span className="pulse-plus pulse-plus-one">+</span>
           <span className="pulse-plus pulse-plus-two">+</span>
+        </div>
+      </section>
+
+      <section className="nursing-feature-band nursing-feature-band--community">
+        <div className="nursing-feature-copy">
+          <span className="nursing-kicker"><Users size={16} /> LEARNING AS A COMMUNITY</span>
+          <h2>Better together. <span>Stronger in care.</span></h2>
+          <p>Connecting students, nurses, educators and institutions through a shared commitment to better healthcare learning.</p>
+          <Link href="/contact?brand=nursing" className="nursing-button nursing-button-light">Be part of the community <ArrowRight size={17} /></Link>
+        </div>
+        <div className="nursing-feature-art nursing-feature-art--community" aria-hidden="true">
+          <div className="nursing-feature-orbit"><Users size={58} strokeWidth={1.1} /></div>
+          <svg viewBox="0 0 560 180" preserveAspectRatio="none"><path d="M0 100 H110 L145 100 L170 82 L195 116 L225 42 L255 140 L282 100 H345 L380 100 L405 78 L432 120 L458 100 H560" /></svg>
+          <span className="pulse-plus pulse-plus-one">+</span><span className="pulse-plus pulse-plus-two">+</span>
         </div>
       </section>
 
