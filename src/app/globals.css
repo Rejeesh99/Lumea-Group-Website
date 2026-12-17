@@ -2424,3 +2424,18 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   filter:blur(13px);
   pointer-events:none;
 }
+
+
+/* Improve contrast of the 'Skill' lettering in the LumeaSkill logo. */
+.brand-theme--skill .logo-trademark::before {
+  inset:-24px -42px !important;
+  background:radial-gradient(ellipse at center,
+    rgba(5,54,91,.48) 0%,
+    rgba(8,77,119,.34) 42%,
+    rgba(12,91,133,.12) 66%,
+    rgba(12,91,133,0) 82%) !important;
+  filter:blur(17px) !important;
+}
+.brand-theme--skill .logo-trademark img {
+  filter:drop-shadow(0 2px 2px rgba(3,37,65,.22)) !important;
+}
