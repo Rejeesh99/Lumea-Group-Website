@@ -2374,3 +2374,25 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   filter:none !important;
   -webkit-filter:none !important;
 }
+
+
+/* Soft ice-white halo behind the LumeaSkill wordmark for clearer separation. */
+.brand-theme--skill .logo-trademark {
+  position:relative;
+  isolation:isolate;
+  display:table;
+  padding:10px 22px;
+  border-radius:18px;
+  background:rgba(239,250,255,.58);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.48),
+    0 8px 26px rgba(7,62,98,.12),
+    0 0 34px rgba(255,255,255,.42);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.brand-theme--skill .logo-trademark img {
+  position:relative;
+  z-index:1;
+  display:block;
+}
