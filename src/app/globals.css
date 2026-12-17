@@ -2439,3 +2439,63 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .brand-theme--skill .logo-trademark img {
   filter:drop-shadow(0 2px 2px rgba(3,37,65,.22)) !important;
 }
+
+
+/* LumeaNursing colour exchange: light aqua hero, deep teal learning feature band. */
+.nursing-page .nursing-hero {
+  width:100%;
+  max-width:none;
+  padding-left:max(calc((100% - 68.5rem) / 2),1.25rem);
+  padding-right:max(calc((100% - 68.5rem) / 2),1.25rem);
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(255,255,255,.58),transparent 38%),
+    radial-gradient(ellipse at 8% 88%,rgba(91,205,194,.22),transparent 42%),
+    linear-gradient(118deg,#C9F0EA 0%,#B5E7E1 52%,#DDF7F2 100%) !important;
+}
+.nursing-page .nursing-hero :is(h1,h2,h3,strong) {
+  color:#073D49 !important;
+}
+.nursing-page .nursing-hero h1 span {
+  color:#087F79 !important;
+}
+.nursing-page .nursing-hero-copy > p {
+  color:#245B65 !important;
+}
+.nursing-page .nursing-hero .nursing-kicker {
+  color:#087F79 !important;
+}
+.nursing-page .nursing-hero-note {
+  color:#376C73 !important;
+}
+.nursing-page .nursing-hero-note span {
+  background:#0A9F98;
+}
+.nursing-page .nursing-feature-band--learning {
+  background:
+    radial-gradient(circle at 78% 42%,rgba(35,190,174,.2),transparent 38%),
+    linear-gradient(112deg,#043F48 0%,#07545A 54%,#086A68 100%) !important;
+  border-color:rgba(139,239,226,.28) !important;
+}
+.nursing-page .nursing-feature-band--learning :is(h2,h2 span) {
+  color:#F4FFFD !important;
+}
+.nursing-page .nursing-feature-band--learning h2 span {
+  color:#8CE9DC !important;
+}
+.nursing-page .nursing-feature-band--learning p {
+  color:#D8F7F2 !important;
+}
+.nursing-page .nursing-feature-band--learning .nursing-kicker {
+  color:#A9F3E8 !important;
+}
+.nursing-page .nursing-feature-band--learning .nursing-feature-orbit {
+  border-color:rgba(173,247,237,.34);
+  color:#A7F1E6;
+  background:radial-gradient(circle,rgba(57,202,188,.24),rgba(4,65,69,.18) 72%);
+}
+@media (max-width:640px) {
+  .nursing-page .nursing-hero {
+    padding-left:1.25rem;
+    padding-right:1.25rem;
+  }
+}
