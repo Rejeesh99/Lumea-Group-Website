@@ -2396,3 +2396,31 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   z-index:1;
   display:block;
 }
+
+
+/* Replace the logo panel with a soft, borderless background haze. */
+.brand-theme--skill .logo-trademark {
+  position:relative;
+  isolation:isolate;
+  display:table;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.brand-theme--skill .logo-trademark::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-22px -34px;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,
+    rgba(244,252,255,.46) 0%,
+    rgba(232,248,255,.25) 42%,
+    rgba(232,248,255,0) 76%);
+  filter:blur(13px);
+  pointer-events:none;
+}
