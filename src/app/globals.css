@@ -1774,3 +1774,53 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
  .homepage-image-ribbon-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .homepage-image-ribbon-grid figure { min-height:130px; }
 }
+
+
+/* Homepage hero: keep the four-brand orbit beside the headline on desktop. */
+@media (min-width: 1024px) {
+  .lumea-home section.lumea-hero-scene {
+    width: 100% !important;
+    max-width: 80rem !important;
+    display: block !important;
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  .lumea-home .homepage-hero-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    align-items: center !important;
+    align-content: center !important;
+    gap: 2rem !important;
+    width: 100% !important;
+  }
+  .lumea-home .homepage-hero-content > div:first-child {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+    min-width: 0 !important;
+  }
+  .lumea-home .homepage-hero-content > div:last-child {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+    width: 100% !important;
+    max-width: 590px !important;
+    margin: 0 auto !important;
+  }
+  .lumea-home .lumea-orbit-stage {
+    width: min(100%, 520px) !important;
+    max-width: 520px !important;
+    margin: 0 auto !important;
+  }
+}
+@media (max-width: 1023px) {
+  .lumea-home .homepage-hero-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .lumea-home .homepage-hero-content > div:last-child {
+    width: 100% !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+  }
+}
