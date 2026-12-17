@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="about-page bg-jet text-silver py-20 md:py-28 px-4 sm:px-6 max-w-7xl mx-auto space-y-20">
+    <div className="about-page w-full min-h-screen bg-black text-silver py-20 md:py-28 px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-7xl space-y-20">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <span className="text-xs uppercase tracking-widest font-mono text-cerulean font-semibold">
@@ -148,6 +149,7 @@ export default function AboutPage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+      </div>
       </div>
     </div>
   );
