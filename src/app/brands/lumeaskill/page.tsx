@@ -62,7 +62,7 @@ export default function LumeaSkillPage() {
         </div>
       </div>
 
-      <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6"><BrandPhoto src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85" alt="Students collaborating around a laptop" label="Build skills through shared learning" accent="#2563EB" className="h-[230px] sm:h-[340px]" /></section>
+      <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6"><BrandPhoto src="/images/skill-language-hero.jpg" alt="Students collaborating around a laptop" label="Build skills through shared learning" accent="#2563EB" className="h-[230px] sm:h-[340px]" /></section>
 
       {/* Notice regarding Confirmation Requirements */}
       <section className="border-y border-graphite/60 bg-charcoal/50 py-6 px-4 sm:px-6">
