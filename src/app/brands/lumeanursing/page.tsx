@@ -51,9 +51,9 @@ export default function LumeaNursingPage() {
 
 
       <section className="nursing-image-gallery" aria-label="Nursing learning in practice">
-        <figure><img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=85" alt="Healthcare professional reviewing clinical information" /><figcaption>Clinical knowledge</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85" alt="Nursing professional supporting a patient" /><figcaption>Patient-centred care</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=85" alt="Healthcare team learning together" /><figcaption>Learning together</figcaption></figure>
+        <figure><img src="/images/nursing-clinical-lab.jpg" alt="Healthcare professional reviewing clinical information" /><figcaption>Clinical knowledge</figcaption></figure>
+        <figure><img src="/images/nursing-platform-hero.jpg" alt="Nursing professional supporting a patient" /><figcaption>Patient-centred care</figcaption></figure>
+        <figure><img src="/images/home-nursing-digital.jpg" alt="Healthcare team learning together" /><figcaption>Learning together</figcaption></figure>
       </section>
 
       <section className="nursing-section nursing-solutions" id="services">
