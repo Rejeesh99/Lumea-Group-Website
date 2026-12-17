@@ -23,7 +23,7 @@ export default function LumeaCyberPage() {
             <ShieldCheck className="h-4 w-4" /> CYBERSECURITY · AI · DATA SCIENCE
           </div>
           <div className="flex w-full justify-center">
-            <span className="logo-trademark"><img src={brand.logoUrl} alt="LumeaCyber" className="block h-auto max-h-20 w-auto max-w-[min(82vw,420px)] object-contain" /></span>
+            <span className="logo-trademark"><img src={brand.logoWhiteUrl} alt="LumeaCyber" className="block h-auto max-h-20 w-auto max-w-[min(82vw,420px)] object-contain" /></span>
           </div>
           <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl md:text-7xl">
             Smarter Security.<br /><span className="text-[#D946EF]">Stronger Tomorrow.</span>
@@ -39,6 +39,14 @@ export default function LumeaCyberPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6"><BrandPhoto src="/images/lumeacyber-hero.webp" alt="Secure server infrastructure in a data centre" label="Resilient digital infrastructure" accent="#B026FF" className="h-[260px] sm:h-[420px] md:h-[500px]" /></section>
+
+
+
+      <section className="brand-image-gallery" aria-label="Cybersecurity environments">
+        <figure><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85" alt="Digital cybersecurity network visualisation" /><figcaption>Digital threat intelligence</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="Computer circuit board and digital hardware" /><figcaption>Secure technology systems</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85" alt="Enterprise data centre servers" /><figcaption>Resilient infrastructure</figcaption></figure>
+      </section>
 
       <section className="border-y border-graphite/60 bg-charcoal/45 px-4 py-16 sm:px-6">
         <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-12">

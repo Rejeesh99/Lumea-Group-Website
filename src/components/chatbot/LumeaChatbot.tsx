@@ -321,22 +321,18 @@ export function LumeaChatbot() {
                   <div className="relative z-50" ref={languageMenuRef}>
                     <button
                       type="button"
-                      onClick={() => setLanguageOpen((open) => !open)}
-                      className="flex h-9 items-center gap-1.5 rounded-xl border border-[#38BDF8]/50 bg-[#122B4A] px-3 text-xs font-bold text-white shadow-sm transition hover:border-[#38BDF8] hover:bg-[#193A63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
+                      onClick={() => setLanguageOpen(!languageOpen)}
+                      className="flex h-10 min-w-[82px] items-center justify-center gap-2 rounded-xl border border-[#43C5F5]/70 bg-[#0B2538] px-3 text-xs font-extrabold tracking-wide text-white shadow-[0_0_0_1px_rgba(67,197,245,.18)] hover:bg-[#123B55] hover:border-[#43C5F5]"
                       aria-label={t.language}
                       aria-expanded={languageOpen}
                       aria-haspopup="listbox"
                     >
-                      <Globe2 className="h-3.5 w-3.5 text-[#53CBFF]" />
-                      <span className="tracking-wide text-white">{language.toUpperCase()}</span>
-                      <ChevronDown className={`h-3.5 w-3.5 text-[#8DDCFF] transition-transform duration-150 ${languageOpen ? 'rotate-180' : ''}`} />
+                      <Globe2 className="h-4 w-4 text-[#43C5F5]" />
+                      <span className="text-white">{language.toUpperCase()}</span>
+                      <ChevronDown className="h-3 w-3" />
                     </button>
                     {languageOpen && (
-                      <div
-                        role="listbox"
-                        aria-label={t.language}
-                        className="absolute right-0 top-11 z-[120] w-44 rounded-xl border border-[#38BDF8]/45 bg-[#081528] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
-                      >
+                      <div className="absolute right-0 top-11 z-[100] w-40 overflow-hidden rounded-xl border border-[#43C5F5]/50 bg-[#102536] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.55)]">
                         {([{ id: 'en', label: 'English' }, { id: 'hi', label: 'हिन्दी' }, { id: 'ml', label: 'മലയാളം' }, { id: 'kn', label: 'ಕನ್ನಡ' }, { id: 'ta', label: 'தமிழ்' }, { id: 'te', label: 'తెలుగు' }] as const).map((item) => (
                           <button
                             key={item.id}

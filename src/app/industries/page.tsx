@@ -18,8 +18,7 @@ export default function WhoWeHelpPage() {
   };
 
   return (
-    <section className="min-h-screen w-full bg-[linear-gradient(145deg,#03142F_0%,#062B59_52%,#041838_100%)] text-[#E2F0FF] py-16 md:py-24 px-4 sm:px-6">
-      <div className="max-w-7xl mx-auto space-y-20">
+    <div className="industries-page bg-jet text-silver py-16 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto space-y-20">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <span className="text-xs uppercase tracking-widest font-mono text-[#53CBFF] font-semibold">

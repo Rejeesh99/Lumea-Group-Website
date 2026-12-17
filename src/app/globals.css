@@ -430,7 +430,8 @@ main :is(.text-slate-300) { color: #DCEAF6 !important; }
     radial-gradient(ellipse at 50% 0%,rgba(125,211,252,.16),transparent 48%),
     linear-gradient(115deg,transparent 0 42%,rgba(56,189,248,.07) 50%,transparent 58%);
 }
-.lumea-home > * { position:relative; z-index:1; }
+.lumea-home > :not(.absolute) { position:relative; z-index:1; }
+.lumea-home > .absolute { position:absolute !important; z-index:0 !important; }
 .lumea-home .bg-tech-grid { opacity:.16 !important; }
 .lumea-home :is(.bg-charcoal,.bg-charcoal\/45,.bg-charcoal\/70,.bg-charcoal\/80,.bg-charcoal\/95,.bg-jet\/80) {
   background: rgba(9,38,78,.72) !important;
@@ -1131,7 +1132,7 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .lumea-home .homepage-hero-visible > .lumea-hero-scene {
   display:flex !important;
   align-items:center !important;
-  min-height:min(760px,calc(100svh - 110px)) !important;
+  min-height:0 !important;
   height:auto !important;
   padding-top:clamp(1rem,2.2vw,2rem) !important;
   padding-bottom:clamp(1.5rem,3vw,2.5rem) !important;
@@ -1339,4 +1340,437 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 }
 .brand-theme--cyber :is(.faq-accordion-item [data-faq-question],.faq-accordion-item [data-faq-answer]) {
   opacity: 1 !important;
+}
+
+
+/* LumeaNursing — aqua healthcare identity based on the supplied visual reference. */
+.nursing-page {
+  --nursing-ink:#092B50;
+  --nursing-muted:#315B70;
+  --nursing-teal:#0A9F98;
+  --nursing-teal-dark:#07877F;
+  --nursing-line:rgba(13,148,136,.14);
+  color:var(--nursing-muted) !important;
+  background:
+    radial-gradient(ellipse at 92% 6%,rgba(95,231,218,.28),transparent 34%),
+    radial-gradient(ellipse at 4% 48%,rgba(188,247,239,.55),transparent 38%),
+    linear-gradient(155deg,#F8FFFE 0%,#E8FAF7 52%,#F5FFFD 100%) !important;
+}
+.nursing-page :is(h1,h2,h3,h4,strong) { color:var(--nursing-ink) !important; }
+.nursing-page :is(p,li) { color:var(--nursing-muted) !important; }
+.nursing-hero {
+  position:relative; isolation:isolate; display:grid; grid-template-columns:1fr .92fr;
+  align-items:center; gap:clamp(1.5rem,4vw,4rem); max-width:80rem; margin:auto;
+  min-height:510px; padding:clamp(2.5rem,6vw,5rem) clamp(1.25rem,4vw,3rem) 3rem;
+}
+.nursing-hero::before {
+  content:""; position:absolute; z-index:-1; width:42rem; height:42rem; right:-12rem; top:-18rem;
+  border-radius:50%; background:radial-gradient(circle,rgba(86,222,211,.3),transparent 68%);
+}
+.nursing-hero-copy { max-width:38rem; }
+.nursing-kicker {
+  display:inline-flex; align-items:center; gap:.55rem; color:#07877F; font-size:.72rem;
+  font-weight:800; letter-spacing:.13em;
+}
+.nursing-hero h1 {
+  margin:1.15rem 0 .9rem; max-width:11ch; font-size:clamp(2.6rem,5vw,4.6rem);
+  line-height:1.04; letter-spacing:-.055em; font-weight:850;
+}
+.nursing-hero h1 span { color:#0A9F98 !important; }
+.nursing-hero-copy > p { max-width:30rem; font-size:clamp(1rem,1.4vw,1.18rem); line-height:1.7; }
+.nursing-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.65rem; margin-top:1.5rem;
+  padding:.88rem 1.35rem; border-radius:999px; background:linear-gradient(135deg,#0AA79E,#07877F);
+  color:#fff !important; font-size:.9rem; font-weight:750; box-shadow:0 10px 24px rgba(8,153,145,.2);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.nursing-button:hover { transform:translateY(-2px); box-shadow:0 14px 28px rgba(8,153,145,.25); }
+.nursing-hero-note { display:flex; align-items:center; gap:.55rem; margin-top:1.2rem; color:#527985; font-size:.8rem; }
+.nursing-hero-note span { width:8px; height:8px; border-radius:50%; background:#0AA79E; box-shadow:0 0 0 5px rgba(10,167,158,.12); }
+.nursing-hero-visual { position:relative; min-height:390px; display:flex; align-items:flex-end; justify-content:center; }
+.nursing-hero-visual img {
+  position:relative; z-index:1; width:min(100%,490px); height:430px; object-fit:cover; object-position:center 35%;
+  border-radius:48% 48% 2rem 2rem; box-shadow:0 28px 70px rgba(10,95,99,.17);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%);
+}
+.nursing-image-glow { position:absolute; width:85%; height:85%; right:2%; bottom:0; border-radius:50%; background:linear-gradient(140deg,#BDF4EC,#6DDCD1); }
+.nursing-image-badge {
+  position:absolute; z-index:2; left:0; bottom:2.4rem; display:flex; align-items:center; gap:.7rem;
+  padding:.8rem 1rem; border:1px solid rgba(255,255,255,.8); border-radius:1rem;
+  background:rgba(255,255,255,.88); color:#07877F; box-shadow:0 12px 30px rgba(10,95,99,.12);
+  font-size:.76rem; line-height:1.3; backdrop-filter:blur(12px);
+}
+.nursing-image-badge strong { color:#092B50 !important; }
+.nursing-section { max-width:80rem; margin:0 auto; padding:4.3rem clamp(1.25rem,4vw,3rem); }
+.nursing-section-heading { max-width:46rem; margin:0 auto 2rem; text-align:center; }
+.nursing-section-heading > span { color:#078F88; font-size:.7rem; font-weight:850; letter-spacing:.16em; }
+.nursing-section-heading h2 { margin:.55rem 0 .65rem; font-size:clamp(1.7rem,3vw,2.5rem); font-weight:850; letter-spacing:-.04em; }
+.nursing-section-heading p { margin:0 auto; max-width:38rem; font-size:.96rem; line-height:1.65; }
+.nursing-solution-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+.nursing-solution-card,.nursing-reason-card,.nursing-audience-card {
+  border:1px solid rgba(255,255,255,.92); border-radius:1.35rem; background:rgba(255,255,255,.74);
+  box-shadow:0 12px 34px rgba(18,105,111,.07); backdrop-filter:blur(12px);
+}
+.nursing-solution-card { min-height:225px; padding:1.35rem 1.2rem; text-align:center; }
+.nursing-icon {
+  display:inline-flex; align-items:center; justify-content:center; width:3.35rem; height:3.35rem;
+  border-radius:1.15rem; color:#07978F; background:linear-gradient(145deg,#DDF9F4,#C4F1EA);
+}
+.nursing-solution-card h3,.nursing-reason-card h3 { margin:.9rem 0 .45rem; font-size:1rem; font-weight:800; }
+.nursing-solution-card p,.nursing-reason-card p { font-size:.82rem; line-height:1.55; }
+.nursing-status { display:inline-flex; margin-top:.65rem; }
+.nursing-why { max-width:none; background:linear-gradient(180deg,rgba(216,249,243,.45),rgba(239,253,250,.2)); }
+.nursing-why > * { max-width:74rem; margin-left:auto; margin-right:auto; }
+.nursing-reason-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+.nursing-reason-card { padding:1.4rem 1rem; text-align:center; }
+.nursing-community {
+  position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:1fr 1.1fr;
+  align-items:center; gap:2rem; max-width:74rem; min-height:285px; margin:4rem auto;
+  padding:2.7rem clamp(1.5rem,4vw,3.5rem); border-radius:2rem;
+  background:linear-gradient(115deg,#E6FBF7 0%,#C9F2EB 55%,#A6E9DF 100%);
+  box-shadow:0 20px 50px rgba(13,148,136,.1);
+}
+.nursing-community-copy { position:relative; z-index:2; }
+.nursing-community h2 { margin:.65rem 0; font-size:clamp(1.8rem,3vw,2.5rem); font-weight:850; letter-spacing:-.04em; }
+.nursing-community-copy p { max-width:27rem; line-height:1.65; }
+.nursing-button-light { background:#0A9F98; }
+.nursing-pulse-art { position:relative; height:190px; }
+.nursing-pulse-orb { position:absolute; inset:-5rem -4rem -5rem 2rem; border-radius:50%; background:radial-gradient(circle,rgba(10,159,152,.28),rgba(10,159,152,.02) 65%); }
+.nursing-pulse-art svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.nursing-pulse-art path { fill:none; stroke:#078F88; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 5px rgba(7,143,136,.28)); }
+.pulse-plus { position:absolute; color:#0A9F98; font-size:2rem; font-weight:300; }
+.pulse-plus-one { left:22%; top:0; }.pulse-plus-two { left:43%; bottom:0; }
+.nursing-notice {
+  display:flex; align-items:flex-start; gap:1rem; max-width:74rem; margin:0 auto 1rem;
+  padding:1.2rem 1.35rem; border:1px solid rgba(13,148,136,.2); border-radius:1.2rem;
+  background:rgba(255,255,255,.72);
+}
+.nursing-notice-icon { display:flex; flex:0 0 2.6rem; width:2.6rem; height:2.6rem; align-items:center; justify-content:center; border-radius:.85rem; color:#07877F; background:#DDF8F2; }
+.nursing-notice h3 { margin:0 0 .35rem; font-size:.95rem; font-weight:850; }
+.nursing-notice p { margin:0; font-size:.82rem; line-height:1.65; }
+.nursing-audience-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.nursing-audience-card { padding:1.5rem; }
+.nursing-audience-card h3 { font-size:1.1rem; font-weight:850; }
+.nursing-audience-card p { margin:.65rem 0 1rem; font-size:.87rem; line-height:1.6; }
+.nursing-audience-card ul { display:grid; gap:.55rem; padding-top:1rem; border-top:1px solid var(--nursing-line); }
+.nursing-audience-card li { display:flex; align-items:flex-start; gap:.55rem; font-size:.8rem; }
+.nursing-audience-card li svg { flex:0 0 auto; color:#0A9F98; margin-top:1px; }
+.nursing-faq { max-width:58rem; }
+.nursing-final-cta { display:flex; flex-direction:column; align-items:center; text-align:center; padding:3.5rem 1.25rem 4.5rem; }
+.nursing-final-cta > svg { color:#0A9F98; }
+.nursing-final-cta h2 { margin:.8rem 0 .4rem; font-size:clamp(1.7rem,3vw,2.3rem); font-weight:850; }
+.nursing-final-cta p { max-width:38rem; line-height:1.65; }
+@media (max-width:900px) {
+  .nursing-hero { grid-template-columns:1fr .85fr; min-height:440px; }
+  .nursing-hero-visual { min-height:330px; }
+  .nursing-hero-visual img { height:360px; }
+  .nursing-solution-grid,.nursing-reason-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:640px) {
+  .nursing-hero { grid-template-columns:1fr; gap:1.2rem; padding-top:2.2rem; text-align:left; }
+  .nursing-hero h1 { max-width:12ch; font-size:2.65rem; }
+  .nursing-hero-visual { min-height:270px; margin-top:.5rem; }
+  .nursing-hero-visual img { width:88%; height:310px; }
+  .nursing-image-badge { left:2%; bottom:1.4rem; }
+  .nursing-section { padding-top:3.2rem; padding-bottom:3.2rem; }
+  .nursing-solution-grid,.nursing-reason-grid,.nursing-audience-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; }
+  .nursing-solution-card { min-height:205px; padding:1rem .7rem; }
+  .nursing-solution-card h3,.nursing-reason-card h3 { font-size:.88rem; }
+  .nursing-solution-card p,.nursing-reason-card p { font-size:.75rem; }
+  .nursing-reason-card { padding:1rem .7rem; }
+  .nursing-community { grid-template-columns:1fr; margin:2.5rem 1rem; padding:2rem 1.35rem 1rem; border-radius:1.5rem; }
+  .nursing-pulse-art { height:125px; }
+  .nursing-notice { margin:0 1rem 1rem; padding:1rem; }
+  .nursing-audience-card { padding:1rem; }
+  .nursing-audience-card h3 { font-size:.95rem; }
+  .nursing-audience-card p,.nursing-audience-card li { font-size:.75rem; }
+}
+@media (max-width:390px) {
+  .nursing-solution-grid,.nursing-reason-grid,.nursing-audience-grid { grid-template-columns:1fr; }
+  .nursing-hero h1 { font-size:2.35rem; }
+}
+
+.nursing-brand-lockup { margin-bottom:1.35rem; }
+.nursing-brand-lockup img { display:block; width:auto; height:62px; max-width:220px; object-fit:contain; }
+.nursing-brand-lockup .logo-trademark::after { color:#07877F; text-shadow:none; }
+@media (max-width:640px) { .nursing-brand-lockup img { height:52px; } }
+
+
+/* HOMEPAGE SPACER REMOVAL — final authoritative hero sizing.
+   The earlier 760px min-height rule was leaving a tall empty opening canvas.
+   Keep the hero content-led at every breakpoint. */
+.lumea-home {
+  padding-top: 0 !important;
+}
+.lumea-home .homepage-hero-visible {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+  display: flex !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding-top: 1rem !important;
+  padding-bottom: 1.25rem !important;
+  align-items: center !important;
+}
+.lumea-home .homepage-hero-content {
+  display: grid !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  align-items: center !important;
+  margin: 0 auto !important;
+}
+@media (max-width: 1023px) {
+  .lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+    min-height: 0 !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+}
+@media (max-width: 640px) {
+  .lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+    padding-top: .75rem !important;
+    padding-bottom: 1rem !important;
+  }
+}
+
+
+/* HOMEPAGE HERO — force the real content to start directly below the navbar.
+   The orbit graphic must not vertically centre the headline inside a tall row. */
+.lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+  min-height: unset !important;
+  height: auto !important;
+  display: block !important;
+  padding: 2.25rem 1rem 2rem !important;
+  margin: 0 auto !important;
+}
+.lumea-home .homepage-hero-content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important;
+  align-items: start !important;
+  align-content: start !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+.lumea-home .homepage-hero-content > div:first-child {
+  align-self: start !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+.lumea-home .homepage-hero-content > div:last-child {
+  align-self: start !important;
+  margin-top: 0 !important;
+}
+.lumea-home .lumea-orbit-stage {
+  margin-top: 0 !important;
+}
+@media (max-width: 1023px) {
+  .lumea-home .homepage-hero-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2rem !important;
+  }
+  .lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+    padding: 1.5rem 1.25rem 2rem !important;
+  }
+}
+
+
+/* User-requested brand colour and contrast refinements. */
+/* Homepage: force a content-led hero and top-align both columns. */
+.lumea-home .homepage-hero-visible,
+.lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+  min-height:0 !important;
+  height:auto !important;
+}
+.lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+  align-items:flex-start !important;
+  justify-content:flex-start !important;
+  padding-top:1rem !important;
+}
+.lumea-home .homepage-hero-content {
+  min-height:0 !important;
+  height:auto !important;
+  align-items:start !important;
+  align-content:start !important;
+  transform:none !important;
+  margin-top:0 !important;
+}
+.lumea-home .homepage-hero-content > * { align-self:start !important; }
+.brand-wordmark { display:inline-flex; align-items:baseline; gap:0; white-space:nowrap; font-weight:850; letter-spacing:-.035em; }
+.brand-wordmark > span:first-child { color:#38BDF8 !important; }
+.brand-wordmark sup { margin-left:2px; color:#F8FAFC; font-size:.55em; }
+.brand-wordmark-card { margin:.35rem 0 .7rem; font-size:1.7rem; line-height:1.12; }
+.lumea-home .key-capability-list,
+.lumea-home .key-capability-list span,
+.lumea-home .key-solutions-list,
+.lumea-home .key-solutions-list span {
+  color:#EAF4FF !important;
+  opacity:1 !important;
+}
+.lumea-home .key-capability-list li,
+.lumea-home .key-solutions-list li { color:#EAF4FF !important; font-weight:600 !important; }
+
+/* LumeaCyber: more recognisably cyber, with midnight blue, electric cyan,
+   violet and controlled green highlights rather than monochrome pink. */
+.brand-theme--cyber {
+  color:#EAF4FF !important;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(0,174,239,.24),transparent 36%),
+    radial-gradient(ellipse at 88% 18%,rgba(168,85,247,.26),transparent 34%),
+    radial-gradient(ellipse at 48% 92%,rgba(34,197,94,.10),transparent 42%),
+    linear-gradient(145deg,#06152B 0%,#0A1E3D 48%,#080F24 100%) !important;
+}
+.brand-theme--cyber :is(h1,h2,h3,h4,strong) { color:#F4FAFF !important; }
+.brand-theme--cyber :is(p,li,small,label) { color:#D5E7F8 !important; }
+.brand-theme--cyber [class*="bg-charcoal"], .brand-theme--cyber [class*="bg-jet"] {
+  background:rgba(7,28,54,.84) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--cyber [class*="border-graphite"] { border-color:rgba(56,189,248,.28) !important; }
+.brand-theme--cyber [class*="text-cerulean"] { color:#55D7FF !important; }
+.brand-theme--cyber [class*="text-\\[\\#B026FF\\]"] { color:#C4A1FF !important; }
+
+/* LumeaNursing: deepen the aqua palette while keeping it warm and clinical. */
+.nursing-page {
+  color:#E7FFFC !important;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(45,212,191,.23),transparent 36%),
+    radial-gradient(ellipse at 8% 70%,rgba(20,184,166,.17),transparent 40%),
+    linear-gradient(145deg,#073B46 0%,#07545A 52%,#082F43 100%) !important;
+}
+.nursing-page :is(h1,h2,h3,h4,strong) { color:#F2FFFD !important; }
+.nursing-page :is(p,li) { color:#D5F4EF !important; }
+.nursing-page .nursing-hero h1 span { color:#6EE7D8 !important; }
+.nursing-page .nursing-kicker { color:#83F0E1 !important; }
+.nursing-page .nursing-solution-card,
+.nursing-page .nursing-reason-card,
+.nursing-page .nursing-audience-card,
+.nursing-page .nursing-notice {
+  background:rgba(5,38,49,.72) !important;
+  border-color:rgba(110,231,216,.22) !important;
+  box-shadow:0 16px 38px rgba(0,0,0,.18);
+}
+.nursing-page .nursing-community {
+  background:linear-gradient(115deg,#0B5960,#087D78 58%,#0D655F) !important;
+  border:1px solid rgba(110,231,216,.24);
+}
+.nursing-page .nursing-icon { background:rgba(110,231,216,.14) !important; color:#79F0DF !important; }
+.nursing-page .nursing-image-badge { background:rgba(4,35,46,.9) !important; border-color:rgba(110,231,216,.28); }
+.nursing-page .nursing-image-badge strong { color:#9BF4E8 !important; }
+.nursing-page .nursing-brand-lockup img { filter:drop-shadow(0 3px 14px rgba(0,0,0,.24)); }
+.nursing-page .nursing-notice-icon { background:rgba(110,231,216,.14); color:#8AF2E5; }
+.nursing-page .nursing-section-heading > span { color:#80EBDD !important; }
+.nursing-page .nursing-button { background:linear-gradient(135deg,#16C7B4,#0B988F); color:#042A35 !important; }
+
+/* LumeaSkill: move from pale white to a richer midnight/royal-blue learning identity. */
+.brand-theme--skill {
+  color:#EAF3FF !important;
+  background:
+    radial-gradient(ellipse at 86% 10%,rgba(59,130,246,.28),transparent 36%),
+    radial-gradient(ellipse at 10% 76%,rgba(14,165,233,.18),transparent 42%),
+    linear-gradient(145deg,#071B3B 0%,#0B2E62 54%,#081A37 100%) !important;
+}
+.brand-theme--skill :is(h1,h2,h3,h4,strong) { color:#F3F8FF !important; }
+.brand-theme--skill :is(p,li,small,label) { color:#D8E7FA !important; }
+.brand-theme--skill [class*="bg-charcoal"], .brand-theme--skill [class*="bg-jet"] {
+  background:rgba(5,24,54,.78) !important;
+  backdrop-filter:blur(14px);
+}
+.brand-theme--skill [class*="border-graphite"] { border-color:rgba(96,165,250,.28) !important; }
+.brand-theme--skill [class*="text-\\[\\#2563EB\\]"] { color:#83B8FF !important; }
+.brand-theme--skill [class*="text-white"], .brand-theme--skill [class*="text-silver"], .brand-theme--skill [class*="text-slate-300"] { color:#EAF3FF !important; }
+
+/* Dark surfaces for the About, Insights, Who We Help and solution detail routes. */
+.about-page, .insights-page, .industries-page, .solution-detail-page {
+  background:#080F1B !important;
+  color:#E5EEF8 !important;
+}
+.about-page :is(h1,h2,h3,h4), .insights-page :is(h1,h2,h3,h4),
+.industries-page :is(h1,h2,h3,h4), .solution-detail-page :is(h1,h2,h3,h4) { color:#F7FAFF !important; }
+.about-page :is(p,li), .insights-page :is(p,li), .industries-page :is(p,li), .solution-detail-page :is(p,li) { color:#D4E0EE !important; }
+
+/* Leadership: clean card/photo framing; keep names and designations crisp. */
+.lumea-leadership-page article { border-color:rgba(148,163,184,.18) !important; }
+.lumea-leadership-page article h2 { color:#FFFFFF !important; text-shadow:none !important; -webkit-text-stroke:0 !important; }
+.lumea-leadership-page article p { color:#D8E4F0 !important; text-shadow:none !important; -webkit-text-stroke:0 !important; }
+
+
+/* Brand photography galleries for Cyber, Nursing and Skill pages. */
+.brand-image-gallery {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1rem;
+  width:min(100% - 2rem,72rem);
+  margin:0 auto 3rem;
+}
+.brand-image-gallery figure {
+  position:relative;
+  min-height:190px;
+  overflow:hidden;
+  border:1px solid rgba(148,163,184,.24);
+  border-radius:1.25rem;
+  background:#07182C;
+  box-shadow:0 16px 38px rgba(0,0,0,.18);
+}
+.brand-image-gallery img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  transition:transform .5s ease;
+}
+.brand-image-gallery figure:hover img { transform:scale(1.045); }
+.brand-image-gallery figure::after {
+  content:""; position:absolute; inset:35% 0 0;
+  background:linear-gradient(transparent,rgba(2,12,27,.86));
+}
+.brand-image-gallery figcaption {
+  position:absolute; z-index:1; left:1rem; bottom:1rem;
+  color:#FFFFFF; font-size:.85rem; font-weight:750; letter-spacing:.02em;
+  text-shadow:0 2px 8px rgba(0,0,0,.65);
+}
+.nursing-brand-lockup { display:flex; align-items:center; margin:0 0 1.15rem; min-height:58px; }
+.nursing-brand-lockup img { display:block; width:auto; height:58px; max-width:min(240px,70vw); object-fit:contain; }
+.nursing-brand-lockup .logo-trademark::after { color:#86F3E5; text-shadow:none; }
+@media(max-width:700px) {
+ .brand-image-gallery { grid-template-columns:1fr; gap:.75rem; }
+ .brand-image-gallery figure { min-height:170px; }
+}
+
+
+/* Homepage photo ribbon: four relatable visuals directly beneath the hero. */
+.homepage-image-ribbon {
+  width:min(100% - 2rem,80rem);
+  margin:1rem auto 3.5rem;
+  padding:1.5rem;
+  border:1px solid rgba(96,165,250,.22);
+  border-radius:1.75rem;
+  background:linear-gradient(135deg,rgba(8,35,70,.88),rgba(8,26,53,.82));
+  box-shadow:0 20px 55px rgba(0,10,30,.2),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.homepage-image-ribbon-heading { margin:0 0 1.15rem; text-align:center; }
+.homepage-image-ribbon-heading span { color:#55D7FF; font-size:.68rem; font-weight:800; letter-spacing:.16em; }
+.homepage-image-ribbon-heading h2 { margin:.45rem 0 0; color:#F4FAFF; font-size:clamp(1.15rem,2vw,1.55rem); font-weight:800; }
+.homepage-image-ribbon-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.8rem; }
+.homepage-image-ribbon-grid figure {
+  position:relative; min-height:155px; overflow:hidden; border-radius:1rem;
+  border:1px solid rgba(125,211,252,.2); background:#07182C;
+}
+.homepage-image-ribbon-grid img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.homepage-image-ribbon-grid figure:hover img { transform:scale(1.05); }
+.homepage-image-ribbon-grid figure::after { content:""; position:absolute; inset:35% 0 0; background:linear-gradient(transparent,rgba(2,12,27,.88)); }
+.homepage-image-ribbon-grid figcaption { position:absolute; z-index:1; left:.85rem; right:.6rem; bottom:.8rem; color:#fff; font-size:.78rem; font-weight:750; text-shadow:0 2px 8px rgba(0,0,0,.65); }
+@media(max-width:760px) {
+ .homepage-image-ribbon { padding:1rem; margin-bottom:2.5rem; }
+ .homepage-image-ribbon-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .homepage-image-ribbon-grid figure { min-height:130px; }
 }

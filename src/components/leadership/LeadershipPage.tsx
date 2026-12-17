@@ -15,8 +15,8 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
   const accentHover = accent === 'blue' ? 'hover:bg-[#0B2A59]/90' : 'hover:bg-[#0B2D5C]/90';
 
   return (
-    <div className="relative isolate min-h-screen w-full overflow-hidden bg-[linear-gradient(145deg,#03142F_0%,#062B59_52%,#041838_100%)] text-[#E2F0FF]">
-      <div className={`pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full blur-[120px] ${accent === 'blue' ? 'bg-cerulean/15' : 'bg-teal-400/15'}`} />
+    <div className="lumea-leadership-page relative isolate overflow-hidden bg-jet text-silver">
+      <div className={`pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full blur-[120px] ${accent === 'blue' ? 'bg-cerulean/10' : 'bg-rose/10'}`} />
       <div className="relative mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 md:py-28">
         <header className="mb-12 max-w-4xl space-y-4 md:mb-16">
           <p className={`text-xs font-semibold uppercase tracking-[0.22em] ${accentText}`}>{eyebrow}</p>
@@ -30,7 +30,7 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
               key={profile.id}
               className={`group flex h-full flex-col rounded-2xl bg-[#072147]/90 p-5 shadow-[0_18px_45px_rgba(0,10,30,0.34)] transition-all duration-300 ${accentHover} ${index === 4 ? 'lg:col-start-2 lg:col-span-2 lg:w-1/2 lg:justify-self-center' : ''}`}
             >
-              <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-xl bg-[#0B2D4A]">
+              <div className={`relative mb-5 aspect-[4/3] overflow-hidden rounded-xl border border-transparent bg-[#102d35] ${accentRing}`}>
                 {profile.photo ? (
                   <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
                 ) : (
