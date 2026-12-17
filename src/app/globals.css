@@ -2209,3 +2209,24 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 }
 .brand-theme--skill a:not([class*="bg-"]),
 .brand-theme--skill button:not([class*="bg-"]) { color:#07577D; }
+
+
+/* LumeaSkill: shift the overall canvas further toward ocean blue, reducing the white feel. */
+.brand-theme--skill {
+  background:
+    radial-gradient(ellipse at 86% 8%,rgba(83,202,229,.42),transparent 36%),
+    radial-gradient(ellipse at 8% 82%,rgba(12,94,145,.30),transparent 42%),
+    linear-gradient(145deg,#78B9D5 0%,#91C9DF 46%,#6EAFCE 100%) !important;
+}
+.brand-theme--skill [class*="bg-charcoal"],
+.brand-theme--skill [class*="bg-jet"] {
+  background:linear-gradient(145deg,rgba(9,73,113,.97),rgba(5,57,94,.98)) !important;
+}
+.brand-theme--skill :is(section,article) {
+  border-color:rgba(8,76,116,.22);
+}
+.brand-theme--skill :is(.bg-white,.bg-slate-50,.bg-gray-50) {
+  background:rgba(199,229,241,.82) !important;
+}
+.brand-theme--skill :is(h1,h2,h3,h4,h5,h6,strong,b) { color:#062B45 !important; }
+.brand-theme--skill :is(p,li,small,label,blockquote,figcaption) { color:#103F5B !important; }
