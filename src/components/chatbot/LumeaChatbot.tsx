@@ -310,16 +310,16 @@ export function LumeaChatbot() {
                     <button
                       type="button"
                       onClick={() => setLanguageOpen(!languageOpen)}
-                      className="flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 text-xs font-semibold text-slate-200 hover:bg-white/10"
+                      className="flex h-10 min-w-[82px] items-center justify-center gap-2 rounded-xl border border-[#43C5F5]/70 bg-[#0B2538] px-3 text-xs font-extrabold tracking-wide text-white shadow-[0_0_0_1px_rgba(67,197,245,.18)] hover:bg-[#123B55] hover:border-[#43C5F5]"
                       aria-label={t.language}
                       aria-expanded={languageOpen}
                     >
-                      <Globe2 className="h-3.5 w-3.5 text-[#43C5F5]" />
-                      {language.toUpperCase()}
+                      <Globe2 className="h-4 w-4 text-[#43C5F5]" />
+                      <span className="text-white">{language.toUpperCase()}</span>
                       <ChevronDown className="h-3 w-3" />
                     </button>
                     {languageOpen && (
-                      <div className="absolute right-0 top-11 z-20 w-36 overflow-hidden rounded-xl border border-white/10 bg-[#17212E] p-1 shadow-xl">
+                      <div className="absolute right-0 top-11 z-[100] w-40 overflow-hidden rounded-xl border border-[#43C5F5]/50 bg-[#102536] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.55)]">
                         {([{ id: 'en', label: 'English' }, { id: 'hi', label: 'हिन्दी' }, { id: 'ml', label: 'മലയാളം' }, { id: 'kn', label: 'ಕನ್ನಡ' }, { id: 'ta', label: 'தமிழ்' }, { id: 'te', label: 'తెలుగు' }] as const).map((item) => (
                           <button key={item.id} type="button" onClick={() => { setLanguage(item.id); setLanguageOpen(false); }} className={'block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-white/10 ' + (language === item.id ? 'bg-white/10 text-white' : 'text-slate-300')}>
                             {item.label}
