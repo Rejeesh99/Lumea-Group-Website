@@ -116,7 +116,7 @@ export default function HomePage() {
 
               <Link href="/brands/lumeacyber" className="absolute left-1/2 top-[1%] z-20 flex w-[158px] -translate-x-1/2 items-center gap-2.5 rounded-xl border border-cerulean/50 bg-charcoal/95 p-3 shadow-glass transition-transform hover:-translate-y-1 sm:w-[184px] lumea-orbit-node lumea-float">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-white/90 shadow-md"><img src="/logos/lumea-cyber-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
-                <span><strong className="brand-wordmark block text-xs sm:text-sm"><span>Lumea</span><span style={{ color: BRANDS.cyber.accentColor }}>Cyber</span></strong><small className="text-[10px] text-silver">Digital technology & AI</small></span>
+                <span><strong className="brand-wordmark block text-xs sm:text-sm"><span>Lumea</span><span style={{ color: "#34D399" }}>Cyber</span></strong><small className="text-[10px] text-silver">Digital technology & AI</small></span>
               </Link>
               <Link href="/brands/lumeanursing" className="absolute right-[-1%] top-1/2 z-20 flex w-[158px] -translate-y-1/2 items-center gap-2.5 rounded-xl border border-cyan-300/40 bg-charcoal/95 p-3 shadow-glass transition-transform hover:translate-x-1 sm:w-[184px] lumea-orbit-node lumea-float lumea-float-delay-1">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white border border-white/90 shadow-md"><img src="/logos/lumea-nursing-mark.png" alt="" className="h-7 w-7 object-contain" /></span>
@@ -136,7 +136,22 @@ export default function HomePage() {
       </section>
       </div>
 
-      {/* SECTION 3 — THE LUMEA GROUP */}
+
+
+      <section className="homepage-image-ribbon" aria-label="LUMEA areas of work">
+        <div className="homepage-image-ribbon-heading">
+          <span>TECHNOLOGY · LEARNING · CARE · OPPORTUNITY</span>
+          <h2>Ideas that make a difference in everyday life.</h2>
+        </div>
+        <div className="homepage-image-ribbon-grid">
+          <figure><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85" alt="Modern data centre infrastructure" /><figcaption>Secure digital foundations</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="Healthcare professional using digital technology" /><figcaption>Technology in healthcare</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85" alt="Students collaborating on learning" /><figcaption>Skills for the future</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=85" alt="University campus" /><figcaption>Global education pathways</figcaption></figure>
+        </div>
+      </section>
+
+            {/* SECTION 3 — THE LUMEA GROUP */}
       <ScrollReveal delay={0.035}>
       <section className="relative border-y border-graphite/60 bg-charcoal/45 py-20 md:py-24">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14">
@@ -229,7 +244,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="py-2 mb-2">
-                  <div className="brand-wordmark brand-wordmark-card"><span>Lumea</span><span style={{ color: brand.accentColor }}>{brand.name.replace(/^Lumea/, "")}</span><sup>™</sup></div>
+                  <div className="brand-wordmark brand-wordmark-card"><span>Lumea</span><span style={{ color: brand.id === "cyber" ? "#34D399" : brand.accentColor }}>{brand.name.replace(/^Lumea/, "")}</span><sup>™</sup></div>
                 </div>
                 <p className="text-sm text-slate-300 leading-relaxed mb-6">
                   {brand.headline}
