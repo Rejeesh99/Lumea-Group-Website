@@ -1829,8 +1829,8 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 /* LumeaNursing: balanced hero photography and compact editorial image gallery. */
 .nursing-hero-visual { min-height:340px; }
 .nursing-hero-visual img {
-  width:min(100%,390px);
-  height:360px;
+  width:min(100%,440px);
+  height:400px;
   border-radius:42% 42% 1.6rem 1.6rem;
   box-shadow:0 20px 48px rgba(10,95,99,.14);
 }
@@ -1874,7 +1874,7 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 }
 @media (max-width:640px) {
   .nursing-hero-visual { min-height:290px; }
-  .nursing-hero-visual img { width:min(100%,310px); height:300px; }
+  .nursing-hero-visual img { width:min(100%,330px); height:315px; }
   .nursing-image-gallery { width:calc(100% - 2rem); gap:.75rem; margin:1rem auto 2.5rem; }
   .nursing-image-gallery figure { height:155px; border-radius:.9rem; }
   .nursing-image-gallery figcaption { padding:1.5rem .7rem .65rem; font-size:.76rem; }
