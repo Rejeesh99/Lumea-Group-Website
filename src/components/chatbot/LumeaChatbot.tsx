@@ -197,8 +197,20 @@ export function LumeaChatbot() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [robotMood, setRobotMood] = useState<RobotMood>('idle');
   const messageEndRef = useRef<HTMLDivElement>(null);
+  const languageMenuRef = useRef<HTMLDivElement>(null);
   const t = copy[language];
   const currentAssistant = assistants.find((assistant) => assistant.id === assistantId) || assistants[0];
+
+  useEffect(() => {
+    if (!languageOpen) return;
+    const handleOutside = (event: MouseEvent) => {
+      if (languageMenuRef.current && !languageMenuRef.current.contains(event.target as Node)) {
+        setLanguageOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, [languageOpen]);
 
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -294,7 +306,7 @@ export function LumeaChatbot() {
             aria-label="LUMEA virtual assistant"
             className="flex h-[min(570px,calc(100dvh-112px))] w-full flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#0D151D] text-slate-100 shadow-[0_24px_80px_rgba(0,0,0,.48),0_0_38px_rgba(0,174,239,.10)] ring-1 ring-black/20"
           >
-            <header className="relative border-b border-white/[.08] bg-[radial-gradient(circle_at_top_right,rgba(45,212,191,.12),transparent_48%),#111B25] px-4 pb-3 pt-4">
+            <header className="relative z-40 overflow-visible border-b border-white/[.12] bg-[radial-gradient(circle_at_top_right,rgba(0,174,239,.18),transparent_52%),#0B1E36] px-4 pb-3 pt-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="min-w-0">
@@ -302,33 +314,50 @@ export function LumeaChatbot() {
                       <h2 className="truncate text-base font-extrabold tracking-wide text-white">{hasSelectedAssistant ? currentAssistant.name : 'LUMI'}</h2>
                       <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-300">{t.online}</span>
                     </div>
-                    <p className="mt-0.5 truncate text-xs text-slate-400">{hasSelectedAssistant ? currentAssistant.label : 'LUMEA Group Assistant'}</p>
+                    <p className="mt-0.5 truncate text-xs text-slate-300">{hasSelectedAssistant ? currentAssistant.label : 'LUMEA Group Assistant'}</p>
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-1">
-                  <div className="relative">
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <div className="relative z-50" ref={languageMenuRef}>
                     <button
                       type="button"
-                      onClick={() => setLanguageOpen(!languageOpen)}
-                      className="flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 text-xs font-semibold text-slate-200 hover:bg-white/10"
+                      onClick={() => setLanguageOpen((open) => !open)}
+                      className="flex h-9 items-center gap-1.5 rounded-xl border border-[#38BDF8]/50 bg-[#122B4A] px-3 text-xs font-bold text-white shadow-sm transition hover:border-[#38BDF8] hover:bg-[#193A63] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38BDF8]"
                       aria-label={t.language}
                       aria-expanded={languageOpen}
+                      aria-haspopup="listbox"
                     >
-                      <Globe2 className="h-3.5 w-3.5 text-[#43C5F5]" />
-                      {language.toUpperCase()}
-                      <ChevronDown className="h-3 w-3" />
+                      <Globe2 className="h-3.5 w-3.5 text-[#53CBFF]" />
+                      <span className="tracking-wide text-white">{language.toUpperCase()}</span>
+                      <ChevronDown className={`h-3.5 w-3.5 text-[#8DDCFF] transition-transform duration-150 ${languageOpen ? 'rotate-180' : ''}`} />
                     </button>
                     {languageOpen && (
-                      <div className="absolute right-0 top-11 z-20 w-36 overflow-hidden rounded-xl border border-white/10 bg-[#17212E] p-1 shadow-xl">
+                      <div
+                        role="listbox"
+                        aria-label={t.language}
+                        className="absolute right-0 top-11 z-[120] w-44 rounded-xl border border-[#38BDF8]/45 bg-[#081528] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
+                      >
                         {([{ id: 'en', label: 'English' }, { id: 'hi', label: 'हिन्दी' }, { id: 'ml', label: 'മലയാളം' }, { id: 'kn', label: 'ಕನ್ನಡ' }, { id: 'ta', label: 'தமிழ்' }, { id: 'te', label: 'తెలుగు' }] as const).map((item) => (
-                          <button key={item.id} type="button" onClick={() => { setLanguage(item.id); setLanguageOpen(false); }} className={'block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-white/10 ' + (language === item.id ? 'bg-white/10 text-white' : 'text-slate-300')}>
-                            {item.label}
+                          <button
+                            key={item.id}
+                            type="button"
+                            role="option"
+                            aria-selected={language === item.id}
+                            onClick={() => { setLanguage(item.id); setLanguageOpen(false); }}
+                            className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-semibold transition ${
+                              language === item.id
+                                ? 'bg-[#00AEEF]/25 text-white border border-[#38BDF8]/45'
+                                : 'text-slate-100 hover:bg-white/10 hover:text-white'
+                            }`}
+                          >
+                            <span>{item.label}</span>
+                            <span className="text-[10px] font-mono uppercase text-[#7DD3FC]">{item.id}</span>
                           </button>
                         ))}
                       </div>
                     )}
                   </div>
-                  <button type="button" onClick={() => { setIsOpen(false); setRobotMood('idle'); }} aria-label={t.close} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white">
+                  <button type="button" onClick={() => { setIsOpen(false); setLanguageOpen(false); setRobotMood('idle'); }} aria-label={t.close} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-[#122B4A] text-slate-100 hover:bg-[#193A63] hover:text-white">
                     <X className="h-3.5 w-3.5" />
                   </button>
                 </div>
