@@ -1542,3 +1542,45 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
     padding-bottom: 1rem !important;
   }
 }
+
+
+/* HOMEPAGE HERO — force the real content to start directly below the navbar.
+   The orbit graphic must not vertically centre the headline inside a tall row. */
+.lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+  min-height: unset !important;
+  height: auto !important;
+  display: block !important;
+  padding: 2.25rem 1rem 2rem !important;
+  margin: 0 auto !important;
+}
+.lumea-home .homepage-hero-content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important;
+  align-items: start !important;
+  align-content: start !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+.lumea-home .homepage-hero-content > div:first-child {
+  align-self: start !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+.lumea-home .homepage-hero-content > div:last-child {
+  align-self: start !important;
+  margin-top: 0 !important;
+}
+.lumea-home .lumea-orbit-stage {
+  margin-top: 0 !important;
+}
+@media (max-width: 1023px) {
+  .lumea-home .homepage-hero-content {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2rem !important;
+  }
+  .lumea-home .homepage-hero-visible > section.lumea-hero-scene {
+    padding: 1.5rem 1.25rem 2rem !important;
+  }
+}
