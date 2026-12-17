@@ -134,18 +134,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="homepage-image-ribbon" aria-label="LUMEA areas of work">
-        <div className="homepage-image-ribbon-heading">
-          <span>TECHNOLOGY · LEARNING · CARE · OPPORTUNITY</span>
-          <h2>Ideas that make a difference in everyday life.</h2>
-        </div>
-        <div className="homepage-image-ribbon-grid">
-          <figure><img src="/images/home-cyber-infra.jpg" alt="Modern cybersecurity and digital infrastructure" /><figcaption>Secure digital foundations</figcaption></figure>
-          <figure><img src="/images/home-nursing-digital.jpg" alt="Healthcare professional using digital technology" /><figcaption>Technology in healthcare</figcaption></figure>
-          <figure><img src="/images/home-skill-study.jpg" alt="Learner building digital and professional skills" /><figcaption>Skills for the future</figcaption></figure>
-          <figure><img src="/images/go-campus-hero.jpg" alt="University campus and global education opportunities" /><figcaption>Global education pathways</figcaption></figure>
-        </div>
-      </section>
+
 
             {/* SECTION 3 — THE LUMEA GROUP */}
       <ScrollReveal delay={0.035}>
