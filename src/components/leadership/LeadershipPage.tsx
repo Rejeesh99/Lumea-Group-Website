@@ -13,6 +13,9 @@ interface LeadershipPageProps {
 export function LeadershipPage({ title, eyebrow, description, profiles, accent }: LeadershipPageProps) {
   const accentText = accent === 'blue' ? 'text-[#53CBFF]' : 'text-[#2DD4BF]';
   const accentHover = accent === 'blue' ? 'hover:bg-[#0B2A59]/90' : 'hover:bg-[#0B2D5C]/90';
+  const accentRing = accent === 'blue'
+    ? 'border-[#53CBFF]/40 ring-1 ring-[#53CBFF]/20'
+    : 'border-[#2DD4BF]/40 ring-1 ring-[#2DD4BF]/20';
 
   return (
     <div className="lumea-leadership-page relative isolate overflow-hidden bg-jet text-silver">
