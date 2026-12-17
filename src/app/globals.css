@@ -2351,3 +2351,26 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .brand-theme--go a[class*="bg-\[\#38BDF8\]"]:hover { background:#064F7C !important; }
 .brand-theme--go :is(.text-\[\#38BDF8\],.text-\[\#0EA5E9\]) { color:#075F91 !important; }
 .brand-theme--go .logo-trademark img { filter:drop-shadow(0 0 18px rgba(5,83,133,.24)); }
+
+
+/* LumeaSkill logo-aligned blue refinement and sharper wordmark rendering. */
+.brand-theme--skill {
+  background:
+    radial-gradient(ellipse at 38% 38%,rgba(24,137,194,.46),transparent 42%),
+    radial-gradient(ellipse at 88% 10%,rgba(83,202,229,.34),transparent 36%),
+    radial-gradient(ellipse at 8% 82%,rgba(12,94,145,.36),transparent 42%),
+    linear-gradient(125deg,#559FC5 0%,#78B9D5 42%,#91C9DF 72%,#6EAFCE 100%) !important;
+}
+.brand-theme--skill .logo-trademark img {
+  filter:none !important;
+  -webkit-filter:none !important;
+  opacity:1 !important;
+  image-rendering:auto;
+  transform:none !important;
+  backface-visibility:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.brand-theme--skill .logo-trademark {
+  filter:none !important;
+  -webkit-filter:none !important;
+}
