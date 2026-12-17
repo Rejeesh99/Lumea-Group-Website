@@ -42,11 +42,7 @@ export default function LumeaCyberPage() {
 
 
 
-      <section className="brand-image-gallery" aria-label="Cybersecurity environments">
-        <figure><img src="/images/cyber-ai-architecture.jpg" alt="Digital cybersecurity network visualisation" /><figcaption>Digital threat intelligence</figcaption></figure>
-        <figure><img src="/images/home-cyber-infra.jpg" alt="Computer circuit board and digital hardware" /><figcaption>Secure technology systems</figcaption></figure>
-        <figure><img src="/images/lumeacyber-hero.webp" alt="Enterprise data centre servers" /><figcaption>Resilient infrastructure</figcaption></figure>
-      </section>
+
 
       <section className="border-y border-graphite/60 bg-charcoal/45 px-4 py-16 sm:px-6">
         <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-12">
