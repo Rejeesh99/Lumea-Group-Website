@@ -15,6 +15,7 @@ interface LeadershipPageProps {
 
 function DirectorCard({ profile, index, accent }: { profile: LeadershipProfile; index: number; accent: 'blue' | 'rose' }) {
   const [expanded, setExpanded] = useState(false);
+  const [photoFailed, setPhotoFailed] = useState(false);
   const accentText = accent === 'blue' ? 'text-[#65D4FF]' : 'text-[#5EEAD4]';
 
   return (
@@ -25,11 +26,12 @@ function DirectorCard({ profile, index, accent }: { profile: LeadershipProfile; 
       <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#38BDF8]/10 blur-3xl transition-all duration-500 group-hover:bg-[#38BDF8]/20" />
       <div className="relative flex flex-1 flex-col">
         <div className="relative mb-5 h-56 w-full overflow-hidden rounded-xl border border-[#65D4FF]/20 bg-[#06172E] sm:h-64">
-          {profile.photo ? (
+          {profile.photo && !photoFailed ? (
             <img
               src={profile.photo}
               alt={profile.name}
               loading="lazy"
+              onError={() => setPhotoFailed(true)}
               className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
             />
           ) : (
