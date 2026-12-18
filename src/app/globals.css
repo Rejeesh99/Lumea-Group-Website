@@ -2987,3 +2987,45 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .nursing-page .nursing-brand-lockup .logo-trademark::after { right:0 !important; }
 .brand-theme--skill .skill-wordmark sup,
 .brand-theme--go .go-wordmark sup { margin-left:-.025em !important; }
+
+
+/* LumeaCyber: slightly deeper lavender canvas with consistently dark typography. */
+.brand-theme.brand-theme--cyber {
+  background:
+    radial-gradient(ellipse at 84% 8%,rgba(219,91,173,.22),transparent 36%),
+    radial-gradient(ellipse at 12% 66%,rgba(153,119,222,.30),transparent 42%),
+    linear-gradient(145deg,#F1E5F4 0%,#E9DDF2 48%,#E1D8EF 100%) !important;
+  color:#30203F !important;
+}
+/* Override inherited white utility classes across all non-card page content. */
+.brand-theme.brand-theme--cyber :is(h1,h2,h3,h4,h5,h6,p,li,small,label,blockquote,figcaption,span,strong,b,em) {
+  color:#382747 !important;
+  text-shadow:none !important;
+}
+.brand-theme.brand-theme--cyber :is(.text-white,.text-slate-100,.text-slate-200,.text-slate-300,.text-gray-100,.text-gray-200) {
+  color:#382747 !important;
+}
+.brand-theme.brand-theme--cyber :is(a,button) {
+  color:#6B2384;
+}
+/* Dark cards remain the deliberate contrast points, with readable light copy. */
+.brand-theme.brand-theme--cyber [class*="bg-charcoal"],
+.brand-theme.brand-theme--cyber [class*="bg-jet"],
+.brand-theme.brand-theme--cyber article,
+.brand-theme.brand-theme--cyber .faq-accordion-item {
+  background:linear-gradient(145deg,#241333 0%,#10091D 100%) !important;
+}
+.brand-theme.brand-theme--cyber [class*="bg-charcoal"] :is(h1,h2,h3,h4,h5,h6,p,li,small,label,span,strong,b),
+.brand-theme.brand-theme--cyber [class*="bg-jet"] :is(h1,h2,h3,h4,h5,h6,p,li,small,label,span,strong,b),
+.brand-theme.brand-theme--cyber article :is(h1,h2,h3,h4,h5,h6,p,li,small,label,span,strong,b),
+.brand-theme.brand-theme--cyber .faq-accordion-item :is([data-faq-question],[data-faq-answer]),
+.brand-theme.brand-theme--cyber .faq-accordion-item :is([data-faq-question],[data-faq-answer]) * {
+  color:#F5EAFB !important;
+}
+/* Keep white lettering only on the dark/pink primary action buttons. */
+.brand-theme.brand-theme--cyber a[class*="bg-[#B026FF]"],
+.brand-theme.brand-theme--cyber a[class*="bg-[#D946EF]"],
+.brand-theme.brand-theme--cyber a[class*="bg-[#B026FF]"] *,
+.brand-theme.brand-theme--cyber a[class*="bg-[#D946EF]"] * {
+  color:#FFFFFF !important;
+}
