@@ -3130,3 +3130,28 @@ main.brand-theme.brand-theme--cyber section.cyber-faq-section .faq-accordion-ite
 main.brand-theme.brand-theme--cyber section.cyber-faq-section .faq-accordion-item * {
   color:#F5EAFB !important;
 }
+
+
+/* LumeaCyber service and process cards: enforce high-contrast white copy. */
+main.brand-theme.brand-theme--cyber section.cyber-service-section article {
+  background:linear-gradient(145deg,#241333 0%,#10091D 100%) !important;
+  border-color:rgba(245,234,251,.22) !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-service-section article h3,
+main.brand-theme.brand-theme--cyber section.cyber-service-section article p {
+  color:#FFFFFF !important;
+  opacity:1 !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-process-section article {
+  background:linear-gradient(145deg,#241333 0%,#10091D 100%) !important;
+  border-color:rgba(245,234,251,.22) !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-process-section article span,
+main.brand-theme.brand-theme--cyber section.cyber-process-section article h3,
+main.brand-theme.brand-theme--cyber section.cyber-process-section article p {
+  color:#FFFFFF !important;
+  opacity:1 !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-process-section article span {
+  color:#E7B7FF !important;
+}
