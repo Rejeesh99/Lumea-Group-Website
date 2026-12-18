@@ -2753,3 +2753,72 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .brand-theme--skill section[class*="bg-jet"] {
   background: transparent !important;
 }
+
+
+/* LumeaSkill contrast correction: dark text on the blue canvas, white only inside navy cards. */
+.brand-theme--skill :is(h1,h2,h3,h4,h5,h6,strong,b,p,li,small,label,blockquote,figcaption,span) {
+  color:#103B58 !important;
+}
+.brand-theme--skill [class*="bg-charcoal"],
+.brand-theme--skill [class*="bg-jet"],
+.brand-theme--skill .faq-accordion-item {
+  background:linear-gradient(145deg,#104F76 0%,#073B63 100%) !important;
+  border-color:rgba(8,65,100,.36) !important;
+}
+.brand-theme--skill [class*="bg-charcoal"] :is(h1,h2,h3,h4,h5,h6,strong,b,p,li,small,label,span),
+.brand-theme--skill [class*="bg-jet"] :is(h1,h2,h3,h4,h5,h6,strong,b,p,li,small,label,span),
+.brand-theme--skill .faq-accordion-item :is([data-faq-question],[data-faq-answer]),
+.brand-theme--skill .faq-accordion-item :is([data-faq-question],[data-faq-answer]) * {
+  color:#EAF6FF !important;
+}
+.brand-theme--skill .skill-wordmark__lumea { color:#111827 !important; }
+.brand-theme--skill .skill-wordmark__skill { color:#2563EB !important; }
+.brand-theme--skill .skill-wordmark sup { color:#111827 !important; }
+.brand-theme--skill a[class*="bg-[#2563EB]"],
+.brand-theme--skill a[class*="bg-\\[\\#2563EB\\]"],
+.brand-theme--skill a[class*="bg-[#2563EB]"] * { color:#FFFFFF !important; }
+
+/* LumeaGo: sky-blue to ice-blue page canvas with deep navy cards. */
+.brand-theme--go {
+  color:#103B58 !important;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(207,242,255,.52),transparent 36%),
+    radial-gradient(ellipse at 8% 78%,rgba(53,157,205,.26),transparent 42%),
+    linear-gradient(145deg,#66B3D5 0%,#8CCBE5 45%,#B8E3F3 100%) !important;
+}
+.brand-theme--go :is(h1,h2,h3,h4,h5,h6,strong,b,p,li,small,label,blockquote,figcaption,span) {
+  color:#103B58 !important;
+}
+.brand-theme--go [class*="bg-charcoal"],
+.brand-theme--go [class*="bg-jet"],
+.brand-theme--go .faq-accordion-item {
+  background:linear-gradient(145deg,#105A83 0%,#073D62 100%) !important;
+  border:1px solid rgba(5,55,89,.36) !important;
+  box-shadow:0 12px 30px rgba(5,54,88,.17) !important;
+  color:#F0F9FF !important;
+}
+.brand-theme--go [class*="bg-charcoal"] :is(h1,h2,h3,h4,h5,h6,strong,b,p,li,small,label,span),
+.brand-theme--go [class*="bg-jet"] :is(h1,h2,h3,h4,h5,h6,strong,b,p,li,small,label,span),
+.brand-theme--go .faq-accordion-item :is([data-faq-question],[data-faq-answer]),
+.brand-theme--go .faq-accordion-item :is([data-faq-question],[data-faq-answer]) * {
+  color:#EAF7FF !important;
+}
+.brand-theme--go [class*="border-graphite"] { border-color:rgba(5,65,102,.28) !important; }
+.brand-theme--go .go-wordmark {
+  display:inline-flex; align-items:center; gap:.06em; position:relative;
+  font-size:clamp(2.65rem,6vw,4.6rem); font-weight:850; letter-spacing:-.075em; line-height:1;
+}
+.brand-theme--go .go-wordmark__mark { width:.88em; height:.88em; object-fit:contain; margin-right:.12em; }
+.brand-theme--go .go-wordmark__lumea { color:#111827 !important; }
+.brand-theme--go .go-wordmark__go { color:#087FBF !important; }
+.brand-theme--go .go-wordmark sup {
+  align-self:flex-start; margin:-.08em 0 0 .12em; color:#111827 !important;
+  font-size:.23em; font-weight:800; letter-spacing:0;
+}
+.brand-theme--go a[class*="bg-[#38BDF8]"],
+.brand-theme--go a[class*="bg-\\[\\#38BDF8\\]"] {
+  background:linear-gradient(135deg,#087FBF,#05669F) !important;
+  color:#FFFFFF !important;
+}
+.brand-theme--go a[class*="bg-[#38BDF8]"] *,
+.brand-theme--go a[class*="bg-\\[\\#38BDF8\\]"] * { color:#FFFFFF !important; }
