@@ -82,7 +82,7 @@ export default function ContactPage() {
                 <Clock className="w-4 h-4 text-[#53CBFF]" />
                 <span>Operating Hours</span>
               </div>
-              <p>Monday – Saturday (except 2nd Saturday): 09:30 AM – 06:00 PM IST</p>
+              <p>Monday – Saturday: 09:30 AM – 06:00 PM IST</p>
               <p>Second Saturday and Sunday: Holiday</p>
             </div>
           </div>
