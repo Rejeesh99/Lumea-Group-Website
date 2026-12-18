@@ -2690,3 +2690,60 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 @media (max-width:640px) {
   .nursing-page .nursing-brand-lockup .logo-trademark img { height:52px; }
 }
+
+
+/* LumeaSkill light ocean-blue canvas with dark navy content cards. */
+.brand-theme--skill {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(125,211,252,.55), transparent 38%),
+    radial-gradient(ellipse at 8% 78%, rgba(186,230,253,.72), transparent 42%),
+    linear-gradient(145deg, #DDF4FF 0%, #B9E5F7 52%, #D6F0FC 100%) !important;
+  color: #10264F !important;
+}
+.brand-theme--skill [class*="bg-charcoal"],
+.brand-theme--skill [class*="bg-jet"] {
+  background: #073B63 !important;
+  backdrop-filter: none;
+}
+.brand-theme--skill [class*="border-graphite"] {
+  border-color: rgba(7,59,99,.32) !important;
+}
+.brand-theme--skill :is(h1,h2,h3,h4,strong) { color: #10264F !important; }
+.brand-theme--skill :is(p,li,small,label) { color: #29466E !important; }
+.brand-theme--skill [class*="bg-charcoal"] :is(h1,h2,h3,h4,strong),
+.brand-theme--skill [class*="bg-jet"] :is(h1,h2,h3,h4,strong),
+.brand-theme--skill [class*="bg-charcoal"] :is(p,li,small,label),
+.brand-theme--skill [class*="bg-jet"] :is(p,li,small,label) {
+  color: #EAF6FF !important;
+}
+.brand-theme--skill [class*="bg-charcoal"] [class*="text-"],
+.brand-theme--skill [class*="bg-jet"] [class*="text-"] {
+  color: #EAF6FF !important;
+}
+.brand-theme--skill .skill-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .06em;
+  position: relative;
+  color: #111827;
+  font-size: clamp(2.65rem, 6vw, 4.6rem);
+  font-weight: 850;
+  letter-spacing: -.075em;
+  line-height: 1;
+}
+.brand-theme--skill .skill-wordmark__mark {
+  width: .88em;
+  height: .88em;
+  object-fit: contain;
+  margin-right: .12em;
+}
+.brand-theme--skill .skill-wordmark__lumea { color: #111827; }
+.brand-theme--skill .skill-wordmark__skill { color: #2563EB; }
+.brand-theme--skill .skill-wordmark sup {
+  align-self: flex-start;
+  margin: -.08em 0 0 .12em;
+  color: #111827;
+  font-size: .23em;
+  font-weight: 800;
+  letter-spacing: 0;
+}
