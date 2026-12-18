@@ -8,9 +8,10 @@ interface LeadershipPageProps {
   description: string;
   profiles: LeadershipProfile[];
   accent: 'blue' | 'rose';
+  minimalProfiles?: boolean;
 }
 
-export function LeadershipPage({ title, eyebrow, description, profiles, accent }: LeadershipPageProps) {
+export function LeadershipPage({ title, eyebrow, description, profiles, accent, minimalProfiles = false }: LeadershipPageProps) {
   const accentText = accent === 'blue' ? 'text-[#53CBFF]' : 'text-[#2DD4BF]';
   const accentHover = accent === 'blue' ? 'hover:bg-[#0B2A59]/90' : 'hover:bg-[#0B2D5C]/90';
   const accentRing = accent === 'blue'
@@ -21,7 +22,7 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
     <div className="lumea-leadership-page relative isolate overflow-hidden bg-jet text-silver">
       <div className={`pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full blur-[120px] ${accent === 'blue' ? 'bg-cerulean/10' : 'bg-rose/10'}`} />
       <div className="relative mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 md:py-28">
-        <header className="mb-12 max-w-4xl space-y-4 md:mb-16">
+        <header className={`mb-12 max-w-4xl space-y-4 md:mb-16 ${minimalProfiles ? "hidden" : ""}`}>
           <p className={`text-xs font-semibold uppercase tracking-[0.22em] ${accentText}`}>{eyebrow}</p>
           <h1 className="font-display text-5xl font-extrabold tracking-tight text-white sm:text-6xl">{title}</h1>
           <p className="max-w-3xl text-base leading-relaxed text-[#D3E6FA] md:text-lg">{description}</p>
@@ -39,19 +40,19 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
                 ) : (
                   <div className="flex h-full flex-col items-center justify-center gap-3 text-[#9EC4E6]">
                     <UserRound className="h-10 w-10 opacity-85" aria-hidden="true" />
-                    <span className="text-sm font-medium">Add profile photo</span>
+                    {!minimalProfiles && <span className="text-sm font-medium">Add profile photo</span>}
                   </div>
                 )}
-                <span className="absolute bottom-3 left-3 rounded-full bg-[#03142F]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#D3E6FA]">
+                {!minimalProfiles && <span className="absolute bottom-3 left-3 rounded-full bg-[#03142F]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#D3E6FA]">
                   Profile {String(index + 1).padStart(2, '0')}
-                </span>
+                </span>}
               </div>
 
               <div className="flex flex-1 flex-col">
                 <h2 className="font-display text-xl font-bold text-white">{profile.name}</h2>
                 <p className={`mt-1 text-sm font-semibold ${accentText}`}>{profile.designation}</p>
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-[#D6E8FA]">{profile.biography}</p>
-                <div className="mt-5 flex items-center justify-between pt-4">
+                {!minimalProfiles && <div className="mt-5 flex items-center justify-between pt-4">
                   <span className="text-xs text-[#9CC0E2]">{accent === 'blue' ? 'Board of Directors' : 'Advisory Board'}</span>
                   {profile.linkedin ? (
                     <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`View ${profile.name} on LinkedIn`} className={`inline-flex items-center gap-1 text-xs font-semibold ${accentText} hover:text-white`}>
@@ -62,7 +63,7 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
                   ) : (
                     <span className={`text-xs font-semibold ${accentText}`}>LUMEA Group</span>
                   )}
-                </div>
+                </div>}
               </div>
             </article>
           ))}
