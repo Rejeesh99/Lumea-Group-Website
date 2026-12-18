@@ -35,7 +35,6 @@ export const DIRECTORS: LeadershipProfile[] = [
   {
     id: 'director-5',
     name: 'Rajeev Aalinkeel',
-    photo: '/images/director-rajeev.webp',
     designation: 'Chief Financial Officer & Chief Strategic Officer',
     biography: 'Rajeev Aalinkeel is the Chief Financial Officer and Chief Strategic Officer of SRB Elevates Private Limited, with nearly four decades of experience in family business, manufacturing, multinational operations and entrepreneurship. Born in Mangad, Kannur, he began his career in 1985 managing his family’s textile business and petrol pump. In 1995 he founded his own garments manufacturing and interlining fabric business in Kerala. From 2000 to 2020 he headed Procurement and Operations for a Dubai-based multinational dealing in garments, FMCG and packaging, negotiating supply agreements with partners across Asia, the Middle East and Europe. On returning to Kerala, he founded POLAR Drycleaning and Laundry in Ernakulam in 2023, where he serves as Managing Director. At SRB Elevates, he leads the company’s strategic growth planning and acts as its main liaison with Central and State Government bodies on schemes, incentives and policy programmes. He also draws on his international procurement experience to support the company’s global employer partnerships and placement network. His wide commercial network across Kerala and the UAE, and his hands-on experience of building businesses at every scale, make him a valued member of the leadership team.',
   },
