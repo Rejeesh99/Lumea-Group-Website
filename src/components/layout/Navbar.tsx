@@ -154,10 +154,10 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex flex-nowrap items-center gap-0 whitespace-nowrap">
             <Link
               href="/"
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                 pathname === '/' ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
@@ -178,7 +178,7 @@ export function Navbar() {
                 onClick={() => setBrandsOpen(true)}
                 aria-haspopup="true"
                 aria-expanded={brandsOpen}
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex items-center gap-1 px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                   pathname.startsWith('/brands') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
                 }`}
               >
@@ -243,7 +243,7 @@ export function Navbar() {
                 onClick={() => setSolutionsOpen(true)}
                 aria-haspopup="true"
                 aria-expanded={solutionsOpen}
-                className={`flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex items-center gap-1 px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                   pathname.startsWith('/solutions') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
                 }`}
               >
@@ -282,7 +282,7 @@ export function Navbar() {
 
             <Link
               href="/industries"
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                 pathname === '/industries' ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
@@ -291,7 +291,7 @@ export function Navbar() {
 
             <Link
               href="/services"
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                 pathname.startsWith('/services') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
@@ -299,7 +299,7 @@ export function Navbar() {
             </Link>
             <Link
               href="/about"
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                 pathname === '/about' ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
@@ -308,7 +308,7 @@ export function Navbar() {
             <Link
               href="/directors"
               aria-current={pathname.startsWith('/directors') ? 'page' : undefined}
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                 pathname.startsWith('/directors') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
@@ -317,7 +317,7 @@ export function Navbar() {
             <Link
               href="/advisors"
               aria-current={pathname.startsWith('/advisors') ? 'page' : undefined}
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                 pathname.startsWith('/advisors') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
@@ -326,7 +326,7 @@ export function Navbar() {
 
             <Link
               href="/insights"
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                 pathname === '/insights' ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
@@ -336,7 +336,7 @@ export function Navbar() {
             <Link
               href="/careers"
               aria-current={pathname.startsWith('/careers') ? 'page' : undefined}
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                 pathname.startsWith('/careers') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
@@ -345,7 +345,7 @@ export function Navbar() {
 
             <Link
               href="/contact"
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
                 pathname === '/contact' ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
               }`}
             >
@@ -357,7 +357,7 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold tracking-wide uppercase bg-cerulean text-jet hover:bg-cerulean-400 transition-all shadow-glow-blue"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] whitespace-nowrap font-semibold tracking-wide uppercase bg-cerulean text-jet hover:bg-cerulean-400 transition-all shadow-glow-blue"
             >
               <span>Enquire Now</span>
               <ArrowRight className="w-3.5 h-3.5" />
