@@ -15,6 +15,7 @@ export default function DirectorsPage() {
       description="The people who lead LUMEA Group and set its direction."
       profiles={DIRECTORS}
       accent="blue"
+      minimalProfiles
     />
   );
 }
