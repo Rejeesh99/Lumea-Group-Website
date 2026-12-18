@@ -24,9 +24,23 @@ function DirectorCard({ profile, index, accent }: { profile: LeadershipProfile; 
     >
       <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#38BDF8]/10 blur-3xl transition-all duration-500 group-hover:bg-[#38BDF8]/20" />
       <div className="relative flex flex-1 flex-col">
-        <span className="mb-5 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#65D4FF]/25 bg-[#65D4FF]/10 text-xs font-bold tracking-wide text-[#8DE0FF]">
-          {String(index + 1).padStart(2, '0')}
-        </span>
+        <div className="relative mb-5 h-56 w-full overflow-hidden rounded-xl border border-[#65D4FF]/20 bg-[#06172E] sm:h-64">
+          {profile.photo ? (
+            <img
+              src={profile.photo}
+              alt={profile.name}
+              loading="lazy"
+              className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0D315B] to-[#06172E] text-[#8DE0FF]">
+              <UserRound className="h-14 w-14 opacity-70" aria-hidden="true" />
+            </div>
+          )}
+          <span className="absolute left-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-[#06172E]/80 text-xs font-bold tracking-wide text-[#BDEEFF] backdrop-blur">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+        </div>
         <h2 className="font-display text-xl font-bold leading-snug text-white sm:text-[1.35rem]">{profile.name}</h2>
         <p className={`mt-2 text-sm font-semibold leading-relaxed ${accentText}`}>{profile.designation}</p>
 
