@@ -34,7 +34,7 @@ export default function LumeaSkillPage() {
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-display">
+          <h1 className="text-4xl sm:text-6xl font-extrabold text-[#103B58] tracking-tight leading-tight font-display">
             Learn Skills Today<br />
             <span className="text-[#2563EB]">Empower Tomorrow</span>
           </h1>
@@ -94,7 +94,7 @@ export default function LumeaSkillPage() {
           <span className="text-xs uppercase tracking-widest font-mono text-[#2563EB] font-semibold">
             Instructional Offerings
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#103B58] font-display">
             Language Learning, Exam Prep & Careers
           </h2>
           <p className="text-sm text-silver">
@@ -135,7 +135,7 @@ export default function LumeaSkillPage() {
             <span className="text-xs uppercase tracking-widest font-mono text-[#2563EB] font-semibold">
               Learner Pathways
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#103B58] font-display">
               Who We Equip & Mentor
             </h2>
           </div>
@@ -165,7 +165,7 @@ export default function LumeaSkillPage() {
           <span className="text-xs uppercase tracking-widest font-mono text-[#2563EB] font-semibold">
             Questions & Schedules
           </span>
-          <h2 className="text-3xl font-extrabold text-white font-display">
+          <h2 className="text-3xl font-extrabold text-[#103B58] font-display">
             Frequently Asked Questions
           </h2>
         </div>
@@ -175,7 +175,7 @@ export default function LumeaSkillPage() {
       {/* Contact CTA */}
       <section className="py-16 text-center border-t border-graphite/60 px-4">
         <div className="max-w-2xl mx-auto space-y-4">
-          <h3 className="text-2xl sm:text-3xl font-bold text-white font-display">
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#103B58] font-display">
             Ready to build your next capability?
           </h3>
           <p className="text-xs sm:text-sm text-silver">
