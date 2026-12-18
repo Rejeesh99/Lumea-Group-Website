@@ -57,7 +57,7 @@ export default function LumeaCyberPage() {
         </div>
       </section>
 
-      <section id="capabilities" className="mx-auto max-w-7xl space-y-10 px-4 py-20 sm:px-6">
+      <section id="capabilities" className="cyber-service-section mx-auto max-w-7xl space-y-10 px-4 py-20 sm:px-6">
         <div className="max-w-3xl space-y-3">
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#B026FF]">What we offer</span>
           <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">Expertise shaped around your needs.</h2>
@@ -93,7 +93,7 @@ export default function LumeaCyberPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl space-y-10 px-4 py-20 sm:px-6">
+      <section className="cyber-process-section mx-auto max-w-7xl space-y-10 px-4 py-20 sm:px-6">
         <div className="max-w-3xl space-y-3"><span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#B026FF]">How we work</span><h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">A clear process, from first conversation to review.</h2><p className="text-sm leading-relaxed text-silver">Every organisation is different. We start by listening, then agree a scope you can see and question before any work begins.</p></div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[
