@@ -2923,3 +2923,67 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 
 /* Stronger teal for the LumeaGo wordmark so the Go lettering remains clear. */
 .brand-theme--go .go-wordmark__go { color:#168F83 !important; }
+
+
+/* LumeaCyber refresh: a light lavender-pink canvas with dark content boxes only. */
+.brand-theme.brand-theme--cyber {
+  --brand-accent:#D946EF;
+  --brand-accent-soft:rgba(192,38,211,.2);
+  color:#342044 !important;
+  background:
+    radial-gradient(ellipse at 84% 8%,rgba(244,114,182,.24),transparent 36%),
+    radial-gradient(ellipse at 12% 66%,rgba(196,181,253,.34),transparent 42%),
+    linear-gradient(145deg,#FFF8FD 0%,#F8F0FF 48%,#F1EAFE 100%) !important;
+}
+.brand-theme.brand-theme--cyber :is(h1,h2,h3,h4,h5,h6,strong,b) {
+  color:#38204F !important;
+  text-shadow:none !important;
+}
+.brand-theme.brand-theme--cyber :is(p,li,label,blockquote,figcaption,small) {
+  color:#59466A !important;
+}
+/* Remove dark section bands; keep dark styling for individual boxes/cards. */
+.brand-theme.brand-theme--cyber section[class*="bg-charcoal"],
+.brand-theme.brand-theme--cyber section[class*="bg-jet"] {
+  background:transparent !important;
+}
+.brand-theme.brand-theme--cyber [class*="bg-charcoal"],
+.brand-theme.brand-theme--cyber [class*="bg-jet"],
+.brand-theme.brand-theme--cyber article,
+.brand-theme.brand-theme--cyber .faq-accordion-item {
+  background:linear-gradient(145deg,#241333 0%,#10091D 100%) !important;
+  border-color:rgba(192,132,252,.34) !important;
+  box-shadow:0 14px 34px rgba(57,25,82,.14) !important;
+}
+.brand-theme.brand-theme--cyber [class*="bg-charcoal"] :is(h1,h2,h3,h4,h5,h6,strong,b,p,li,small,label,span),
+.brand-theme.brand-theme--cyber [class*="bg-jet"] :is(h1,h2,h3,h4,h5,h6,strong,b,p,li,small,label,span),
+.brand-theme.brand-theme--cyber article :is(h1,h2,h3,h4,h5,h6,strong,b,p,li,small,label,span),
+.brand-theme.brand-theme--cyber .faq-accordion-item :is([data-faq-question],[data-faq-answer]),
+.brand-theme.brand-theme--cyber .faq-accordion-item :is([data-faq-question],[data-faq-answer]) * {
+  color:#F8EEFF !important;
+}
+.brand-theme.brand-theme--cyber [class*="border-graphite"] {
+  border-color:rgba(168,85,247,.28) !important;
+}
+.brand-theme.brand-theme--cyber [class*="text-[#B026FF]"],
+.brand-theme.brand-theme--cyber [class*="text-[#D946EF]"],
+.brand-theme.brand-theme--cyber [class*="text-cerulean"] {
+  color:#A21CAF !important;
+}
+.brand-theme.brand-theme--cyber a[class*="bg-[#B026FF]"],
+.brand-theme.brand-theme--cyber a[class*="bg-[#D946EF]"] {
+  background:linear-gradient(110deg,#A21CAF,#D946EF) !important;
+  color:#FFFFFF !important;
+}
+.brand-theme.brand-theme--cyber a[class*="bg-[#B026FF]"] *,
+.brand-theme.brand-theme--cyber a[class*="bg-[#D946EF]"] * {
+  color:#FFFFFF !important;
+}
+.brand-theme.brand-theme--cyber .faq-accordion-item svg { color:#F0ABFC !important; }
+
+/* Bring trademark marks in close to every logo lockup. */
+.logo-trademark::after { right:-.35rem !important; }
+.nursing-page .nursing-brand-lockup .logo-trademark { padding-right:.38rem !important; }
+.nursing-page .nursing-brand-lockup .logo-trademark::after { right:0 !important; }
+.brand-theme--skill .skill-wordmark sup,
+.brand-theme--go .go-wordmark sup { margin-left:-.025em !important; }
