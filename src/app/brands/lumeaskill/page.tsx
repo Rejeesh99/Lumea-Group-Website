@@ -28,11 +28,10 @@ export default function LumeaSkillPage() {
           </div>
 
           <div className="py-2">
-            <span className="logo-trademark mx-auto"><img
-              src={brand.logoWhiteUrl}
-              alt="LumeaSkill"
-              className="h-auto max-h-20 w-auto max-w-[min(82vw,420px)] mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(37,99,235,0.32)]"
-            /></span>
+            <span className="skill-wordmark mx-auto" role="img" aria-label="LumeaSkill">
+              <img src={brand.markUrl} alt="" aria-hidden="true" className="skill-wordmark__mark" />
+              <span className="skill-wordmark__lumea">Lumea</span><span className="skill-wordmark__skill">Skill</span><sup>™</sup>
+            </span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-display">
