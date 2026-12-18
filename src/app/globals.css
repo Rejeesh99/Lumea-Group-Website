@@ -2866,3 +2866,36 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .brand-theme--skill :is([class*="bg-charcoal"],[class*="bg-jet"]) :is(h1,h2,h3,h4,h5,h6,p,li,figcaption,blockquote) {
   color:#EAF6FF !important;
 }
+
+
+/* Explicit final cascade for LumeaSkill: pale-canvas text is always dark.
+   The higher-specificity card rules below are the only places that stay white. */
+.brand-theme.brand-theme--skill [class*="text-white"],
+.brand-theme.brand-theme--skill [class*="text-slate-100"],
+.brand-theme.brand-theme--skill [class*="text-slate-200"],
+.brand-theme.brand-theme--skill [class*="text-slate-300"],
+.brand-theme.brand-theme--skill [class*="text-slate-400"],
+.brand-theme.brand-theme--skill [class*="text-silver"] {
+  color: #103B58 !important;
+}
+.brand-theme.brand-theme--skill [class*="bg-charcoal"] [class*="text-white"],
+.brand-theme.brand-theme--skill [class*="bg-charcoal"] [class*="text-slate-100"],
+.brand-theme.brand-theme--skill [class*="bg-charcoal"] [class*="text-slate-200"],
+.brand-theme.brand-theme--skill [class*="bg-charcoal"] [class*="text-slate-300"],
+.brand-theme.brand-theme--skill [class*="bg-charcoal"] [class*="text-slate-400"],
+.brand-theme.brand-theme--skill [class*="bg-charcoal"] [class*="text-silver"],
+.brand-theme.brand-theme--skill [class*="bg-jet"] [class*="text-white"],
+.brand-theme.brand-theme--skill [class*="bg-jet"] [class*="text-slate-100"],
+.brand-theme.brand-theme--skill [class*="bg-jet"] [class*="text-slate-200"],
+.brand-theme.brand-theme--skill [class*="bg-jet"] [class*="text-slate-300"],
+.brand-theme.brand-theme--skill [class*="bg-jet"] [class*="text-slate-400"],
+.brand-theme.brand-theme--skill [class*="bg-jet"] [class*="text-silver"] {
+  color: #F1FAFF !important;
+}
+.brand-theme.brand-theme--skill [class*="bg-[#2563EB]"],
+.brand-theme.brand-theme--skill [class*="bg-[#2563EB]"] * {
+  color: #FFFFFF !important;
+}
+.brand-theme.brand-theme--skill .skill-wordmark__lumea,
+.brand-theme.brand-theme--skill .skill-wordmark sup { color:#111827 !important; }
+.brand-theme.brand-theme--skill .skill-wordmark__skill { color:#2563EB !important; }
