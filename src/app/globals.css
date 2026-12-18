@@ -2585,3 +2585,108 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   color:#000000 !important;
   text-shadow:none !important;
 }
+
+
+/* LumeaNursing final palette: mint-green canvas throughout; keep the four
+   solution cards (and other information cards) deep teal for clear contrast. */
+.nursing-page {
+  --nursing-ink:#073B3D;
+  --nursing-muted:#245B59;
+  --nursing-teal:#0A9F91;
+  --nursing-teal-dark:#087F76;
+  color:#245B59 !important;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(255,255,255,.42),transparent 34%),
+    radial-gradient(ellipse at 8% 76%,rgba(75,190,160,.16),transparent 40%),
+    linear-gradient(145deg,#BDEFE3 0%,#C9F2E8 48%,#DDF7EC 100%) !important;
+}
+.nursing-page > section:not(.nursing-solution-grid) {
+  background-color:transparent;
+}
+.nursing-page .nursing-hero,
+.nursing-page .nursing-feature-band,
+.nursing-page .nursing-community,
+.nursing-page .nursing-final-cta,
+.nursing-page .nursing-section,
+.nursing-page .nursing-image-gallery {
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none;
+}
+.nursing-page :is(.nursing-section-heading h2,.nursing-section-heading > span,
+  .nursing-hero h1,.nursing-feature-copy h2,.nursing-community h2,
+  .nursing-final-cta h2) {
+  color:#073B3D !important;
+}
+.nursing-page :is(.nursing-section-heading p,.nursing-hero-copy > p,
+  .nursing-feature-copy > p,.nursing-community-copy > p,
+  .nursing-final-cta > p,.nursing-reason-card p,.nursing-audience-card p) {
+  color:#245B59 !important;
+}
+.nursing-page .nursing-hero h1 span,
+.nursing-page .nursing-feature-copy h2 span {
+  color:#07877B !important;
+}
+.nursing-page .nursing-kicker,
+.nursing-page .nursing-section-heading > span {
+  color:#087F76 !important;
+}
+.nursing-page .nursing-feature-art,
+.nursing-page .nursing-pulse-art {
+  opacity:.52;
+}
+.nursing-page .nursing-solution-card,
+.nursing-page .nursing-reason-card,
+.nursing-page .nursing-audience-card,
+.nursing-page .nursing-notice,
+.nursing-page .faq-accordion-item {
+  background:linear-gradient(145deg,#064B4C 0%,#073D46 100%) !important;
+  border:1px solid rgba(10,159,145,.32) !important;
+  box-shadow:0 14px 34px rgba(5,77,69,.14) !important;
+}
+.nursing-page .nursing-solution-card :is(h3,p),
+.nursing-page .nursing-reason-card :is(h3,p),
+.nursing-page .nursing-audience-card :is(h3,p),
+.nursing-page .nursing-notice :is(h3,p) {
+  color:#F0FFFA !important;
+}
+.nursing-page .nursing-solution-card .nursing-icon,
+.nursing-page .nursing-reason-card .nursing-icon {
+  color:#8DE9D7 !important;
+  background:rgba(77,210,184,.16) !important;
+}
+.nursing-page .nursing-solution-card .nursing-status {
+  color:#8DE9D7 !important;
+}
+.nursing-page .faq-accordion-item [data-faq-question],
+.nursing-page .faq-accordion-item [data-faq-question] *,
+.nursing-page .faq-accordion-item [data-faq-answer],
+.nursing-page .faq-accordion-item [data-faq-answer] * {
+  color:#E8FFF8 !important;
+}
+.nursing-page .nursing-brand-lockup .logo-trademark {
+  display:inline-flex;
+  align-items:flex-start;
+  padding-right:1.1rem;
+  overflow:visible;
+}
+.nursing-page .nursing-brand-lockup .logo-trademark img {
+  filter:none !important;
+  -webkit-filter:none !important;
+  height:62px;
+  width:auto;
+  max-width:240px;
+  object-fit:contain;
+}
+.nursing-page .nursing-brand-lockup .logo-trademark::after {
+  content:"™";
+  top:-.12rem;
+  right:.05rem;
+  color:#111827 !important;
+  font-size:.9rem;
+  font-weight:900;
+  text-shadow:none !important;
+}
+@media (max-width:640px) {
+  .nursing-page .nursing-brand-lockup .logo-trademark img { height:52px; }
+}
