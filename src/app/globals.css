@@ -3183,3 +3183,16 @@ main.brand-theme.brand-theme--cyber section.cyber-learning-section > div > div.g
   opacity:1 !important;
   visibility:visible !important;
 }
+
+/* LumeaCyber audience cards: force both headings and descriptions to pure white. */
+main.brand-theme.brand-theme--cyber section.cyber-audience-section > div > div.grid > article {
+  background:linear-gradient(145deg,#241333 0%,#10091D 100%) !important;
+  border-color:rgba(192,132,252,.34) !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-audience-section > div > div.grid > article h3,
+main.brand-theme.brand-theme--cyber section.cyber-audience-section > div > div.grid > article p {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
