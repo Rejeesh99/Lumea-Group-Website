@@ -44,13 +44,13 @@ export default function LumeaCyberPage() {
 
 
 
-      <section className="border-y border-graphite/60 bg-charcoal/45 px-4 py-16 sm:px-6">
+      <section className="cyber-intro-section border-y border-graphite/60 bg-transparent px-4 py-16 sm:px-6">
         <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#B026FF]">What is LumeaCyber?</span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">Clarity for a changing digital world.</h2>
+            <span className="cyber-intro-kicker font-mono text-xs font-semibold uppercase tracking-[0.18em]">What is LumeaCyber?</span>
+            <h2 className="cyber-intro-heading mt-3 font-display text-3xl font-extrabold sm:text-4xl">Clarity for a changing digital world.</h2>
           </div>
-          <div className="space-y-4 text-sm leading-relaxed text-slate-300 md:col-span-7 md:text-base">
+          <div className="cyber-intro-copy space-y-4 text-sm leading-relaxed md:col-span-7 md:text-base">
             <p>LumeaCyber is LUMEA Group’s flagship brand, bringing together cybersecurity, artificial intelligence and data science. We work with organisations to make sense of their systems, information and exposure, while helping people develop skills they can apply in real situations.</p>
             <p>Our work starts with listening and understanding your context. We then agree a clear scope, explain the options and provide practical recommendations in language your team can use.</p>
           </div>
