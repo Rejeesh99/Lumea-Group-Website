@@ -3206,3 +3206,64 @@ main.brand-theme.brand-theme--cyber .cyber-outline-cta * {
   opacity:1 !important;
   visibility:visible !important;
 }
+
+
+/* LumeaCyber visual refresh: deep charcoal with restrained neon-pink accents. */
+main.brand-theme.brand-theme--cyber {
+  background:
+    radial-gradient(ellipse at 82% 10%,rgba(255,45,139,.13),transparent 34%),
+    radial-gradient(ellipse at 12% 58%,rgba(117,28,76,.16),transparent 40%),
+    linear-gradient(145deg,#111014 0%,#17151B 52%,#0D0C10 100%) !important;
+  color:#F5F1F5 !important;
+}
+main.brand-theme.brand-theme--cyber > section {
+  background-color:transparent !important;
+  border-color:rgba(255,61,145,.20) !important;
+}
+main.brand-theme.brand-theme--cyber :is(h1,h2,h3,h4,h5,h6) {
+  color:#FAF7FA !important;
+  -webkit-text-fill-color:#FAF7FA !important;
+  text-shadow:none !important;
+}
+main.brand-theme.brand-theme--cyber :is(p,li,small,label,blockquote,figcaption) {
+  color:#D8D2DA !important;
+  -webkit-text-fill-color:#D8D2DA !important;
+}
+main.brand-theme.brand-theme--cyber :is(.cyber-intro-kicker,section > div > div:first-child > span) {
+  color:#FF5A9E !important;
+  -webkit-text-fill-color:#FF5A9E !important;
+}
+main.brand-theme.brand-theme--cyber :is(article,[class*="bg-charcoal"],[class*="bg-jet"],.faq-accordion-item) {
+  background:linear-gradient(145deg,#242128 0%,#17151B 100%) !important;
+  border-color:rgba(255,77,151,.24) !important;
+}
+main.brand-theme.brand-theme--cyber :is(article,[class*="bg-charcoal"],[class*="bg-jet"],.faq-accordion-item) :is(h1,h2,h3,h4,h5,h6) {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+main.brand-theme.brand-theme--cyber :is(article,[class*="bg-charcoal"],[class*="bg-jet"],.faq-accordion-item) :is(p,li,small,span) {
+  color:#E5DFE7 !important;
+  -webkit-text-fill-color:#E5DFE7 !important;
+}
+main.brand-theme.brand-theme--cyber a[class*="bg-[#B026FF]"] {
+  background:linear-gradient(110deg,#E82E83,#FF4D9A) !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 22px rgba(255,61,145,.20) !important;
+}
+main.brand-theme.brand-theme--cyber a[class*="bg-[#B026FF]"] * {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+main.brand-theme.brand-theme--cyber .cyber-outline-cta {
+  background:rgba(35,32,40,.92) !important;
+  border-color:rgba(255,77,151,.48) !important;
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+}
+main.brand-theme.brand-theme--cyber .cyber-outline-cta:hover {
+  border-color:#FF5A9E !important;
+  box-shadow:0 0 18px rgba(255,61,145,.16) !important;
+}
+main.brand-theme.brand-theme--cyber :is(svg,[class*="text-[#B026FF]"],[class*="text-[#D946EF]"]) {
+  color:#FF5A9E !important;
+}
