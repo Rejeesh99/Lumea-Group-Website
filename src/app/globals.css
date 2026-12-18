@@ -2747,3 +2747,9 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   font-weight: 800;
   letter-spacing: 0;
 }
+
+/* Keep section bands on the light canvas; only the individual content cards stay navy. */
+.brand-theme--skill section[class*="bg-charcoal"],
+.brand-theme--skill section[class*="bg-jet"] {
+  background: transparent !important;
+}
