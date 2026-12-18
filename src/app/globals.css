@@ -3155,3 +3155,21 @@ main.brand-theme.brand-theme--cyber section.cyber-process-section article p {
 main.brand-theme.brand-theme--cyber section.cyber-process-section article span {
   color:#E7B7FF !important;
 }
+
+
+/* Final contrast override: these two Cyber sections sit on the lavender page,
+   so their dark cards must retain white text despite the light-section reset. */
+main.brand-theme.brand-theme--cyber section.cyber-service-section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) article h3,
+main.brand-theme.brand-theme--cyber section.cyber-service-section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) article p,
+main.brand-theme.brand-theme--cyber section.cyber-process-section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) article span,
+main.brand-theme.brand-theme--cyber section.cyber-process-section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) article h3,
+main.brand-theme.brand-theme--cyber section.cyber-process-section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) article p {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-process-section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) article span {
+  color:#E7B7FF !important;
+  -webkit-text-fill-color:#E7B7FF !important;
+}
