@@ -29,7 +29,7 @@ export default function LumeaNursingPage() {
     <div className="brand-theme brand-theme--nursing nursing-page">
       <section className="nursing-hero">
         <div className="nursing-hero-copy">
-          <div className="nursing-brand-lockup"><span className="logo-trademark"><img src={brand.logoWhiteUrl} alt="LumeaNursing" /></span></div>
+          <div className="nursing-brand-lockup"><span className="logo-trademark"><img src={brand.logoUrl} alt="LumeaNursing" /></span></div>
           <span className="nursing-kicker"><HeartPulse size={16} /> APP-BASED NURSING LEARNING</span>
           <h1>Better nursing education, <span>built with care.</span></h1>
           <p>Empowering nursing students with modern digital tools and an app-based learning platform.</p>
