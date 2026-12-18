@@ -28,11 +28,10 @@ export default function LumeaGoPage() {
           </div>
 
           <div className="py-2">
-            <span className="logo-trademark mx-auto"><img
-              src={brand.logoUrl}
-              alt="LumeaGo"
-              className="h-auto max-h-20 w-auto max-w-[min(82vw,420px)] mx-auto object-contain filter drop-shadow-[0_0_25px_rgba(56,189,248,0.42)]"
-            /></span>
+            <span className="go-wordmark mx-auto" role="img" aria-label="LumeaGo">
+              <img src={brand.markUrl} alt="" aria-hidden="true" className="go-wordmark__mark" />
+              <span className="go-wordmark__lumea">Lumea</span><span className="go-wordmark__go">Go</span><sup>™</sup>
+            </span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-display">
