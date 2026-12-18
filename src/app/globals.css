@@ -2822,3 +2822,47 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 }
 .brand-theme--go a[class*="bg-[#38BDF8]"] *,
 .brand-theme--go a[class*="bg-\\[\\#38BDF8\\]"] * { color:#FFFFFF !important; }
+
+
+/* FINAL LumeaSkill text-contrast audit.
+   Default every white/light utility text to deep navy on the pale page canvas.
+   Restore light text only where the background is intentionally dark. */
+.brand-theme--skill [class~="text-white"],
+.brand-theme--skill [class~="text-slate-100"],
+.brand-theme--skill [class~="text-slate-200"],
+.brand-theme--skill [class~="text-slate-300"],
+.brand-theme--skill [class~="text-slate-400"],
+.brand-theme--skill [class~="text-silver"] {
+  color:#103B58 !important;
+}
+
+/* The dark service, audience, notice and navigation cards retain light text. */
+.brand-theme--skill [class*="bg-charcoal"] [class~="text-white"],
+.brand-theme--skill [class*="bg-charcoal"] [class~="text-slate-100"],
+.brand-theme--skill [class*="bg-charcoal"] [class~="text-slate-200"],
+.brand-theme--skill [class*="bg-charcoal"] [class~="text-slate-300"],
+.brand-theme--skill [class*="bg-charcoal"] [class~="text-silver"],
+.brand-theme--skill [class*="bg-jet"] [class~="text-white"],
+.brand-theme--skill [class*="bg-jet"] [class~="text-slate-100"],
+.brand-theme--skill [class*="bg-jet"] [class~="text-slate-200"],
+.brand-theme--skill [class*="bg-jet"] [class~="text-slate-300"],
+.brand-theme--skill [class*="bg-jet"] [class~="text-silver"],
+.brand-theme--skill .faq-accordion-item [class~="text-white"] {
+  color:#F1FAFF !important;
+}
+
+/* Preserve white labels/icons on the solid blue primary action buttons. */
+.brand-theme--skill a[class*="bg-[#2563EB]"],
+.brand-theme--skill a[class*="bg-[#2563EB]"] *,
+.brand-theme--skill a[class*="bg-\\[\\#2563EB\\]"],
+.brand-theme--skill a[class*="bg-\\[\\#2563EB\\]"] * {
+  color:#FFFFFF !important;
+}
+
+/* Darken all remaining headings and supporting copy on the light canvas. */
+.brand-theme--skill :is(h1,h2,h3,h4,h5,h6,p,li,figcaption,blockquote) {
+  color:#103B58;
+}
+.brand-theme--skill :is([class*="bg-charcoal"],[class*="bg-jet"]) :is(h1,h2,h3,h4,h5,h6,p,li,figcaption,blockquote) {
+  color:#EAF6FF !important;
+}
