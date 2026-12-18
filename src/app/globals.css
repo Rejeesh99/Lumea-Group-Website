@@ -3101,3 +3101,32 @@ main.brand-theme.brand-theme--cyber section.cyber-intro-section .cyber-intro-cop
 main.brand-theme.brand-theme--cyber section.cyber-intro-section .cyber-intro-copy p {
   color:#3B2A4B !important;
 }
+
+
+/* Dedicated LumeaCyber section typography: dark readable text on the lavender canvas. */
+main.brand-theme.brand-theme--cyber section.cyber-learning-section > div > div:first-child > span,
+main.brand-theme.brand-theme--cyber section.cyber-audience-section > div > div:first-child > span,
+main.brand-theme.brand-theme--cyber section.cyber-faq-section > div > div:first-child > span {
+  color:#76258D !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-learning-section > div > div:first-child > h2,
+main.brand-theme.brand-theme--cyber section.cyber-audience-section > div > div:first-child > h2,
+main.brand-theme.brand-theme--cyber section.cyber-faq-section > div > div:first-child > h2 {
+  color:#241333 !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-learning-section > div > div:first-child > p {
+  color:#3B2A4B !important;
+}
+/* The learning/audience cards stay dark; their light copy remains intentional. */
+main.brand-theme.brand-theme--cyber section.cyber-learning-section article,
+main.brand-theme.brand-theme--cyber section.cyber-audience-section article {
+  background:linear-gradient(145deg,#241333 0%,#10091D 100%) !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-learning-section article :is(h3,p),
+main.brand-theme.brand-theme--cyber section.cyber-audience-section article :is(h3,p) {
+  color:#F5EAFB !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-faq-section .faq-accordion-item,
+main.brand-theme.brand-theme--cyber section.cyber-faq-section .faq-accordion-item * {
+  color:#F5EAFB !important;
+}
