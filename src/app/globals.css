@@ -3173,3 +3173,13 @@ main.brand-theme.brand-theme--cyber section.cyber-process-section:not([class*="b
   color:#E7B7FF !important;
   -webkit-text-fill-color:#E7B7FF !important;
 }
+
+
+/* LumeaCyber learning cards: white copy on their dark teal-purple panels. */
+main.brand-theme.brand-theme--cyber section.cyber-learning-section > div > div.grid > div h3,
+main.brand-theme.brand-theme--cyber section.cyber-learning-section > div > div.grid > div p {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
