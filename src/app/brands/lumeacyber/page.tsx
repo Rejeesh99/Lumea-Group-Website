@@ -79,7 +79,7 @@ export default function LumeaCyberPage() {
         </div>
       </section>
 
-      <section className="border-y border-graphite/60 bg-charcoal/40 px-4 py-20 sm:px-6">
+      <section className="cyber-learning-section border-y border-graphite/60 bg-transparent px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-7xl space-y-10">
           <div className="max-w-3xl space-y-3">
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#B026FF]">Learning and future development</span>
@@ -106,7 +106,7 @@ export default function LumeaCyberPage() {
         </div>
       </section>
 
-      <section className="border-y border-graphite/60 bg-charcoal/40 px-4 py-20 sm:px-6">
+      <section className="cyber-audience-section border-y border-graphite/60 bg-transparent px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-7xl space-y-8">
           <div className="max-w-3xl space-y-3"><span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#B026FF]">Who we work with</span><h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">Support for organisations, teams and learners.</h2></div>
           <div className="grid gap-5 md:grid-cols-3">
@@ -126,7 +126,7 @@ export default function LumeaCyberPage() {
         </ul>
       </section>
 
-      <section className="border-t border-graphite/60 bg-charcoal/30 px-4 py-20 sm:px-6"><div className="mx-auto max-w-4xl space-y-8">
+      <section className="cyber-faq-section border-t border-graphite/60 bg-transparent px-4 py-20 sm:px-6"><div className="mx-auto max-w-4xl space-y-8">
         <div className="text-center"><span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#B026FF]">Questions people ask</span><h2 className="mt-2 font-display text-3xl font-extrabold text-white">Frequently asked questions</h2></div>
         <Accordion items={brand.faqs} accentColor="#B026FF" />
       </div></section>
