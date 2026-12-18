@@ -2920,3 +2920,6 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .brand-theme--go .go-hero-copy { color:#123B63 !important; }
 .brand-theme--go .go-hero-copy__accent { color:#155E86 !important; }
 .brand-theme--go .go-hero-description { color:#294F68 !important; }
+
+/* Stronger teal for the LumeaGo wordmark so the Go lettering remains clear. */
+.brand-theme--go .go-wordmark__go { color:#168F83 !important; }
