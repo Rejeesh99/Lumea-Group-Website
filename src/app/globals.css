@@ -3029,3 +3029,62 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .brand-theme.brand-theme--cyber a[class*="bg-[#D946EF]"] * {
   color:#FFFFFF !important;
 }
+
+
+/* LumeaCyber final contrast correction: deepen the lavender canvas and
+   keep full-width section bands transparent so their typography is dark.
+   Only individual cards/panels retain the midnight-purple treatment. */
+.brand-theme.brand-theme--cyber {
+  background:
+    radial-gradient(ellipse at 84% 8%,rgba(203,75,158,.24),transparent 36%),
+    radial-gradient(ellipse at 12% 66%,rgba(128,91,190,.32),transparent 42%),
+    linear-gradient(145deg,#E8D8EF 0%,#DFCEEA 48%,#D5C3E2 100%) !important;
+  color:#2B1938 !important;
+}
+.brand-theme.brand-theme--cyber section[class*="bg-charcoal"],
+.brand-theme.brand-theme--cyber section[class*="bg-jet"] {
+  background:transparent !important;
+}
+.brand-theme.brand-theme--cyber :is(h1,h2,h3,h4,h5,h6,p,li,small,label,blockquote,figcaption,span,strong,b,em) {
+  color:#352344 !important;
+  text-shadow:none !important;
+}
+/* Keep the compact hero category pill and standalone content cards dark. */
+.brand-theme.brand-theme--cyber :is(div,article)[class*="bg-charcoal"],
+.brand-theme.brand-theme--cyber :is(div,article)[class*="bg-jet"],
+.brand-theme.brand-theme--cyber article,
+.brand-theme.brand-theme--cyber .faq-accordion-item {
+  background:linear-gradient(145deg,#241333 0%,#10091D 100%) !important;
+  border-color:rgba(192,132,252,.34) !important;
+}
+.brand-theme.brand-theme--cyber :is(div,article)[class*="bg-charcoal"] :is(h1,h2,h3,h4,h5,h6,p,li,small,label,span,strong,b),
+.brand-theme.brand-theme--cyber :is(div,article)[class*="bg-jet"] :is(h1,h2,h3,h4,h5,h6,p,li,small,label,span,strong,b),
+.brand-theme.brand-theme--cyber article :is(h1,h2,h3,h4,h5,h6,p,li,small,label,span,strong,b),
+.brand-theme.brand-theme--cyber .faq-accordion-item :is([data-faq-question],[data-faq-answer]),
+.brand-theme.brand-theme--cyber .faq-accordion-item :is([data-faq-question],[data-faq-answer]) * {
+  color:#F5EAFB !important;
+}
+/* Dark text on every light section, including Tailwind white/slate utilities. */
+.brand-theme.brand-theme--cyber section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) [class*="text-white"],
+.brand-theme.brand-theme--cyber section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) [class*="text-slate-100"],
+.brand-theme.brand-theme--cyber section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) [class*="text-slate-200"],
+.brand-theme.brand-theme--cyber section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) [class*="text-slate-300"],
+.brand-theme.brand-theme--cyber section:not([class*="bg-charcoal"]):not([class*="bg-jet"]) [class*="text-silver"] {
+  color:#352344 !important;
+}
+/* Restore light copy inside dark cards after the light-section text reset. */
+.brand-theme.brand-theme--cyber article [class*="text-white"],
+.brand-theme.brand-theme--cyber article [class*="text-slate-100"],
+.brand-theme.brand-theme--cyber article [class*="text-slate-200"],
+.brand-theme.brand-theme--cyber article [class*="text-slate-300"],
+.brand-theme.brand-theme--cyber article [class*="text-silver"],
+.brand-theme.brand-theme--cyber .faq-accordion-item [class*="text-"] {
+  color:#F5EAFB !important;
+}
+/* Keep primary action labels white for contrast. */
+.brand-theme.brand-theme--cyber a[class*="bg-[#B026FF]"],
+.brand-theme.brand-theme--cyber a[class*="bg-[#D946EF]"],
+.brand-theme.brand-theme--cyber a[class*="bg-[#B026FF]"] *,
+.brand-theme.brand-theme--cyber a[class*="bg-[#D946EF]"] * {
+  color:#FFFFFF !important;
+}
