@@ -2911,3 +2911,6 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .brand-theme--go .go-wordmark__lumea { color:#123B63 !important; }
 .brand-theme--go .go-wordmark__go { color:#72D6C8 !important; }
 .brand-theme--go .go-wordmark sup { color:#123B63 !important; margin-left:-.015em !important; }
+
+/* Slightly deeper teal for the LumeaGo wordmark only. */
+.brand-theme--go .go-wordmark__go { color:#59C9B8 !important; }
