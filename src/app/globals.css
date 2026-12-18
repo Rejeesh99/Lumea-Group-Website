@@ -3267,3 +3267,20 @@ main.brand-theme.brand-theme--cyber .cyber-outline-cta:hover {
 main.brand-theme.brand-theme--cyber :is(svg,[class*="text-[#B026FF]"],[class*="text-[#D946EF]"]) {
   color:#FF5A9E !important;
 }
+
+
+/* LumeaCyber: lift the charcoal slightly while keeping the neon-pink accent restrained. */
+main.brand-theme.brand-theme--cyber {
+  background:
+    radial-gradient(ellipse at 82% 10%,rgba(255,65,151,.16),transparent 35%),
+    radial-gradient(ellipse at 12% 58%,rgba(145,45,98,.18),transparent 42%),
+    linear-gradient(145deg,#242129 0%,#2B2831 52%,#201E26 100%) !important;
+}
+main.brand-theme.brand-theme--cyber :is(article,[class*="bg-charcoal"],[class*="bg-jet"],.faq-accordion-item) {
+  background:linear-gradient(145deg,#35313B 0%,#292630 100%) !important;
+  border-color:rgba(255,91,159,.28) !important;
+}
+main.brand-theme.brand-theme--cyber .cyber-outline-cta {
+  background:rgba(57,52,64,.96) !important;
+  border-color:rgba(255,91,159,.52) !important;
+}
