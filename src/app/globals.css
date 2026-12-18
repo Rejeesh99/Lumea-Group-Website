@@ -3269,18 +3269,22 @@ main.brand-theme.brand-theme--cyber :is(svg,[class*="text-[#B026FF]"],[class*="t
 }
 
 
-/* LumeaCyber: lift the charcoal slightly while keeping the neon-pink accent restrained. */
+/* LumeaCyber: move to a visibly lighter charcoal while retaining restrained neon-pink accents. */
 main.brand-theme.brand-theme--cyber {
   background:
-    radial-gradient(ellipse at 82% 10%,rgba(255,65,151,.16),transparent 35%),
-    radial-gradient(ellipse at 12% 58%,rgba(145,45,98,.18),transparent 42%),
-    linear-gradient(145deg,#242129 0%,#2B2831 52%,#201E26 100%) !important;
+    radial-gradient(ellipse at 82% 10%,rgba(255,91,166,.18),transparent 36%),
+    radial-gradient(ellipse at 12% 58%,rgba(164,76,125,.16),transparent 42%),
+    linear-gradient(145deg,#34313A 0%,#3B3741 52%,#302D36 100%) !important;
 }
 main.brand-theme.brand-theme--cyber :is(article,[class*="bg-charcoal"],[class*="bg-jet"],.faq-accordion-item) {
-  background:linear-gradient(145deg,#35313B 0%,#292630 100%) !important;
-  border-color:rgba(255,91,159,.28) !important;
+  background:linear-gradient(145deg,#48434E 0%,#393540 100%) !important;
+  border-color:rgba(255,111,169,.32) !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-audience-section > div > div.grid > article {
+  background:linear-gradient(145deg,#48434E 0%,#393540 100%) !important;
+  border-color:rgba(255,111,169,.32) !important;
 }
 main.brand-theme.brand-theme--cyber .cyber-outline-cta {
-  background:rgba(57,52,64,.96) !important;
-  border-color:rgba(255,91,159,.52) !important;
+  background:rgba(70,64,78,.98) !important;
+  border-color:rgba(255,111,169,.56) !important;
 }
