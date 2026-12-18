@@ -32,7 +32,7 @@ function DirectorCard({ profile, index, accent }: { profile: LeadershipProfile; 
               alt={profile.name}
               loading="lazy"
               onError={() => setPhotoFailed(true)}
-              className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+              className="h-full w-full object-cover object-[center_18%] transition-transform duration-700 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0D315B] to-[#06172E] text-[#8DE0FF]">
