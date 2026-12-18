@@ -2570,3 +2570,18 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
   opacity:1 !important;
 }
 .brand-theme--cyber .faq-accordion-item svg { color:#F08BFF !important; }
+
+
+/* Brand wordmarks for Nursing, Skill and Go: consistent deep-navy lettering, black TM. */
+.brand-theme--nursing .logo-trademark img,
+.brand-theme--skill .logo-trademark img,
+.brand-theme--go .logo-trademark img {
+  filter:brightness(0) saturate(100%) invert(14%) sepia(36%) saturate(1660%) hue-rotate(164deg) brightness(91%) contrast(104%) !important;
+  -webkit-filter:brightness(0) saturate(100%) invert(14%) sepia(36%) saturate(1660%) hue-rotate(164deg) brightness(91%) contrast(104%) !important;
+}
+.brand-theme--nursing .logo-trademark::after,
+.brand-theme--skill .logo-trademark::after,
+.brand-theme--go .logo-trademark::after {
+  color:#000000 !important;
+  text-shadow:none !important;
+}
