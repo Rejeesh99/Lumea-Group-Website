@@ -3196,3 +3196,13 @@ main.brand-theme.brand-theme--cyber section.cyber-audience-section > div > div.g
   opacity:1 !important;
   visibility:visible !important;
 }
+
+
+/* LumeaCyber secondary CTA labels: keep both outlined links pure white. */
+main.brand-theme.brand-theme--cyber .cyber-outline-cta,
+main.brand-theme.brand-theme--cyber .cyber-outline-cta * {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
