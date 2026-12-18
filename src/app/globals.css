@@ -3088,3 +3088,16 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .brand-theme.brand-theme--cyber a[class*="bg-[#D946EF]"] * {
   color:#FFFFFF !important;
 }
+
+
+/* Dedicated high-specificity text colours for the LumeaCyber introduction section. */
+main.brand-theme.brand-theme--cyber section.cyber-intro-section .cyber-intro-kicker {
+  color:#76258D !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-intro-section .cyber-intro-heading {
+  color:#241333 !important;
+}
+main.brand-theme.brand-theme--cyber section.cyber-intro-section .cyber-intro-copy,
+main.brand-theme.brand-theme--cyber section.cyber-intro-section .cyber-intro-copy p {
+  color:#3B2A4B !important;
+}
