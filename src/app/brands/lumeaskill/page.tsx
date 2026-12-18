@@ -132,10 +132,10 @@ export default function LumeaSkillPage() {
       <section className="py-20 bg-charcoal/40 border-y border-graphite/60 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs uppercase tracking-widest font-mono text-[#2563EB] font-semibold">
+            <span className="text-xs uppercase tracking-widest font-mono !text-[#14506F] font-semibold">
               Learner Pathways
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#103B58] font-display">
+            <h2 className="text-3xl sm:text-4xl font-extrabold !text-[#103B58] font-display">
               Who We Equip & Mentor
             </h2>
           </div>
