@@ -34,12 +34,12 @@ export default function LumeaGoPage() {
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight font-display">
+          <h1 className="go-hero-copy text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight font-display">
             Study abroad with<br />
-            <span className="text-[#38BDF8]">clearer information</span> and better preparation.
+            <span className="go-hero-copy__accent">clearer information</span> and better preparation.
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="go-hero-description text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             {brand.lede}
           </p>
 
