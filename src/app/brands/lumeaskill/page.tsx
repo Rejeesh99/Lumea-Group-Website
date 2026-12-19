@@ -69,9 +69,6 @@ export default function LumeaSkillPage() {
         .skill-photo-caption{position:absolute;left:28px;right:28px;bottom:25px;color:white}
         .skill-photo-caption small{display:block;color:#e7c993;letter-spacing:.16em;text-transform:uppercase;font-size:10px;font-weight:800;margin-bottom:8px}
         .skill-photo-caption strong{font-family:Georgia,serif;font-size:25px;font-weight:500}
-        .skill-float-note{position:absolute;left:0;bottom:8px;padding:17px 19px;background:#fffefa;color:var(--pine);box-shadow:0 16px 42px #071c1740;max-width:205px}
-        .skill-float-note b{display:block;font-family:Georgia,serif;font-size:25px;font-weight:500}
-        .skill-float-note span{font-size:11px;color:var(--muted);line-height:1.5}
         .skill-float-stamp{position:absolute;right:0;top:0;width:100px;height:100px;border:1px solid #e5c58f;border-radius:50%;display:grid;place-items:center;text-align:center;color:#e5c58f;font-size:10px;line-height:1.5;letter-spacing:.12em;transform:rotate(10deg)}
         .skill-trust{background:var(--paper);border-bottom:1px solid var(--line)}
         .skill-trust-row{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}
@@ -142,7 +139,7 @@ export default function LumeaSkillPage() {
         .skill-delay{animation-delay:.16s}
         @keyframes skill-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
         @media(max-width:900px){.skill-hero-grid,.skill-native-grid,.skill-why-grid{grid-template-columns:1fr;gap:42px}.skill-hero-art{min-height:430px;max-width:620px;width:100%;margin:auto}.skill-level-grid,.skill-mode-grid{grid-template-columns:repeat(2,1fr)}.skill-native-image{height:360px}.skill-why-grid{gap:30px}}
-        @media(max-width:600px){.skill-wrap{width:min(100% - 34px,1180px)}.skill-hero{padding:54px 0 58px}.skill-hero-grid{gap:30px}.skill-hero h1{font-size:46px}.skill-hero-copy{font-size:14px}.skill-hero-art{min-height:350px}.skill-hero-photo{inset:12px 12px 25px 28px}.skill-float-note{max-width:165px;padding:13px}.skill-float-stamp{width:76px;height:76px;font-size:8px}.skill-trust-row{grid-template-columns:1fr 1fr;gap:0;padding:12px 0}.skill-trust-item{justify-content:flex-start;border-right:0;padding:12px 4px;font-size:11px}.skill-section{padding:68px 0}.skill-section-head{margin-bottom:30px}.skill-level-grid{grid-template-columns:1fr 1fr;gap:9px}.skill-level{padding:18px;min-height:230px}.skill-level-code{font-size:44px}.skill-mode-grid{grid-template-columns:1fr 1fr;gap:9px}.skill-mode{padding:19px 16px;min-height:220px}.skill-mode-icon{margin-bottom:18px}.skill-native-grid{gap:30px}.skill-native-image{height:280px}.skill-native-points{grid-template-columns:1fr}.skill-ai-band{padding:55px 0}.skill-ai-inner{grid-template-columns:1fr;gap:22px}.skill-ai-icon{width:76px;height:76px}.skill-exam-grid{grid-template-columns:1fr}.skill-exam{min-height:210px}.skill-final{padding:65px 0}.skill-hero-actions .skill-btn{width:100%}}
+        @media(max-width:600px){.skill-wrap{width:min(100% - 34px,1180px)}.skill-hero{padding:54px 0 58px}.skill-hero-grid{gap:30px}.skill-hero h1{font-size:46px}.skill-hero-copy{font-size:14px}.skill-hero-art{min-height:350px}.skill-hero-photo{inset:12px 12px 25px 28px}.skill-float-stamp{width:76px;height:76px;font-size:8px}.skill-trust-row{grid-template-columns:1fr 1fr;gap:0;padding:12px 0}.skill-trust-item{justify-content:flex-start;border-right:0;padding:12px 4px;font-size:11px}.skill-section{padding:68px 0}.skill-section-head{margin-bottom:30px}.skill-level-grid{grid-template-columns:1fr 1fr;gap:9px}.skill-level{padding:18px;min-height:230px}.skill-level-code{font-size:44px}.skill-mode-grid{grid-template-columns:1fr 1fr;gap:9px}.skill-mode{padding:19px 16px;min-height:220px}.skill-mode-icon{margin-bottom:18px}.skill-native-grid{gap:30px}.skill-native-image{height:280px}.skill-native-points{grid-template-columns:1fr}.skill-ai-band{padding:55px 0}.skill-ai-inner{grid-template-columns:1fr;gap:22px}.skill-ai-icon{width:76px;height:76px}.skill-exam-grid{grid-template-columns:1fr}.skill-exam{min-height:210px}.skill-final{padding:65px 0}.skill-hero-actions .skill-btn{width:100%}}
         @media(prefers-reduced-motion:reduce){.skill-new *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
       `}</style>
 
@@ -163,7 +160,6 @@ export default function LumeaSkillPage() {
               <div className="skill-photo-shade"/>
               <div className="skill-photo-caption"><small>Learn · Practise · Connect</small><strong>More than a class. A language experience.</strong></div>
             </div>
-            <div className="skill-float-note"><b>Deutsch</b><span>From your first words to confident communication.</span></div>
             <div className="skill-float-stamp">LEARN<br/>WITH<br/>PURPOSE</div>
           </div>
         </div>
