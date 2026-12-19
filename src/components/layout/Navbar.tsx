@@ -135,21 +135,10 @@ export function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cerulean rounded-lg p-1">
             <div className="relative h-10 w-auto flex items-center">
-              {/* Official LUMEA Group white logo */}
-              <img
-                src="/logos/lumea-group-crop.png"
-                alt="LUMEA Group"
-                className="h-9 w-auto object-contain hidden sm:block"
-              />
-              <span aria-label="Trademark" className="hidden sm:inline ml-1.5 -mt-4 text-[9px] font-semibold text-white">™</span>
-              <div className="flex items-center gap-2 sm:hidden">
-                <img
-                  src="/logos/lumea-group-mark.png"
-                  alt="LUMEA Group"
-                  className="h-8 w-auto object-contain"
-                />
-                <span className="font-display font-extrabold text-lg tracking-wider text-white">LUMEA<span aria-label="Trademark" className="ml-2 inline-block -translate-y-2 text-[8px] font-semibold">™</span></span>
-              </div>
+              <span className="lumea-logo-lockup lumea-header-logo">
+                <img src="/logos/lumea-group-white.png" alt="LUMEA Group" className="h-9 w-auto object-contain" />
+                <sup aria-label="Trademark">™</sup>
+              </span>
             </div>
           </Link>
 
