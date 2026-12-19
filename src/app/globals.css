@@ -4680,3 +4680,61 @@ main.cyber-v4 .cv4-inline-link{color:#FF791B!important;-webkit-text-fill-color:#
     background:linear-gradient(135deg,#BDEFE3 0%,#C5F2E8 52%,#D0F4EC 100%) !important;
   }
 }
+
+
+/* HARD OVERRIDE: LumeaNursing must render mint, including legacy teak modules. */
+.brand-theme.brand-theme--nursing.nursing-page,
+.brand-theme--nursing.nursing-page {
+  background-color:#BDEFE3 !important;
+  background-image:linear-gradient(135deg,#BDEFE3 0%,#C5F2E8 52%,#DDF7EF 100%) !important;
+}
+.brand-theme--nursing.nursing-page .nursing-learning-pathway,
+.brand-theme--nursing.nursing-page .nursing-institution,
+.brand-theme--nursing.nursing-page .nursing-hero,
+.brand-theme--nursing.nursing-page .nursing-section,
+.brand-theme--nursing.nursing-page .nursing-learning-showcase,
+.brand-theme--nursing.nursing-page .nursing-standards,
+.brand-theme--nursing.nursing-page .nursing-audience-section,
+.brand-theme--nursing.nursing-page .nursing-knowledge,
+.brand-theme--nursing.nursing-page .nursing-final-cta,
+.brand-theme--nursing.nursing-page .nursing-intro-strip {
+  background-color:#C9F2E8 !important;
+  background-image:linear-gradient(145deg,#BDEFE3 0%,#C9F2E8 55%,#E0F8F1 100%) !important;
+  color:#073B3D !important;
+}
+.brand-theme--nursing.nursing-page .nursing-learning-pathway *,
+.brand-theme--nursing.nursing-page .nursing-institution * {
+  --nursing-ink:#073B3D;
+  --nursing-muted:#315D5B;
+}
+.brand-theme--nursing.nursing-page .nursing-pathway-heading h2,
+.brand-theme--nursing.nursing-page .nursing-institution-copy h2,
+.brand-theme--nursing.nursing-page .nursing-pathway-step h3,
+.brand-theme--nursing.nursing-page .nursing-institution-points strong {
+  color:#073B3D !important;
+}
+.brand-theme--nursing.nursing-page .nursing-pathway-heading h2 em,
+.brand-theme--nursing.nursing-page .nursing-institution-points svg {
+  color:#078F83 !important;
+}
+.brand-theme--nursing.nursing-page .nursing-pathway-heading p,
+.brand-theme--nursing.nursing-page .nursing-pathway-step p,
+.brand-theme--nursing.nursing-page .nursing-institution-copy > p,
+.brand-theme--nursing.nursing-page .nursing-institution-points > div {
+  color:#315D5B !important;
+}
+.brand-theme--nursing.nursing-page .nursing-pathway-step > span {
+  background:#E7FAF4 !important;
+  border-color:#078F83 !important;
+  color:#08766D !important;
+}
+.brand-theme--nursing.nursing-page .nursing-pathway-steps::before {
+  background:linear-gradient(90deg,transparent,#54BFB0 12%,#54BFB0 88%,transparent) !important;
+}
+.brand-theme--nursing.nursing-page .nursing-image-stamp {
+  background:#087F77 !important;
+  color:#F1FFFC !important;
+}
+.brand-theme--nursing.nursing-page .nursing-image-stamp * {
+  color:#F1FFFC !important;
+}
