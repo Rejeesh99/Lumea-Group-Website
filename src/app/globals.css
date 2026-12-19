@@ -4746,3 +4746,10 @@ main.cyber-v4 .cv4-inline-link{color:#FF791B!important;-webkit-text-fill-color:#
   color:#000000 !important;
   opacity:1 !important;
 }
+
+
+/* LumeaNursing hero floating label: keep “with compassion” white. */
+.brand-theme--nursing.nursing-page .nursing-hero-float--top strong {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
