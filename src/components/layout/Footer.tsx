@@ -16,12 +16,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-graphite/60">
           {/* Col 1: Group Identity & Philosophy (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <img
-                src="/logos/lumea-group-crop.png"
-                alt="LUMEA Group"
-                className="h-10 w-auto object-contain"
-              />
+            <Link href="/" className="inline-flex items-start">
+              <span className="lumea-logo-lockup lumea-footer-logo">
+                <img src="/logos/lumea-group-white.png" alt="LUMEA Group" className="h-10 w-auto object-contain" />
+                <sup aria-label="Trademark">™</sup>
+              </span>
             </Link>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
@@ -57,43 +56,19 @@ export function Footer() {
           {/* Col 2: Four Operating Brands (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs uppercase tracking-widest font-bold text-white mb-3">Operating Brands</h4>
-            <ul className="space-y-2.5 text-xs">
-              <li>
-                <Link href="/brands/lumeacyber" className="group flex items-center justify-between text-slate-300 hover:text-white">
-                  <div>
-                    <span className="font-semibold text-white group-hover:text-cerulean transition-colors">LumeaCyber</span>
-                    <span className="block text-[11px] text-silver">Cybersecurity, AI & Data Science</span>
-                  </div>
-                  <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-cerulean/10 text-cerulean border border-cerulean/30">Flagship</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/brands/lumeanursing" className="group flex items-center justify-between text-slate-300 hover:text-white">
-                  <div>
-                    <span className="font-semibold text-white group-hover:text-[#2DD4BF] transition-colors">LumeaNursing</span>
-                    <span className="block text-[11px] text-silver">App-Based Nursing Learning</span>
-                  </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#2DD4BF]" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/brands/lumeaskill" className="group flex items-center justify-between text-slate-300 hover:text-white">
-                  <div>
-                    <span className="font-semibold text-white group-hover:text-[#2563EB] transition-colors">LumeaSkill</span>
-                    <span className="block text-[11px] text-silver">Skills, Languages & Careers</span>
-                  </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#2563EB]" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/brands/lumeago" className="group flex items-center justify-between text-slate-300 hover:text-white">
-                  <div>
-                    <span className="font-semibold text-white group-hover:text-[#0E91C8] transition-colors">LumeaGo</span>
-                    <span className="block text-[11px] text-silver">Global Education Guidance</span>
-                  </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#0E91C8]" />
-                </Link>
-              </li>
+            <ul className="space-y-3 text-xs">
+              {Object.values(BRANDS).map((brand) => (
+                <li key={brand.id}>
+                  <Link href={`/brands/${brand.slug}`} className="footer-brand-link group flex items-center justify-between gap-2">
+                    <span className="footer-brand-lockup">
+                      <img src={brand.logoUrl} alt={brand.name} />
+                      <sup aria-label="Trademark">™</sup>
+                    </span>
+                    {brand.isFlagship && <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-cerulean/10 text-cerulean border border-cerulean/30">Flagship</span>}
+                  </Link>
+                  <span className="block mt-1 text-[11px] text-slate-300">{brand.category}</span>
+                </li>
+              ))}
               <li className="pt-2 border-t border-graphite/40">
                 <Link href="/brands" className="text-cerulean font-semibold hover:underline inline-flex items-center gap-1">
                   <span>View Brand Architecture</span>
