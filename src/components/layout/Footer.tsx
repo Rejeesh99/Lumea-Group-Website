@@ -7,7 +7,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-jet border-t border-graphite/80 text-silver text-sm relative overflow-hidden">
+    <footer className="lumea-site-footer bg-jet border-t border-graphite/80 text-silver text-sm relative overflow-hidden">
       {/* Decorative top ambient glow */}
       <div className="absolute top-0 left-1/4 w-96 h-24 bg-cerulean/5 blur-3xl pointer-events-none" />
 
