@@ -4174,3 +4174,9 @@ body:has(main.cyber-v4) .lumea-topbar svg,
 body:has(main.cyber-v4) .lumea-site-header .lumea-main-nav button svg{color:#FF791B}
 body:has(main.cyber-v4) .lumea-site-header .lumea-main-nav a:focus-visible,
 body:has(main.cyber-v4) .lumea-site-header .lumea-main-nav button:focus-visible{outline-color:#FF6B00!important}
+
+
+/* Layout completeness for the two-column introduction block. */
+main.cyber-v4 .cv4-intro-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:90px;align-items:start}
+@media(max-width:1000px){main.cyber-v4 .cv4-intro-grid{gap:45px}}
+@media(max-width:760px){main.cyber-v4 .cv4-intro-grid{grid-template-columns:1fr;gap:30px}}
