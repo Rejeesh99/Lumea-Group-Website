@@ -101,7 +101,7 @@ export function Navbar() {
   return (
     <>
       {/* Top Banner / Micro bar */}
-      <div className="bg-jet border-b border-graphite/40 py-1.5 px-4 text-xs text-silver hidden md:block">
+      <div className="lumea-topbar bg-jet border-b border-graphite/40 py-1.5 px-4 text-xs text-silver hidden md:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5 text-slate-300">
@@ -125,7 +125,7 @@ export function Navbar() {
 
       {/* Main Sticky Navbar */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
+        className={`lumea-site-header sticky top-0 z-40 transition-all duration-300 ${
           scrolled
             ? 'bg-jet/90 backdrop-blur-md border-b border-graphite/80 py-3 shadow-glass'
             : 'bg-jet/60 backdrop-blur-sm border-b border-graphite/30 py-4'
@@ -154,7 +154,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex flex-nowrap items-center gap-0 whitespace-nowrap">
+          <nav className="lumea-main-nav hidden lg:flex flex-nowrap items-center gap-0 whitespace-nowrap">
             <Link
               href="/"
               className={`px-2 py-2 rounded-lg text-[13px] leading-none whitespace-nowrap font-medium transition-colors ${
@@ -385,7 +385,7 @@ export function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 top-[65px] z-30 bg-jet/98 backdrop-blur-xl border-t border-graphite lg:hidden overflow-y-auto p-6 space-y-6">
+        <div className="lumea-mobile-drawer fixed inset-0 top-[65px] z-30 bg-jet/98 backdrop-blur-xl border-t border-graphite lg:hidden overflow-y-auto p-6 space-y-6">
           <div className="space-y-1">
             <Link
               href="/"
