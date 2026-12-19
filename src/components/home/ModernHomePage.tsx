@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import {
   ArrowRight, ArrowUpRight, ShieldCheck, HeartPulse, Languages,
-  Globe2, Cpu, Users, Sparkles, CheckCircle2
+  Globe2, Cpu, Sparkles, CheckCircle2
 } from 'lucide-react';
 import { BRANDS, CONTACT_INFO, GROUP_SOLUTIONS } from '@/data/brands';
 
@@ -76,7 +77,7 @@ export default function ModernHomePage() {
               const visual = brandVisuals[id];
               const Icon = brandIcons[id];
               return (
-                <Link href={`/brands/${brand.slug}`} className={`redesign-brand-card redesign-brand-card-${id}`} key={id} style={{ '--brand-accent': brand.accentColor } as React.CSSProperties}>
+                <Link href={`/brands/${brand.slug}`} className={`redesign-brand-card redesign-brand-card-${id}`} key={id} style={{ '--brand-accent': brand.accentColor } as CSSProperties}>
                   <div className="redesign-brand-image"><img src={visual.image} alt={visual.eyebrow} /><span className="redesign-card-number">0{index + 1}</span><span className="redesign-card-arrow"><ArrowUpRight size={19} /></span></div>
                   <div className="redesign-brand-content">
                     <div className="redesign-brand-topline"><span className="redesign-brand-icon"><Icon size={17} /></span><span>{visual.eyebrow}</span></div>
