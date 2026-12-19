@@ -3529,3 +3529,109 @@ header.lumea-site-header nav.lumea-main-nav svg { color:#A8C9D0 !important; opac
  .redesign-orbit-section { padding:70px 0; }
  .redesign-brand-logo-skill,.redesign-brand-logo-go { width:185px !important; min-width:0; height:44px !important; }
 }
+
+
+/* LumeaCyber dedicated security visual identity — midnight, electric cyan and signal green. */
+main.brand-theme.brand-theme--cyber {
+  --cyber-cyan:#48D8F0; --cyber-green:#75F0B4; --cyber-ink:#071522;
+  color:#F1F7FA !important;
+  background:linear-gradient(180deg,#071522 0%,#0A1C2B 42%,#0C2030 100%) !important;
+}
+main.brand-theme.brand-theme--cyber .cyber-command-hero {
+  position:relative; isolation:isolate; overflow:hidden; color:#FFFFFF;
+  background:radial-gradient(ellipse at 78% 42%,rgba(0,180,220,.17),transparent 36%),linear-gradient(115deg,#061421 0%,#0A1C2D 52%,#0A2632 100%);
+}
+main.brand-theme.brand-theme--cyber .cyber-hero-gridlines {
+  position:absolute; inset:0; z-index:-1; opacity:.2;
+  background-image:linear-gradient(rgba(72,216,240,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(72,216,240,.14) 1px,transparent 1px);
+  background-size:48px 48px; mask-image:linear-gradient(90deg,#000,transparent 92%);
+}
+main.brand-theme.brand-theme--cyber .cyber-hero-glow { position:absolute; z-index:-1; width:500px;height:500px;border-radius:50%;filter:blur(80px);pointer-events:none; }
+main.brand-theme.brand-theme--cyber .cyber-glow-one { right:4%;top:8%;background:rgba(0,190,226,.12); }
+main.brand-theme.brand-theme--cyber .cyber-glow-two { left:-250px;bottom:-330px;background:rgba(29,210,151,.1); }
+main.brand-theme.brand-theme--cyber .cyber-live-label {
+  display:inline-flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid rgba(72,216,240,.28);border-radius:4px;
+  color:#9CECF5;background:rgba(11,45,61,.76);font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.14em;
+}
+main.brand-theme.brand-theme--cyber .cyber-live-dot { width:7px;height:7px;border-radius:50%;background:#75F0B4;box-shadow:0 0 0 5px rgba(117,240,180,.12),0 0 14px #75F0B4; }
+main.brand-theme.brand-theme--cyber .cyber-hero-logo { display:block;width:max-content;margin:25px 0 17px;padding-right:1.4rem; }
+main.brand-theme.brand-theme--cyber .cyber-hero-logo img { display:block;width:auto;height:clamp(42px,5vw,62px);max-width:min(76vw,340px);object-fit:contain; }
+main.brand-theme.brand-theme--cyber .cyber-hero-copy h1 { margin:0;color:#FFFFFF;font-size:clamp(42px,5vw,66px);font-weight:800;letter-spacing:-.055em;line-height:1.04; }
+main.brand-theme.brand-theme--cyber .cyber-hero-copy h1 span { color:#65DDF0; }
+main.brand-theme.brand-theme--cyber .cyber-hero-lede { max-width:590px;margin:22px 0 0;color:#D9E8EF;font-size:16px;line-height:1.85; }
+main.brand-theme.brand-theme--cyber .cyber-hero-actions { display:flex;flex-wrap:wrap;gap:12px;margin-top:29px; }
+main.brand-theme.brand-theme--cyber .cyber-primary-action,main.brand-theme.brand-theme--cyber .cyber-secondary-action {
+  display:inline-flex;min-height:49px;align-items:center;justify-content:center;gap:10px;padding:0 19px;border-radius:4px;
+  font-size:12px;font-weight:800;text-decoration:none;transition:transform .25s ease,background .25s ease,border-color .25s ease;
+}
+main.brand-theme.brand-theme--cyber .cyber-primary-action { color:#041923;background:#70E7D0;box-shadow:0 10px 30px rgba(30,213,188,.15); }
+main.brand-theme.brand-theme--cyber .cyber-primary-action:hover { color:#041923;background:#A0F4E5;transform:translateY(-2px); }
+main.brand-theme.brand-theme--cyber .cyber-secondary-action { color:#F4FAFC;border:1px solid rgba(120,203,221,.38);background:rgba(255,255,255,.045); }
+main.brand-theme.brand-theme--cyber .cyber-secondary-action:hover { color:#FFFFFF;border-color:#65DDF0;background:rgba(72,216,240,.1);transform:translateY(-2px); }
+main.brand-theme.brand-theme--cyber .cyber-hero-proof { display:flex;flex-wrap:wrap;gap:16px;margin-top:34px; }
+main.brand-theme.brand-theme--cyber .cyber-hero-proof span { display:inline-flex;align-items:center;gap:7px;color:#D4E3E9;font-size:10px;font-weight:650; }
+main.brand-theme.brand-theme--cyber .cyber-hero-proof svg { color:#75F0B4; }
+main.brand-theme.brand-theme--cyber .cyber-visual-stage {
+  position:relative;min-height:460px;overflow:hidden;border:1px solid rgba(72,216,240,.3);border-radius:8px;
+  background:#081A28;box-shadow:0 25px 80px rgba(0,0,0,.42),0 0 50px rgba(0,183,220,.08);
+}
+main.brand-theme.brand-theme--cyber .cyber-visual-image { position:absolute;inset:0;overflow:hidden; }
+main.brand-theme.brand-theme--cyber .cyber-visual-image::after { content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,17,27,.05) 15%,rgba(4,17,27,.42) 65%,#061622 100%),linear-gradient(90deg,rgba(4,17,27,.22),transparent); }
+main.brand-theme.brand-theme--cyber .cyber-visual-image img { width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(.75) contrast(1.08); }
+main.brand-theme.brand-theme--cyber .cyber-radar-ring { position:absolute;left:50%;top:45%;aspect-ratio:1;border:1px solid rgba(72,216,240,.28);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none; }
+main.brand-theme.brand-theme--cyber .cyber-radar-ring-one { width:58%; }
+main.brand-theme.brand-theme--cyber .cyber-radar-ring-two { width:38%;border-style:dashed;border-color:rgba(117,240,180,.32); }
+main.brand-theme.brand-theme--cyber .cyber-scan-line { position:absolute;left:0;right:0;top:12%;height:2px;background:linear-gradient(90deg,transparent,rgba(72,216,240,.9),transparent);box-shadow:0 0 18px rgba(72,216,240,.7);opacity:.75; }
+main.brand-theme.brand-theme--cyber .cyber-status-card { position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid rgba(117,208,220,.3);border-radius:5px;color:#FFFFFF;background:rgba(5,23,35,.9);box-shadow:0 12px 35px rgba(0,0,0,.28);backdrop-filter:blur(12px); }
+main.brand-theme.brand-theme--cyber .cyber-status-top { top:22px;left:20px;right:20px; }
+main.brand-theme.brand-theme--cyber .cyber-status-bottom { right:20px;bottom:62px; }
+main.brand-theme.brand-theme--cyber .cyber-status-icon { display:grid;width:34px;height:34px;flex:none;place-items:center;border-radius:4px;color:#70E7D0;background:rgba(72,216,240,.12); }
+main.brand-theme.brand-theme--cyber .cyber-status-card span:nth-child(2) { display:grid;gap:3px; }
+main.brand-theme.brand-theme--cyber .cyber-status-card small { color:#9BC3CE;font:700 8px/1.4 ui-monospace,monospace;letter-spacing:.12em; }
+main.brand-theme.brand-theme--cyber .cyber-status-card strong { color:#FFFFFF;font-size:11px; }
+main.brand-theme.brand-theme--cyber .cyber-status-card i { margin-left:auto;color:#75F0B4;font:800 8px ui-monospace,monospace;font-style:normal;letter-spacing:.12em; }
+main.brand-theme.brand-theme--cyber .cyber-node { position:absolute;z-index:2;display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(117,240,180,.55);border-radius:50%;color:#9BF5D0;background:rgba(4,26,38,.92);box-shadow:0 0 20px rgba(72,216,240,.2); }
+main.brand-theme.brand-theme--cyber .cyber-node-a { top:34%;left:23%; }
+main.brand-theme.brand-theme--cyber .cyber-node-b { top:48%;right:18%; }
+main.brand-theme.brand-theme--cyber .cyber-node-c { bottom:27%;left:42%; }
+main.brand-theme.brand-theme--cyber .cyber-visual-caption { position:absolute;z-index:2;left:22px;bottom:18px;display:grid;gap:4px; }
+main.brand-theme.brand-theme--cyber .cyber-visual-caption span { color:#78E8D0;font:800 8px ui-monospace,monospace;letter-spacing:.16em; }
+main.brand-theme.brand-theme--cyber .cyber-visual-caption strong { color:#FFFFFF;font-size:15px; }
+main.brand-theme.brand-theme--cyber .cyber-hero-bottomline { display:flex;justify-content:space-around;gap:12px;padding:14px 22px;border-top:1px solid rgba(72,216,240,.17);color:#A9C5CF;background:rgba(4,17,27,.72);font:700 8px ui-monospace,monospace;letter-spacing:.12em; }
+main.brand-theme.brand-theme--cyber .cyber-intro-section { border-color:rgba(72,216,240,.16)!important;background:linear-gradient(90deg,rgba(12,40,55,.86),rgba(8,26,39,.88))!important; }
+main.brand-theme.brand-theme--cyber .cyber-intro-kicker,main.brand-theme.brand-theme--cyber :is(.cyber-service-section,.cyber-learning-section,.cyber-process-section,.cyber-audience-section,.cyber-faq-section) > div > div > span { color:#70E7D0!important;-webkit-text-fill-color:#70E7D0!important; }
+main.brand-theme.brand-theme--cyber .cyber-intro-heading,main.brand-theme.brand-theme--cyber :is(.cyber-service-section,.cyber-learning-section,.cyber-process-section,.cyber-audience-section,.cyber-faq-section) h2 { color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important; }
+main.brand-theme.brand-theme--cyber .cyber-intro-copy p,main.brand-theme.brand-theme--cyber :is(.cyber-service-section,.cyber-learning-section,.cyber-process-section,.cyber-audience-section) p { color:#D9E5EB!important;-webkit-text-fill-color:#D9E5EB!important; }
+main.brand-theme.brand-theme--cyber :is(.cyber-service-section,.cyber-learning-section,.cyber-process-section,.cyber-audience-section,.cyber-faq-section) article,
+main.brand-theme.brand-theme--cyber .cyber-learning-section .grid > div {
+  border-color:rgba(72,216,240,.22)!important;background:linear-gradient(145deg,#102B3B,#0B1D2B)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.12);
+}
+main.brand-theme.brand-theme--cyber :is(.cyber-service-section,.cyber-learning-section,.cyber-process-section,.cyber-audience-section) h3 { color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important; }
+main.brand-theme.brand-theme--cyber .cyber-service-section article > div:first-child { color:#70E7D0!important;background:rgba(72,216,240,.1)!important; }
+main.brand-theme.brand-theme--cyber .cyber-process-section article span { color:#75F0B4!important; }
+main.brand-theme.brand-theme--cyber .cyber-audience-section article { border-left:3px solid #45CFE3!important; }
+main.brand-theme.brand-theme--cyber .cyber-faq-section { border-color:rgba(72,216,240,.2)!important;background:#071522!important; }
+main.brand-theme.brand-theme--cyber .cyber-faq-section [data-state],main.brand-theme.brand-theme--cyber .cyber-faq-section button { color:#FFFFFF!important; }
+main.brand-theme.brand-theme--cyber .cyber-faq-section p { color:#DCE8ED!important; }
+main.brand-theme.brand-theme--cyber .cyber-outline-cta { color:#FFFFFF!important;background:#102B3B!important;border-color:rgba(72,216,240,.45)!important; }
+main.brand-theme.brand-theme--cyber .cyber-outline-cta:hover { border-color:#70E7D0!important; }
+@media (prefers-reduced-motion:no-preference) {
+ main.brand-theme.brand-theme--cyber .cyber-scan-line { animation:cyber-scan 5.5s ease-in-out infinite alternate; }
+ main.brand-theme.brand-theme--cyber .cyber-node { animation:cyber-node-pulse 3.2s ease-in-out infinite; }
+ main.brand-theme.brand-theme--cyber .cyber-node-b { animation-delay:1s; }
+ main.brand-theme.brand-theme--cyber .cyber-node-c { animation-delay:2s; }
+ main.brand-theme.brand-theme--cyber .cyber-visual-stage { animation:cyber-float 8s ease-in-out infinite; }
+}
+@keyframes cyber-scan { from{top:12%;opacity:.25} to{top:78%;opacity:.9} }
+@keyframes cyber-node-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(72,216,240,.08)} 50%{box-shadow:0 0 0 9px rgba(72,216,240,.08),0 0 24px rgba(72,216,240,.28)} }
+@keyframes cyber-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@media(max-width:760px) {
+ main.brand-theme.brand-theme--cyber .cyber-visual-stage { min-height:350px; }
+ main.brand-theme.brand-theme--cyber .cyber-hero-bottomline { justify-content:center;flex-wrap:wrap;font-size:7px; }
+ main.brand-theme.brand-theme--cyber .cyber-status-bottom { right:12px;bottom:50px; }
+ main.brand-theme.brand-theme--cyber .cyber-hero-proof { gap:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ main.brand-theme.brand-theme--cyber .cyber-scan-line,main.brand-theme.brand-theme--cyber .cyber-node,main.brand-theme.brand-theme--cyber .cyber-visual-stage { animation:none!important; }
+}
