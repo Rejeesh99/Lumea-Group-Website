@@ -14,7 +14,7 @@ const brandVisuals = {
   skill: { image: '/images/home-skill-study.jpg', eyebrow: 'LANGUAGES · PROFESSIONAL SKILLS', description: 'Building practical communication and career skills for a connected world.' },
   go: { image: '/images/home-global-horizons.jpg', eyebrow: 'GLOBAL EDUCATION', description: 'Helping students and families make informed decisions about international study.' },
 };
-const brandLogoAssets: Record<string, string> = { cyber: '/logos/lumea-cyber-crop.png', nursing: '/logos/lumea-nursing-crop.png', skill: '/logos/lumea-skill-wordmark.svg', go: '/logos/lumea-go-wordmark.svg' };
+const brandLogoAssets: Record<string, string> = { cyber: '/logos/lumea-cyber-crop.png', nursing: '/logos/lumea-nursing-crop.png', skill: '/logos/lumea-skill-crop.png', go: '/logos/lumea-go-crop.png' };
 const capabilityIcons = [ShieldCheck, Cpu, HeartPulse];
 const brandIcons = { cyber: ShieldCheck, nursing: HeartPulse, skill: Languages, go: Globe2 };
 
@@ -85,7 +85,7 @@ export default function ModernHomePage() {
                   <div className="redesign-brand-image"><img src={visual.image} alt={visual.eyebrow} /><span className="redesign-card-number">0{index + 1}</span><span className="redesign-card-arrow"><ArrowUpRight size={19} /></span></div>
                   <div className="redesign-brand-content">
                     <div className="redesign-brand-topline"><span className="redesign-brand-icon"><Icon size={17} /></span><span>{visual.eyebrow}</span></div>
-                    <img className={`redesign-brand-logo redesign-brand-logo-${id}`} src={brandLogoAssets[id]} alt={brand.name} />
+                    <span className={`redesign-brand-logo-lockup redesign-brand-logo-lockup-${id}`}><img className={`redesign-brand-logo redesign-brand-logo-${id}`} src={brandLogoAssets[id]} alt={brand.name} /><sup aria-label="Trademark">™</sup></span>
                     <h3>{brand.tagline}</h3>
                     <p>{visual.description}</p>
                     <span className="redesign-card-link">Explore {brand.name} <ArrowRight size={15} /></span>
