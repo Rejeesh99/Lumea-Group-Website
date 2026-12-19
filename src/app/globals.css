@@ -5156,3 +5156,28 @@ main.cyber-v4 .cv4-art-coordinate {
 .lumea-site-footer .grid.grid-cols-1 > div svg {
   opacity:1;
 }
+
+
+/* Unified logo lockups: full wordmarks, clear trademark placement and responsive sizing. */
+.lumea-logo-lockup{position:relative;display:inline-flex;align-items:flex-start;line-height:0;padding-right:13px}
+.lumea-logo-lockup>sup{position:absolute;top:-5px;right:0;font:800 10px/1 Arial,sans-serif;color:#fff}
+.lumea-header-logo{align-items:center}
+.lumea-header-logo>sup{top:0;right:0;transform:translate(2px,-5px);font-size:10px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.lumea-footer-logo>sup{top:-4px;right:0;font-size:10px;color:#fff}
+.redesign-brand-logo-lockup{position:relative;display:inline-flex;align-items:flex-start;max-width:100%;margin:17px 0 10px;padding-right:12px;line-height:0}
+.redesign-brand-logo-lockup .redesign-brand-logo{margin:0;max-width:min(100%,220px);height:48px;width:auto;object-fit:contain;object-position:left center}
+.redesign-brand-logo-lockup>sup{position:absolute;top:-5px;right:0;color:#173B5B;font:800 10px/1 Arial,sans-serif}
+.cv4-logo-lockup{position:relative;display:inline-flex;align-items:flex-start;padding-right:16px}
+.cv4-logo-lockup>sup{position:absolute;top:0;right:0;color:#fff;font:800 12px/1 Arial,sans-serif;text-shadow:0 1px 5px rgba(0,0,0,.5)}
+.footer-brand-link{min-height:31px}
+.footer-brand-lockup{position:relative;display:inline-flex;align-items:flex-start;padding-right:12px;line-height:0}
+.footer-brand-lockup img{display:block;width:auto;height:29px;max-width:142px;object-fit:contain;object-position:left center}
+.footer-brand-lockup sup{position:absolute;top:-4px;right:0;color:#fff;font:800 9px/1 Arial,sans-serif}
+.lumea-site-footer .footer-brand-link:hover .footer-brand-lockup sup{color:#8FE0D2}
+.lumea-site-footer .footer-brand-link:hover img{filter:drop-shadow(0 0 5px rgba(143,224,210,.28))}
+.lumea-site-header .lumea-header-logo img{max-width:132px}
+@media(max-width:640px){
+ .lumea-header-logo img{max-width:118px;height:32px}
+ .redesign-brand-logo-lockup .redesign-brand-logo{height:44px;max-width:185px}
+ .footer-brand-lockup img{height:26px}
+}
