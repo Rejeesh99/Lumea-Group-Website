@@ -2,8 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  Activity, AlertCircle, ArrowRight, BookOpen, CheckCircle2, GraduationCap,
-  HeartHandshake, HeartPulse, Stethoscope, Users, ShieldCheck, Sparkles,
+  Activity, ArrowRight, BookOpen, Brain, CheckCircle2, ClipboardCheck,
+  GraduationCap, HeartHandshake, HeartPulse, Laptop, Lightbulb, ShieldCheck,
+  Stethoscope, Users, Video, Sparkles, Building2, Compass,
 } from 'lucide-react';
 import { BRANDS } from '@/data/brands';
 import { StatusBadge } from '@/components/ui/StatusBadge';
@@ -11,186 +12,178 @@ import { Accordion } from '@/components/ui/Accordion';
 
 export const metadata: Metadata = {
   title: 'LumeaNursing — App-Based Nursing Learning Platform',
-  description: 'An app-based nursing learning platform with digital resources and clinical learning support for nursing students and professionals.',
+  description: 'Accessible app-based nursing learning resources for students, practising nurses, educators and healthcare institutions.',
 };
 
-const solutionIcons = [BookOpen, Stethoscope, GraduationCap, Users];
-const reasons = [
-  { icon: ShieldCheck, title: 'Trusted Care', text: 'Learning resources designed around responsible, supportive healthcare education.' },
-  { icon: HeartHandshake, title: 'Skilled Professionals', text: 'Support for students and practising nurses as they strengthen their knowledge.' },
-  { icon: Activity, title: 'Better Outcomes', text: 'Build confidence through accessible learning and practical knowledge refreshers.' },
-  { icon: Users, title: 'Community Focus', text: 'A learning ecosystem for students, nurses, colleges and healthcare institutions.' },
+const pillars = [
+  { icon: BookOpen, number: '01', title: 'Learn with clarity', text: 'Approachable learning resources that help make complex nursing concepts easier to understand and revisit.' },
+  { icon: Brain, number: '02', title: 'Strengthen clinical thinking', text: 'Case-led learning and knowledge checks that encourage thoughtful decisions and deeper understanding.' },
+  { icon: HeartHandshake, number: '03', title: 'Grow with confidence', text: 'A supportive learning journey for students and practising professionals at different stages of their careers.' },
 ];
+
+const learningFormats = [
+  { icon: Video, title: 'Guided learning resources', text: 'Clear, structured learning material to revisit important nursing concepts at your own pace.' },
+  { icon: ClipboardCheck, title: 'Knowledge checks', text: 'Practice-oriented activities that help learners review understanding and identify topics to strengthen.' },
+  { icon: Activity, title: 'Clinical scenarios', text: 'Scenario-led learning that encourages observation, prioritisation and considered clinical reasoning.' },
+  { icon: Laptop, title: 'App-based access', text: 'A digital learning experience designed to make supplementary resources easier to access across your day.' },
+];
+
+const audiences = [
+  { icon: GraduationCap, title: 'Nursing students', text: 'Build a stronger foundation, revisit key concepts and support your academic learning journey.' },
+  { icon: Stethoscope, title: 'Practising nurses', text: 'Refresh professional knowledge and continue learning alongside the demands of practice.' },
+  { icon: Building2, title: 'Colleges & institutions', text: 'Explore digital learning support that can complement teaching, faculty guidance and existing programmes.' },
+];
+
+const resourceTopics = ['Foundational nursing concepts', 'Clinical reasoning & case learning', 'Medication and dosage knowledge', 'Patient communication & care', 'Professional ethics and documentation', 'Continuing knowledge development'];
 
 export default function LumeaNursingPage() {
   const brand = BRANDS.nursing;
 
   return (
-    <div className="brand-theme brand-theme--nursing nursing-page">
-      <section className="nursing-hero">
+    <main className="brand-theme brand-theme--nursing nursing-page">
+      <section className="nursing-hero" id="top">
         <div className="nursing-hero-copy">
           <div className="nursing-brand-lockup"><span className="logo-trademark"><img src={brand.logoUrl} alt="LumeaNursing" /></span></div>
-          <span className="nursing-kicker"><HeartPulse size={16} /> APP-BASED NURSING LEARNING</span>
-          <h1>Better nursing education, <span>built with care.</span></h1>
-          <p>Empowering nursing students with modern digital tools and an app-based learning platform.</p>
-          <Link href="/contact?brand=nursing" className="nursing-button">
-            Explore LumeaNursing <ArrowRight size={17} />
-          </Link>
-          <div className="nursing-hero-note"><span /> Learning that supports those who care.</div>
+          <span className="nursing-kicker"><HeartPulse size={15} /> LEARNING FOR THE PEOPLE WHO CARE</span>
+          <h1>Learn with purpose.<br /><span>Care with confidence.</span></h1>
+          <p>LumeaNursing is an app-based learning platform created to support nursing students and professionals with accessible knowledge, thoughtful learning resources and a stronger connection between theory and practice.</p>
+          <div className="nursing-hero-actions">
+            <Link href="/contact?brand=nursing" className="nursing-button">Connect with our team <ArrowRight size={17} /></Link>
+            <a href="#learning" className="nursing-text-link">Explore the learning experience <ArrowRight size={16} /></a>
+          </div>
+          <div className="nursing-hero-note"><span /> Supporting learning. Respecting the work of care.</div>
         </div>
         <div className="nursing-hero-visual">
-          <div className="nursing-image-glow" />
-          <img
-            src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=88"
-            alt="Healthcare professional using a digital device"
-          />
-          <div className="nursing-image-badge"><HeartPulse size={18} /><span>Care meets<br /><strong>technology</strong></span></div>
+          <div className="nursing-hero-frame" />
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=88" alt="Nursing professional reviewing digital clinical information" />
+          <div className="nursing-hero-float nursing-hero-float--top"><HeartPulse size={19} /><span>Knowledge<br /><strong>with compassion</strong></span></div>
+          <div className="nursing-hero-float nursing-hero-float--bottom"><span className="nursing-float-dot" /> App-based learning</div>
+          <div className="nursing-hero-index">L / N <span>01 — 04</span></div>
         </div>
       </section>
 
+      <section className="nursing-intro-strip">
+        <span>THE LUMEANURSING APPROACH</span>
+        <p>Supporting the people behind better care — through learning that is accessible, thoughtful and centred on professional growth.</p>
+        <a href="#purpose" aria-label="Discover our purpose"><ArrowRight size={20} /></a>
+      </section>
 
-
-      <section className="nursing-feature-band nursing-feature-band--learning">
-        <div className="nursing-feature-copy">
-          <span className="nursing-kicker"><BookOpen size={16} /> LEARNING THAT FITS YOUR JOURNEY</span>
-          <h2>Build knowledge. <span>Grow confidence.</span></h2>
-          <p>Explore accessible learning resources designed to help nursing students strengthen their understanding, one step at a time.</p>
-          <Link href="/contact?brand=nursing" className="nursing-button nursing-button-light">Discover the platform <ArrowRight size={17} /></Link>
+      <section className="nursing-section nursing-purpose" id="purpose">
+        <div className="nursing-section-heading nursing-section-heading--left">
+          <span>01 / OUR PURPOSE</span>
+          <h2>Better learning helps build <em>better care.</em></h2>
+          <p>We believe nursing education should keep evolving while remaining grounded in compassion, responsibility and professional standards. LumeaNursing brings supplementary learning support closer to the people who make a difference every day.</p>
         </div>
-        <div className="nursing-feature-art" aria-hidden="true">
-          <div className="nursing-feature-orbit"><BookOpen size={54} strokeWidth={1.1} /></div>
-          <svg viewBox="0 0 560 180" preserveAspectRatio="none"><path d="M0 100 H125 L155 100 L178 72 L205 132 L232 20 L260 154 L286 100 H340 L365 100 L390 80 L415 118 L440 100 H560" /></svg>
-          <span className="pulse-plus pulse-plus-one">+</span><span className="pulse-plus pulse-plus-two">+</span>
+        <div className="nursing-pillar-grid">
+          {pillars.map(({ icon: Icon, number, title, text }) => (
+            <article className="nursing-pillar-card" key={number}>
+              <div className="nursing-card-top"><span>{number}</span><Icon size={23} /></div>
+              <h3>{title}</h3><p>{text}</p><div className="nursing-card-rule" />
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="nursing-image-gallery" aria-label="Nursing learning in practice">
-        <figure><img src="/images/nursing-clinical-lab.jpg" alt="Healthcare professional reviewing clinical information" /><figcaption>Clinical knowledge</figcaption></figure>
-        <figure><img src="/images/nursing-platform-hero.jpg" alt="Nursing professional supporting a patient" /><figcaption>Patient-centred care</figcaption></figure>
+      <section className="nursing-learning-showcase" id="learning">
+        <div className="nursing-showcase-image">
+          <img src="/images/nursing-clinical-lab.jpg" alt="Clinical learning environment for nursing students" />
+          <div className="nursing-showcase-caption"><span>LEARNING IN CONTEXT</span><strong>From understanding<br />to application.</strong></div>
+        </div>
+        <div className="nursing-showcase-copy">
+          <span className="nursing-kicker">02 / THE LEARNING EXPERIENCE</span>
+          <h2>Make space for learning, wherever the day takes you.</h2>
+          <p>Designed around the realities of nursing study and professional life, the platform brings supplementary learning resources into a clear digital experience.</p>
+          <div className="nursing-format-list">
+            {learningFormats.map(({ icon: Icon, title, text }, index) => (
+              <article className="nursing-format-item" key={title}>
+                <span className="nursing-format-icon"><Icon size={21} /></span>
+                <div><span className="nursing-format-number">0{index + 1}</span><h3>{title}</h3><p>{text}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <section className="nursing-section nursing-solutions" id="services">
+      <section className="nursing-section nursing-solutions" id="solutions">
         <div className="nursing-section-heading">
-          <span>LEARN • GROW • CARE</span>
-          <h2>Our Nursing Solutions</h2>
-          <p>Digital learning resources designed to support nursing knowledge and professional development.</p>
+          <span>03 / OUR FOCUS AREAS</span>
+          <h2>Learning support for every step forward.</h2>
+          <p>Explore the broad areas LumeaNursing is focused on. Specific modules and availability may vary as the platform develops.</p>
         </div>
         <div className="nursing-solution-grid">
           {brand.services.slice(0, 4).map((service, index) => {
-            const Icon = solutionIcons[index] || BookOpen;
-            return (
-              <article className="nursing-solution-card" key={service.id}>
-                <span className="nursing-icon"><Icon size={25} /></span>
-                <h3>{service.name}</h3>
-                <p>{service.description}</p>
-                <StatusBadge status={service.status} note={service.statusNote} className="nursing-status" />
-              </article>
-            );
+            const icons = [BookOpen, Stethoscope, GraduationCap, Users];
+            const Icon = icons[index] || BookOpen;
+            return <article className="nursing-solution-card" key={service.id}>
+              <span className="nursing-icon"><Icon size={24} /></span>
+              <span className="nursing-solution-index">FOCUS / 0{index + 1}</span>
+              <h3>{service.name}</h3><p>{service.description}</p>
+              <StatusBadge status={service.status} note={service.statusNote} className="nursing-status" />
+            </article>;
           })}
         </div>
       </section>
 
-      <section className="nursing-feature-band nursing-feature-band--care">
-        <div className="nursing-feature-copy">
-          <span className="nursing-kicker"><HeartPulse size={16} /> SUPPORTING THOSE WHO CARE</span>
-          <h2>Care begins with <span>confidence.</span></h2>
-          <p>Bring learning closer to everyday practice with clear, thoughtful resources for the people who make a difference in healthcare.</p>
-          <Link href="/contact?brand=nursing" className="nursing-button nursing-button-light">Connect with our team <ArrowRight size={17} /></Link>
+      <section className="nursing-standards">
+        <div className="nursing-standards-copy">
+          <span className="nursing-kicker">04 / RESPONSIBLE BY DESIGN</span>
+          <h2>Care, quality and professional standards — always in focus.</h2>
+          <p>Healthcare learning carries responsibility. Our approach places patient-centred thinking, professional ethics, respect for established standards and continuous improvement at the heart of the learning experience.</p>
+          <ul>
+            <li><CheckCircle2 size={17} /> Patient-centred learning principles</li>
+            <li><CheckCircle2 size={17} /> Respect for professional ethics and standards</li>
+            <li><CheckCircle2 size={17} /> A commitment to accessible knowledge</li>
+          </ul>
         </div>
-        <div className="nursing-feature-art nursing-feature-art--care" aria-hidden="true">
-          <div className="nursing-feature-orbit"><HeartPulse size={58} strokeWidth={1.1} /></div>
-          <svg viewBox="0 0 560 180" preserveAspectRatio="none"><path d="M0 100 H95 L130 100 L160 78 L185 120 L218 35 L250 145 L278 100 H350 L382 100 L405 72 L432 126 L458 100 H560" /></svg>
-          <span className="pulse-plus pulse-plus-one">+</span><span className="pulse-plus pulse-plus-two">+</span>
+        <div className="nursing-standards-visual">
+          <img src="/images/nursing-platform-hero.jpg" alt="Nurse providing attentive patient-centred support" />
+          <div className="nursing-standards-seal"><ShieldCheck size={31} /><span>LEARN<br />RESPONSIBLY</span></div>
         </div>
       </section>
 
-      <section className="nursing-section nursing-why">
+      <section className="nursing-section nursing-audience-section" id="who-we-support">
         <div className="nursing-section-heading">
-          <span>WHY CHOOSE LUMEANURSING?</span>
-          <h2>Learning with purpose. Care with confidence.</h2>
+          <span>05 / WHO WE SUPPORT</span>
+          <h2>A shared commitment to better nursing.</h2>
+          <p>Different roles. Different learning needs. One commitment to strengthening knowledge and supporting the nursing community.</p>
         </div>
-        <div className="nursing-reason-grid">
-          {reasons.map(({ icon: Icon, title, text }) => (
-            <article className="nursing-reason-card" key={title}>
-              <span className="nursing-icon"><Icon size={24} /></span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
+        <div className="nursing-audience-grid">
+          {audiences.map(({ icon: Icon, title, text }, index) => <article className="nursing-audience-card" key={title}>
+            <span className="nursing-audience-number">0{index + 1}</span><Icon size={26} /><h3>{title}</h3><p>{text}</p>
+            <a href="#contact">Explore partnership <ArrowRight size={15} /></a>
+          </article>)}
         </div>
       </section>
 
-      <section className="nursing-community">
-        <div className="nursing-community-copy">
-          <span className="nursing-kicker"><HeartPulse size={16} /> BETTER LEARNING, BETTER CARE</span>
-          <h2>Together for Better Health</h2>
-          <p>Join our mission to improve healthcare education through accessible, thoughtful app-based learning.</p>
-          <Link href="/contact?brand=nursing" className="nursing-button nursing-button-light">
-            Learn More <ArrowRight size={17} />
-          </Link>
+      <section className="nursing-knowledge" id="resources">
+        <div className="nursing-knowledge-heading">
+          <span className="nursing-kicker">06 / KNOWLEDGE & INSIGHT</span>
+          <h2>Keep curiosity<br /><em>in your care journey.</em></h2>
+          <p>A growing knowledge space can help learners stay connected to important topics, professional conversations and the wider world of nursing.</p>
         </div>
-        <div className="nursing-pulse-art" aria-hidden="true">
-          <div className="nursing-pulse-orb" />
-          <svg viewBox="0 0 560 180" preserveAspectRatio="none">
-            <path d="M0 100 H125 L155 100 L178 72 L205 132 L232 20 L260 154 L286 100 H340 L365 100 L390 80 L415 118 L440 100 H560" />
-          </svg>
-          <span className="pulse-plus pulse-plus-one">+</span>
-          <span className="pulse-plus pulse-plus-two">+</span>
-        </div>
-      </section>
-
-      <section className="nursing-feature-band nursing-feature-band--community">
-        <div className="nursing-feature-copy">
-          <span className="nursing-kicker"><Users size={16} /> LEARNING AS A COMMUNITY</span>
-          <h2>Better together. <span>Stronger in care.</span></h2>
-          <p>Connecting students, nurses, educators and institutions through a shared commitment to better healthcare learning.</p>
-          <Link href="/contact?brand=nursing" className="nursing-button nursing-button-light">Be part of the community <ArrowRight size={17} /></Link>
-        </div>
-        <div className="nursing-feature-art nursing-feature-art--community" aria-hidden="true">
-          <div className="nursing-feature-orbit"><Users size={58} strokeWidth={1.1} /></div>
-          <svg viewBox="0 0 560 180" preserveAspectRatio="none"><path d="M0 100 H110 L145 100 L170 82 L195 116 L225 42 L255 140 L282 100 H345 L380 100 L405 78 L432 120 L458 100 H560" /></svg>
-          <span className="pulse-plus pulse-plus-one">+</span><span className="pulse-plus pulse-plus-two">+</span>
+        <div className="nursing-topic-cloud">
+          {resourceTopics.map((topic, index) => <div className="nursing-topic" key={topic}><span>0{index + 1}</span>{topic}<ArrowRight size={16} /></div>)}
+          <p className="nursing-topic-note"><Lightbulb size={17} /> Resource topics are an editorial direction for future knowledge content, not a claim that every resource is currently published.</p>
         </div>
       </section>
 
       <section className="nursing-notice">
-        <div className="nursing-notice-icon"><AlertCircle size={21} /></div>
-        <div>
-          <h3>Learning &amp; Professional Notice</h3>
-          <p>LumeaNursing is an app-based learning platform providing supplementary nursing learning resources. It does not replace accredited nursing programmes or supervised clinical practice, grant nursing licences or registration, or guarantee employment.</p>
-        </div>
+        <div className="nursing-notice-icon"><ShieldCheck size={22} /></div>
+        <div><h3>Learning &amp; professional notice</h3><p>LumeaNursing is an app-based learning platform providing supplementary nursing learning resources. It does not replace accredited nursing programmes or supervised clinical practice, grant nursing licences or registration, or guarantee employment.</p></div>
       </section>
 
-      <section className="nursing-section nursing-learning">
-        <div className="nursing-section-heading">
-          <span>WHO WE SUPPORT</span>
-          <h2>Supporting the Nursing Community</h2>
-        </div>
-        <div className="nursing-audience-grid">
-          {brand.targetAudiences.map((audience) => (
-            <article className="nursing-audience-card" key={audience.title}>
-              <h3>{audience.title}</h3>
-              <p>{audience.description}</p>
-              <ul>{audience.points.map((point) => <li key={point}><CheckCircle2 size={16} />{point}</li>)}</ul>
-            </article>
-          ))}
-        </div>
+      <section className="nursing-section nursing-faq" id="faq">
+        <div className="nursing-section-heading"><span>07 / CLARITY & GUIDANCE</span><h2>Questions, answered.</h2><p>Useful information about the platform and its role in supporting nursing education.</p></div>
+        <Accordion items={brand.faqs} accentColor="#9B704A" />
       </section>
 
-      <section className="nursing-section nursing-faq">
-        <div className="nursing-section-heading">
-          <span>CLARITY &amp; GUIDANCE</span>
-          <h2>Frequently Asked Questions</h2>
-        </div>
-        <Accordion items={brand.faqs} accentColor="#0D9488" />
+      <section className="nursing-final-cta" id="contact">
+        <div className="nursing-cta-mark"><HeartPulse size={26} /></div>
+        <span className="nursing-kicker">LET'S MOVE NURSING LEARNING FORWARD</span>
+        <h2>Empowering those<br /><em>who care.</em></h2>
+        <p>Connect with the LumeaNursing team to learn about app access, available learning resources, institutional enquiries and opportunities to work together.</p>
+        <Link href="/contact?brand=nursing" className="nursing-button">Start a conversation <ArrowRight size={17} /></Link>
       </section>
-
-      <section className="nursing-final-cta">
-        <Sparkles size={22} />
-        <h2>Empowering those who care.</h2>
-        <p>Connect with the LumeaNursing team to learn about app access, available learning resources and institutional enquiries.</p>
-        <Link href="/contact?brand=nursing" className="nursing-button">Connect with LumeaNursing <ArrowRight size={17} /></Link>
-      </section>
-    </div>
+    </main>
   );
 }
