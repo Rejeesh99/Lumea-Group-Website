@@ -4527,3 +4527,156 @@ main.cyber-v4 .cv4-inline-link{color:#FF791B!important;-webkit-text-fill-color:#
   .nursing-page .nursing-institution-image,.nursing-page .nursing-institution-image img { min-height:320px; height:320px; }
   .nursing-page .nursing-image-stamp { left:-.2rem; bottom:1rem; }
 }
+
+/* LumeaNursing final palette override — aligned to the supplied aqua-mint hero reference.
+   Kept at the end of the stylesheet so legacy teak/forest rules cannot override it. */
+.nursing-page {
+  --nursing-ink:#073B3D !important;
+  --nursing-muted:#315D5B !important;
+  --nursing-teal:#078F83 !important;
+  --nursing-teal-dark:#08766D !important;
+  --nursing-paper:#C3F1E7 !important;
+  --nursing-sand:#DDF8F1 !important;
+  --nursing-espresso:#073B3D !important;
+  --nursing-teak:#078F83 !important;
+  --nursing-teak-deep:#086F69 !important;
+  color:#073B3D !important;
+  background:
+    radial-gradient(ellipse at 84% 8%,rgba(245,255,251,.42),transparent 34%),
+    radial-gradient(ellipse at 8% 72%,rgba(151,226,210,.24),transparent 42%),
+    linear-gradient(135deg,#BDEFE3 0%,#C5F2E8 52%,#D0F4EC 100%) !important;
+}
+.nursing-page .nursing-hero {
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(255,255,255,.42),transparent 38%),
+    radial-gradient(ellipse at 8% 88%,rgba(91,205,194,.16),transparent 42%),
+    linear-gradient(118deg,#BDEFE3 0%,#C5F2E8 52%,#D0F4EC 100%) !important;
+}
+.nursing-page .nursing-intro-strip {
+  background:linear-gradient(110deg,#A9E5D8,#BDEDE2 58%,#D0F4EA) !important;
+  border-color:rgba(8,127,119,.16) !important;
+}
+.nursing-page .nursing-section,
+.nursing-page .nursing-learning-showcase,
+.nursing-page .nursing-standards,
+.nursing-page .nursing-learning-pathway,
+.nursing-page .nursing-institution,
+.nursing-page .nursing-audience-section,
+.nursing-page .nursing-final-cta {
+  background:linear-gradient(145deg,#DDF8F1 0%,#C9F1E7 55%,#E7FAF4 100%) !important;
+}
+.nursing-page .nursing-knowledge {
+  background:linear-gradient(120deg,#A9E5D8 0%,#BDEDE2 55%,#D0F4EA 100%) !important;
+}
+.nursing-page .nursing-hero :is(h1,h2,h3,h4,strong),
+.nursing-page .nursing-section :is(h1,h2,h3,h4,strong),
+.nursing-page .nursing-learning-showcase :is(h1,h2,h3,h4,strong),
+.nursing-page .nursing-standards :is(h1,h2,h3,h4,strong),
+.nursing-page .nursing-learning-pathway :is(h1,h2,h3,h4,strong),
+.nursing-page .nursing-institution :is(h1,h2,h3,h4,strong),
+.nursing-page .nursing-audience-section :is(h1,h2,h3,h4,strong),
+.nursing-page .nursing-knowledge :is(h1,h2,h3,h4,strong),
+.nursing-page .nursing-final-cta :is(h1,h2,h3,h4,strong) {
+  color:#073B3D !important;
+}
+.nursing-page :is(p,li,small,label),
+.nursing-page .nursing-showcase-copy > p,
+.nursing-page .nursing-standards-copy > p,
+.nursing-page .nursing-knowledge-heading > p,
+.nursing-page .nursing-institution-copy > p,
+.nursing-page .nursing-pathway-step p,
+.nursing-page .nursing-topic,
+.nursing-page .nursing-topic-note {
+  color:#315D5B !important;
+}
+.nursing-page .nursing-hero h1 span,
+.nursing-page .nursing-kicker,
+.nursing-page .nursing-section-heading > span,
+.nursing-page .nursing-pathway-heading h2 em,
+.nursing-page .nursing-final-cta h2 em {
+  color:#078F83 !important;
+}
+.nursing-page .nursing-pillar-card,
+.nursing-page .nursing-solution-card,
+.nursing-page .nursing-reason-card,
+.nursing-page .nursing-audience-card,
+.nursing-page .nursing-notice,
+.nursing-page .faq-accordion-item {
+  background:rgba(239,255,249,.84) !important;
+  border:1px solid rgba(8,127,119,.2) !important;
+  box-shadow:0 14px 34px rgba(10,91,79,.09) !important;
+}
+.nursing-page .nursing-pillar-card :is(h3,p),
+.nursing-page .nursing-solution-card :is(h3,p),
+.nursing-page .nursing-audience-card :is(h3,p),
+.nursing-page .nursing-notice :is(h3,p),
+.nursing-page .faq-accordion-item [data-faq-question],
+.nursing-page .faq-accordion-item [data-faq-question] *,
+.nursing-page .faq-accordion-item [data-faq-answer],
+.nursing-page .faq-accordion-item [data-faq-answer] * {
+  color:#173F3D !important;
+  opacity:1 !important;
+}
+.nursing-page .nursing-solution-card p,
+.nursing-page .nursing-audience-card p,
+.nursing-page .nursing-notice p,
+.nursing-page .faq-accordion-item [data-faq-answer],
+.nursing-page .faq-accordion-item [data-faq-answer] * {
+  color:#456A64 !important;
+}
+.nursing-page .nursing-card-rule,
+.nursing-page .nursing-pathway-marker,
+.nursing-page .nursing-hero-note span {
+  background:#078F83 !important;
+}
+.nursing-page .nursing-icon,
+.nursing-page .nursing-format-icon,
+.nursing-page .nursing-notice-icon,
+.nursing-page .nursing-pathway-step > span,
+.nursing-page .nursing-cta-mark {
+  color:#087F77 !important;
+  background:#D8F7EE !important;
+  border-color:rgba(8,127,119,.24) !important;
+}
+.nursing-page .nursing-showcase-caption {
+  background:rgba(239,255,249,.96) !important;
+  border-left-color:#078F83 !important;
+}
+.nursing-page .nursing-showcase-caption :is(span,strong) {
+  color:#073B3D !important;
+}
+.nursing-page .nursing-standards-seal,
+.nursing-page .nursing-image-stamp,
+.nursing-page .nursing-hero-float {
+  background:rgba(5,57,61,.92) !important;
+  border-color:rgba(143,235,220,.34) !important;
+  color:#E8FFF8 !important;
+}
+.nursing-page .nursing-standards-seal *,
+.nursing-page .nursing-image-stamp *,
+.nursing-page .nursing-hero-float * {
+  color:#E8FFF8 !important;
+}
+.nursing-page .nursing-button {
+  background:linear-gradient(135deg,#13BBAA,#07998E) !important;
+  color:#063B3D !important;
+  box-shadow:0 12px 26px rgba(7,153,142,.2) !important;
+}
+.nursing-page .nursing-text-link,
+.nursing-page .nursing-audience-card a {
+  color:#08766D !important;
+}
+.nursing-page .nursing-image-glow {
+  background:linear-gradient(140deg,#D7FFF3,#72DCCB) !important;
+}
+.nursing-page .nursing-hero-frame {
+  border-color:rgba(8,127,119,.2) !important;
+}
+.nursing-page .nursing-faq .faq-accordion-item svg {
+  color:#078F83 !important;
+}
+@media (max-width:680px) {
+  .nursing-page .nursing-hero {
+    background:linear-gradient(135deg,#BDEFE3 0%,#C5F2E8 52%,#D0F4EC 100%) !important;
+  }
+}
