@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {
   Activity, ArrowRight, BookOpen, Brain, CheckCircle2, ClipboardCheck,
   GraduationCap, HeartHandshake, HeartPulse, Laptop, Lightbulb, ShieldCheck,
-  Stethoscope, Users, Video, Sparkles, Building2, Compass,
+  Stethoscope, Users, Video, Building2,
 } from 'lucide-react';
 import { BRANDS } from '@/data/brands';
 import { StatusBadge } from '@/components/ui/StatusBadge';
