@@ -4243,3 +4243,213 @@ main.cyber-v4 .cv4-inline-link{color:#FF791B!important;-webkit-text-fill-color:#
 @media(max-width:760px){
  main.cyber-v4 .cv4-intro,main.cyber-v4 .cv4-risk,main.cyber-v4 .cv4-framework,main.cyber-v4 .cv4-process,main.cyber-v4 .cv4-faq{background:#07151B!important}
 }
+
+
+/* LumeaNursing — warm teak learning experience */
+.brand-theme--nursing.nursing-page {
+  --nursing-teak:#9A704D;
+  --nursing-teak-deep:#684A35;
+  --nursing-espresso:#30251E;
+  --nursing-ink:#382B22;
+  --nursing-muted:#6B5A4B;
+  --nursing-paper:#F7F2E9;
+  --nursing-sand:#E9DDCC;
+  --nursing-line:rgba(104,74,53,.18);
+  color:var(--nursing-ink) !important;
+  background:
+    radial-gradient(ellipse at 84% 5%,rgba(203,174,140,.22),transparent 30%),
+    radial-gradient(ellipse at 5% 55%,rgba(221,204,181,.35),transparent 34%),
+    linear-gradient(145deg,#F8F4EC 0%,#F2E9DC 52%,#F8F3EA 100%) !important;
+  overflow:hidden;
+}
+.nursing-page :is(h1,h2,h3,h4,strong) { color:var(--nursing-ink) !important; }
+.nursing-page :is(p,li) { color:var(--nursing-muted) !important; }
+.nursing-page .nursing-hero {
+  display:grid; grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);
+  align-items:center; gap:clamp(2rem,5vw,5.5rem);
+  max-width:1440px; min-height:690px; margin:0 auto;
+  padding:clamp(3rem,6vw,6.2rem) clamp(1.4rem,6vw,6rem) 4.5rem;
+  background:transparent !important; position:relative;
+}
+.nursing-page .nursing-brand-lockup { margin:0 0 2rem; }
+.nursing-page .nursing-brand-lockup img { height:64px; max-width:260px; }
+.nursing-page .nursing-brand-lockup .logo-trademark::after { color:var(--nursing-teak-deep) !important; }
+.nursing-page .nursing-kicker {
+  display:inline-flex; align-items:center; gap:.55rem;
+  color:var(--nursing-teak-deep) !important; font-size:.69rem;
+  font-weight:850; letter-spacing:.16em; text-transform:uppercase;
+}
+.nursing-page .nursing-hero h1 {
+  margin:1.15rem 0 1.2rem; max-width:13ch;
+  font-size:clamp(3rem,5.3vw,5.5rem); line-height:.99;
+  letter-spacing:-.065em; font-weight:800; color:var(--nursing-espresso) !important;
+}
+.nursing-page .nursing-hero h1 span { color:var(--nursing-teak) !important; }
+.nursing-page .nursing-hero-copy > p {
+  max-width:36rem; font-size:clamp(1rem,1.25vw,1.15rem);
+  line-height:1.8; color:#655547 !important;
+}
+.nursing-page .nursing-hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:1.8rem; }
+.nursing-page .nursing-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.7rem;
+  min-height:52px; padding:.9rem 1.3rem; border-radius:5px;
+  background:var(--nursing-teak-deep) !important; color:#FFF9F0 !important;
+  font-weight:750; font-size:.9rem; text-decoration:none;
+  box-shadow:0 10px 24px rgba(72,48,31,.16);
+  transition:transform .25s ease,background .25s ease,box-shadow .25s ease;
+}
+.nursing-page .nursing-button:hover { transform:translateY(-3px); background:#4F392A !important; box-shadow:0 15px 30px rgba(72,48,31,.22); }
+.nursing-page .nursing-text-link { display:inline-flex; align-items:center; gap:.45rem; color:var(--nursing-teak-deep) !important; font-size:.85rem; font-weight:750; text-decoration:none; }
+.nursing-page .nursing-hero-note { margin-top:1.6rem; color:#806D5B !important; font-size:.78rem; }
+.nursing-page .nursing-hero-note span,.nursing-page .nursing-float-dot { width:8px; height:8px; display:inline-block; border-radius:50%; background:#9A704D; box-shadow:0 0 0 5px rgba(154,112,77,.13); }
+.nursing-page .nursing-hero-visual { min-height:530px; position:relative; display:flex; align-items:center; justify-content:center; isolation:isolate; }
+.nursing-page .nursing-hero-visual img {
+  position:relative; z-index:1; display:block; width:84%; height:500px;
+  object-fit:cover; object-position:center; border-radius:48% 48% 5px 5px;
+  box-shadow:0 28px 65px rgba(66,45,29,.2);
+}
+.nursing-page .nursing-hero-frame {
+  position:absolute; z-index:-1; width:83%; height:88%; top:4%; right:0;
+  border:1px solid rgba(154,112,77,.48); border-radius:48% 48% 5px 5px;
+  transform:translate(14px,14px);
+}
+.nursing-page .nursing-hero-float {
+  position:absolute; z-index:2; display:flex; align-items:center; gap:.7rem;
+  padding:.9rem 1rem; border:1px solid rgba(125,94,67,.15); border-radius:7px;
+  background:rgba(250,247,240,.95); color:#72563E; box-shadow:0 12px 35px rgba(57,39,24,.12);
+  font-size:.72rem; line-height:1.4; backdrop-filter:blur(12px);
+}
+.nursing-page .nursing-hero-float svg { color:var(--nursing-teak); }
+.nursing-page .nursing-hero-float strong { color:var(--nursing-espresso) !important; }
+.nursing-page .nursing-hero-float--top { top:18%; left:-2%; }
+.nursing-page .nursing-hero-float--bottom { bottom:13%; right:-1%; }
+.nursing-page .nursing-hero-index { position:absolute; bottom:0; left:8%; color:var(--nursing-teak-deep); font-size:.7rem; font-weight:900; letter-spacing:.16em; }
+.nursing-page .nursing-hero-index span { margin-left:.8rem; color:#A28E79; font-weight:600; }
+.nursing-page .nursing-intro-strip {
+  display:grid; grid-template-columns:.7fr 2fr auto; align-items:center; gap:2rem;
+  padding:1.8rem clamp(1.5rem,7vw,7rem); background:#6B4D37;
+}
+.nursing-page .nursing-intro-strip > span { color:#E5CBAE; font-size:.67rem; font-weight:850; letter-spacing:.15em; }
+.nursing-page .nursing-intro-strip p { margin:0; max-width:58rem; color:#FFF8EF !important; font-size:clamp(1rem,1.55vw,1.35rem); line-height:1.55; }
+.nursing-page .nursing-intro-strip a { display:grid; place-items:center; width:42px; height:42px; color:#6B4D37; background:#E9D9C4; border-radius:50%; }
+.nursing-page .nursing-section { max-width:1320px; margin:0 auto; padding:6rem clamp(1.4rem,6vw,5.5rem); background:transparent !important; }
+.nursing-page .nursing-section-heading { max-width:720px; margin:0 auto 3rem; text-align:center; }
+.nursing-page .nursing-section-heading--left { max-width:760px; margin:0 0 2.8rem; text-align:left; }
+.nursing-page .nursing-section-heading > span { color:var(--nursing-teak) !important; font-size:.68rem; font-weight:850; letter-spacing:.16em; }
+.nursing-page .nursing-section-heading h2,.nursing-page .nursing-showcase-copy h2,.nursing-page .nursing-standards h2,.nursing-page .nursing-knowledge h2 {
+  margin:.85rem 0 1rem; color:var(--nursing-espresso) !important;
+  font-size:clamp(2rem,3.8vw,3.5rem); line-height:1.08; letter-spacing:-.055em; font-weight:780;
+}
+.nursing-page .nursing-section-heading h2 em,.nursing-page .nursing-knowledge h2 em,.nursing-page .nursing-final-cta h2 em { color:var(--nursing-teak) !important; font-style:normal; }
+.nursing-page .nursing-section-heading p { max-width:650px; margin:0 auto; color:#756454 !important; line-height:1.8; font-size:.96rem; }
+.nursing-page .nursing-section-heading--left p { margin:0; }
+.nursing-page .nursing-pillar-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.nursing-page .nursing-pillar-card { position:relative; min-height:245px; padding:1.6rem; background:rgba(255,253,248,.74); border:1px solid rgba(130,95,63,.17); border-radius:6px; transition:transform .3s ease,box-shadow .3s ease; }
+.nursing-page .nursing-pillar-card:hover { transform:translateY(-6px); box-shadow:0 18px 38px rgba(74,51,31,.1); }
+.nursing-page .nursing-card-top { display:flex; justify-content:space-between; align-items:center; color:var(--nursing-teak); }
+.nursing-page .nursing-card-top span,.nursing-page .nursing-format-number { font-size:.68rem; letter-spacing:.12em; font-weight:850; color:#A1876B; }
+.nursing-page .nursing-pillar-card h3 { margin:2.4rem 0 .65rem; font-size:1.25rem; color:var(--nursing-espresso) !important; }
+.nursing-page .nursing-pillar-card p { margin:0; font-size:.88rem; line-height:1.7; }
+.nursing-page .nursing-card-rule { position:absolute; bottom:0; left:1.6rem; width:48px; height:3px; background:var(--nursing-teak); }
+.nursing-page .nursing-learning-showcase,.nursing-page .nursing-standards {
+  display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(2.5rem,6vw,6rem);
+  padding:6rem clamp(1.5rem,7vw,7rem); background:#E9DFD1;
+}
+.nursing-page .nursing-showcase-image,.nursing-page .nursing-standards-visual { min-height:540px; position:relative; }
+.nursing-page .nursing-showcase-image img,.nursing-page .nursing-standards-visual img { width:100%; height:540px; display:block; object-fit:cover; border-radius:5px; box-shadow:0 24px 55px rgba(64,43,27,.16); }
+.nursing-page .nursing-showcase-caption { position:absolute; bottom:1.4rem; left:1.4rem; padding:1.1rem 1.3rem; background:#F8F3EA; border-left:3px solid var(--nursing-teak); }
+.nursing-page .nursing-showcase-caption span { display:block; margin-bottom:.45rem; color:var(--nursing-teak); font-size:.62rem; letter-spacing:.15em; font-weight:850; }
+.nursing-page .nursing-showcase-caption strong { font-size:1.15rem; line-height:1.25; color:var(--nursing-espresso) !important; }
+.nursing-page .nursing-showcase-copy { max-width:600px; }
+.nursing-page .nursing-showcase-copy > p,.nursing-page .nursing-standards-copy > p,.nursing-page .nursing-knowledge-heading > p { color:#6D5B4B !important; line-height:1.8; }
+.nursing-page .nursing-format-list { display:grid; gap:1.15rem; margin-top:2rem; }
+.nursing-page .nursing-format-item { display:grid; grid-template-columns:46px 1fr; gap:1rem; padding-bottom:1.1rem; border-bottom:1px solid rgba(104,74,53,.18); }
+.nursing-page .nursing-format-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; color:var(--nursing-teak-deep); background:#F8F2E8; }
+.nursing-page .nursing-format-item h3 { margin:.15rem 0 .25rem; font-size:.98rem; color:var(--nursing-espresso) !important; }
+.nursing-page .nursing-format-item p { margin:0; font-size:.82rem; line-height:1.6; }
+.nursing-page .nursing-solutions { padding-top:6rem; padding-bottom:6rem; }
+.nursing-page .nursing-solution-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+.nursing-page .nursing-solution-card { min-height:285px; padding:1.45rem; text-align:left; border-radius:5px; background:#604632 !important; border:1px solid rgba(255,255,255,.09) !important; box-shadow:0 14px 35px rgba(66,45,28,.12) !important; }
+.nursing-page .nursing-solution-card :is(h3,p) { color:#FFF8EF !important; }
+.nursing-page .nursing-solution-card h3 { margin:1.3rem 0 .6rem; font-size:1.05rem; line-height:1.35; }
+.nursing-page .nursing-solution-card p { font-size:.8rem; line-height:1.65; color:#E8DACA !important; }
+.nursing-page .nursing-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; color:#F3D8B8 !important; background:rgba(255,239,218,.12) !important; }
+.nursing-page .nursing-solution-index { display:block; margin-top:1.15rem; color:#D5B795; font-size:.62rem; letter-spacing:.13em; font-weight:800; }
+.nursing-page .nursing-solution-card .nursing-status { margin-top:.7rem; color:#F0D9BB !important; }
+.nursing-page .nursing-standards { background:#F8F4EC; }
+.nursing-page .nursing-standards-copy { max-width:590px; }
+.nursing-page .nursing-standards-copy ul { display:grid; gap:.9rem; margin:1.6rem 0 0; padding:0; list-style:none; }
+.nursing-page .nursing-standards-copy li { display:flex; align-items:center; gap:.7rem; color:#5F4D3E !important; font-size:.9rem; }
+.nursing-page .nursing-standards-copy li svg { color:var(--nursing-teak); flex:0 0 auto; }
+.nursing-page .nursing-standards-seal { position:absolute; right:-1.2rem; bottom:2rem; display:flex; align-items:center; gap:.7rem; padding:1rem 1.25rem; background:#654A36; color:#F7EBDD; box-shadow:0 15px 30px rgba(54,36,23,.2); }
+.nursing-page .nursing-standards-seal svg { color:#E4C49F; }
+.nursing-page .nursing-standards-seal span { color:#F7EBDD; font-size:.63rem; font-weight:850; letter-spacing:.13em; line-height:1.5; }
+.nursing-page .nursing-audience-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.nursing-page .nursing-audience-card { position:relative; padding:1.7rem; min-height:260px; background:#FFFCF6 !important; border:1px solid rgba(104,74,53,.17) !important; border-radius:5px; }
+.nursing-page .nursing-audience-card > svg { margin:1.8rem 0 .9rem; color:var(--nursing-teak); }
+.nursing-page .nursing-audience-number { position:absolute; top:1.5rem; right:1.5rem; color:#B49B80; font-size:.68rem; font-weight:850; }
+.nursing-page .nursing-audience-card h3 { margin:0 0 .55rem; font-size:1.15rem; color:var(--nursing-espresso) !important; }
+.nursing-page .nursing-audience-card p { font-size:.85rem; line-height:1.7; }
+.nursing-page .nursing-audience-card a { display:inline-flex; align-items:center; gap:.4rem; margin-top:.65rem; color:var(--nursing-teak-deep) !important; font-size:.78rem; font-weight:800; text-decoration:none; }
+.nursing-page .nursing-knowledge { display:grid; grid-template-columns:.9fr 1.1fr; gap:4rem; padding:6rem clamp(1.5rem,7vw,7rem); background:#604632; }
+.nursing-page .nursing-knowledge h2 { color:#FFF8EF !important; }
+.nursing-page .nursing-knowledge h2 em { color:#E1BD96 !important; }
+.nursing-page .nursing-knowledge-heading > p { color:#E7D9C9 !important; max-width:30rem; }
+.nursing-page .nursing-knowledge .nursing-kicker { color:#E2C29F !important; }
+.nursing-page .nursing-topic-cloud { display:grid; align-content:center; }
+.nursing-page .nursing-topic { display:grid; grid-template-columns:38px 1fr 20px; gap:.8rem; align-items:center; padding:1.05rem .2rem; border-bottom:1px solid rgba(255,245,230,.2); color:#FFF8EF; font-size:.9rem; }
+.nursing-page .nursing-topic > span { color:#D5B795; font-size:.65rem; font-weight:850; }
+.nursing-page .nursing-topic svg { color:#E2C29F; }
+.nursing-page .nursing-topic-note { display:flex; align-items:flex-start; gap:.55rem; margin-top:1rem; color:#E4D4C2 !important; font-size:.72rem; line-height:1.55; }
+.nursing-page .nursing-topic-note svg { flex:0 0 auto; color:#E2C29F; }
+.nursing-page .nursing-notice { display:flex; gap:1rem; max-width:1120px; margin:2rem auto; padding:1.3rem 1.5rem; background:#E8DDCE !important; border:1px solid rgba(104,74,53,.18) !important; border-radius:5px; }
+.nursing-page .nursing-notice-icon { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; border-radius:50%; background:#D6C1A8; color:#604632; }
+.nursing-page .nursing-notice h3 { margin:0 0 .35rem; color:#493626 !important; font-size:.9rem; }
+.nursing-page .nursing-notice p { margin:0; color:#675442 !important; font-size:.8rem; line-height:1.7; }
+.nursing-page .nursing-faq { max-width:900px; }
+.nursing-page .faq-accordion-item { margin:.7rem 0; background:#FFFCF6 !important; border:1px solid rgba(104,74,53,.17) !important; border-radius:5px; }
+.nursing-page .faq-accordion-item [data-faq-question],.nursing-page .faq-accordion-item [data-faq-question] * { color:#3D2D21 !important; }
+.nursing-page .faq-accordion-item [data-faq-answer],.nursing-page .faq-accordion-item [data-faq-answer] * { color:#6A594A !important; }
+.nursing-page .faq-accordion-item svg { color:var(--nursing-teak) !important; }
+.nursing-page .nursing-final-cta { display:flex; flex-direction:column; align-items:center; text-align:center; padding:5.5rem 1.5rem 6rem; background:#E9DFD1 !important; }
+.nursing-page .nursing-cta-mark { display:grid; place-items:center; width:58px; height:58px; margin-bottom:1.4rem; border:1px solid rgba(104,74,53,.25); border-radius:50%; color:var(--nursing-teak-deep); }
+.nursing-page .nursing-final-cta h2 { margin:.8rem 0 1rem; color:var(--nursing-espresso) !important; font-size:clamp(2.7rem,5vw,4.8rem); line-height:1.02; letter-spacing:-.06em; }
+.nursing-page .nursing-final-cta h2 em { color:var(--nursing-teak) !important; font-style:normal; }
+.nursing-page .nursing-final-cta > p { max-width:580px; margin:0 0 1.5rem; color:#6B5948 !important; line-height:1.8; }
+.nursing-page .nursing-page a:focus-visible { outline:3px solid #A87950; outline-offset:4px; }
+@keyframes nursing-rise-in { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+.nursing-page .nursing-hero-copy,.nursing-page .nursing-hero-visual { animation:nursing-rise-in .8s ease both; }
+.nursing-page .nursing-hero-visual { animation-delay:.12s; }
+.nursing-page .nursing-pillar-card,.nursing-page .nursing-solution-card,.nursing-page .nursing-audience-card { animation:nursing-rise-in .65s ease both; }
+@media (max-width:900px) {
+  .nursing-page .nursing-hero { grid-template-columns:1fr 1fr; gap:1.5rem; min-height:unset; }
+  .nursing-page .nursing-hero-visual { min-height:420px; }
+  .nursing-page .nursing-hero-visual img { height:400px; }
+  .nursing-page .nursing-solution-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .nursing-page .nursing-learning-showcase,.nursing-page .nursing-standards { gap:2rem; padding-top:4rem; padding-bottom:4rem; }
+}
+@media (max-width:680px) {
+  .nursing-page .nursing-hero { grid-template-columns:1fr; padding:2.5rem 1.25rem 3rem; }
+  .nursing-page .nursing-hero h1 { font-size:clamp(2.65rem,12vw,3.8rem); }
+  .nursing-page .nursing-hero-visual { min-height:350px; margin-top:.5rem; }
+  .nursing-page .nursing-hero-visual img { width:86%; height:340px; }
+  .nursing-page .nursing-hero-float--top { left:0; top:12%; }
+  .nursing-page .nursing-hero-float--bottom { right:0; bottom:10%; }
+  .nursing-page .nursing-intro-strip { grid-template-columns:1fr auto; gap:.7rem; padding:1.4rem 1.25rem; }
+  .nursing-page .nursing-intro-strip p { grid-column:1; grid-row:2; font-size:1rem; }
+  .nursing-page .nursing-intro-strip a { grid-column:2; grid-row:1 / span 2; }
+  .nursing-page .nursing-section { padding:4rem 1.2rem; }
+  .nursing-page .nursing-pillar-grid,.nursing-page .nursing-audience-grid { grid-template-columns:1fr; }
+  .nursing-page .nursing-pillar-card { min-height:200px; }
+  .nursing-page .nursing-learning-showcase,.nursing-page .nursing-standards,.nursing-page .nursing-knowledge { grid-template-columns:1fr; padding:3.5rem 1.2rem; gap:2rem; }
+  .nursing-page .nursing-showcase-image,.nursing-page .nursing-standards-visual { min-height:330px; }
+  .nursing-page .nursing-showcase-image img,.nursing-page .nursing-standards-visual img { height:330px; }
+  .nursing-page .nursing-solution-grid { grid-template-columns:1fr; }
+  .nursing-page .nursing-solution-card { min-height:unset; }
+  .nursing-page .nursing-standards-seal { right:-.3rem; bottom:1rem; }
+  .nursing-page .nursing-notice { margin:1rem; padding:1rem; }
+  .nursing-page .nursing-final-cta { padding:4rem 1.2rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .nursing-page *, .nursing-page *::before, .nursing-page *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
