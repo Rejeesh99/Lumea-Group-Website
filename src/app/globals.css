@@ -4738,3 +4738,11 @@ main.cyber-v4 .cv4-inline-link{color:#FF791B!important;-webkit-text-fill-color:#
 .brand-theme--nursing.nursing-page .nursing-image-stamp * {
   color:#F1FFFC !important;
 }
+
+
+/* LumeaNursing intro strip: requested black text for the approach statement. */
+.brand-theme--nursing.nursing-page .nursing-intro-strip > span,
+.brand-theme--nursing.nursing-page .nursing-intro-strip > p {
+  color:#000000 !important;
+  opacity:1 !important;
+}
