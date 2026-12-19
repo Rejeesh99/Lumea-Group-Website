@@ -1,10 +1,8 @@
-import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  ArrowRight, ArrowUpRight, BookOpen, BrainCircuit, Check, ChevronRight,
-  Clock3, Headphones, Laptop, Mic2, MonitorPlay, PlayCircle, Sparkles,
-  Users, Video, GraduationCap, MessageCircle, Globe2, Languages,
+  ArrowRight, ArrowUpRight, BrainCircuit, Check, ChevronRight,
+  Laptop, PlayCircle, Users, Video, Globe2, Languages,
 } from 'lucide-react';
 
 export const metadata: Metadata = {
