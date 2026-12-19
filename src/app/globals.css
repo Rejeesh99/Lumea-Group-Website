@@ -3478,3 +3478,25 @@ main.brand-theme.brand-theme--cyber .cyber-outline-cta {
   .redesign-hero-copy>*,.redesign-hero-visual { animation:none !important; }
   .redesign-button,.redesign-brand-card,.redesign-brand-image>img,.redesign-capability-card { transition:none !important; }
 }
+
+
+/* Shared navigation and footer polish for the LUMEA redesign. */
+.lumea-topbar { background:#091723 !important; color:#D1DEE5 !important; border-color:rgba(186,215,222,.14) !important; }
+.lumea-site-header { background:rgba(11,27,40,.96) !important; border-color:rgba(186,215,222,.16) !important; box-shadow:0 8px 28px rgba(4,17,26,.12); }
+.lumea-main-nav > a,.lumea-main-nav > div > button { min-height:38px; padding-inline:11px !important; color:#E0E9ED !important; border-radius:6px !important; font-size:12px !important; letter-spacing:.005em; }
+.lumea-main-nav > a:hover,.lumea-main-nav > div > button:hover { color:#FFFFFF !important; background:rgba(255,255,255,.085) !important; }
+.lumea-nav-dropdown { border:1px solid rgba(160,207,211,.24) !important; background:#132B3B !important; box-shadow:0 22px 55px rgba(0,0,0,.32) !important; }
+.lumea-nav-dropdown > div:first-child { color:#A8C3CC !important; }
+.lumea-nav-dropdown a:hover { background:rgba(255,255,255,.09) !important; }
+.lumea-nav-dropdown a p,.lumea-nav-dropdown a small { color:#D6E2E7 !important; }
+.lumea-mobile-drawer { background:#0D2030 !important; border-color:rgba(160,207,211,.2) !important; }
+.lumea-mobile-drawer a { color:#F2F7F8 !important; }
+.lumea-mobile-drawer a span:last-child { color:#D0DEE3 !important; }
+.lumea-site-footer { background:#091723 !important; border-color:rgba(160,207,211,.18) !important; }
+.lumea-site-footer p,.lumea-site-footer li,.lumea-site-footer a:not(:hover) { color:#D1DEE5; }
+.lumea-site-footer h3,.lumea-site-footer h4,.lumea-site-footer strong { color:#FFFFFF; }
+.lumea-site-footer a:hover { color:#9BE8D9 !important; }
+.lumea-site-header :is(a,button):focus-visible,.lumea-mobile-drawer :is(a,button):focus-visible { outline:2px solid #9BE8D9 !important; outline-offset:3px; }
+@media (max-width: 1023px) {
+  .lumea-site-header { backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+}
