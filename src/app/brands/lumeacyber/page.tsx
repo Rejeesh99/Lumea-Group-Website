@@ -58,7 +58,7 @@ export default function LumeaCyberPage() {
           </div>
           <div className="cv4-hero-art">
             <div className="cv4-art-frame">
-              <img src="/images/lumeacyber-hero.webp" alt="Secure digital infrastructure in a data centre" />
+              <img src="/images/cyber-ai-architecture.jpg" alt="Cybersecurity infrastructure with interconnected digital systems" />
               <div className="cv4-art-overlay" /><svg className="cv4-trace" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cyberTraceGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#FF6B00"/><stop offset="38%" stopColor="#FF791B"/><stop offset="70%" stopColor="#6F00C8"/><stop offset="100%" stopColor="#38E0F7"/></linearGradient><filter id="cyberTraceGlow"><feGaussianBlur stdDeviation="7"/></filter></defs><path d="M-30 350 C100 350 115 80 250 115 S390 390 640 105" fill="none" stroke="url(#cyberTraceGradient)" strokeWidth="11" opacity=".24" filter="url(#cyberTraceGlow)"/><path d="M-30 350 C100 350 115 80 250 115 S390 390 640 105" fill="none" stroke="url(#cyberTraceGradient)" strokeWidth="2.2" opacity=".92"/><path d="M-20 385 C130 385 145 125 275 150 S410 420 630 145" fill="none" stroke="url(#cyberTraceGradient)" strokeWidth="1.1" opacity=".58"/><rect x="626" y="99" width="7" height="7" fill="#FF6B00"/></svg>
               <div className="cv4-art-caption"><span>CONNECTED SYSTEMS</span><b>One clear view.<br/>Stronger decisions.</b></div>
               <div className="cv4-art-coordinate">LC / 001 — DIGITAL RESILIENCE</div>
@@ -104,7 +104,7 @@ export default function LumeaCyberPage() {
       <section className="cv4-learning">
         <div className="cv4-shell cv4-learning-grid">
           <div><p className="cv4-kicker">05 / PEOPLE ARE PART OF SECURITY</p><h2>Build knowledge.<br/><em>Build resilience.</em></h2><p>Technology alone cannot create a secure organisation. People need the confidence to recognise risks, ask better questions and apply safer practices in their everyday work.</p><p>LumeaCyber supports practical cybersecurity learning for individuals, teams and institutions—connecting core concepts with real-world digital behaviour.</p><Link href="/contact?brand=cyber" className="cv4-btn cv4-btn-secondary">Explore learning with us <ArrowUpRight size={16}/></Link></div>
-          <div className="cv4-learning-visual"><div className="cv4-learning-image"><img src="/images/lumeacyber-hero.webp" alt="Digital infrastructure representing cybersecurity learning" /></div><div className="cv4-learning-card"><span>CAPABILITY IS A SECURITY CONTROL</span><strong>Awareness → Understanding → Better decisions</strong></div></div>
+          <div className="cv4-learning-visual"><div className="cv4-learning-image"><img src="/images/home-cyber-infra.jpg" alt="Enterprise data centre infrastructure" /></div><div className="cv4-learning-card"><span>CAPABILITY IS A SECURITY CONTROL</span><strong>Awareness → Understanding → Better decisions</strong></div></div>
         </div>
       </section>
 
