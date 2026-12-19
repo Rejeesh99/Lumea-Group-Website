@@ -55,7 +55,7 @@ export default function LumeaNursingPage() {
         </div>
         <div className="nursing-hero-visual">
           <div className="nursing-hero-frame" />
-          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=88" alt="Nursing professional reviewing digital clinical information" />
+          <img src="/images/home-nursing-digital.jpg" alt="Nursing professional reviewing digital clinical information" />
           <div className="nursing-hero-float nursing-hero-float--top"><HeartPulse size={19} /><span>Knowledge<br /><strong>with compassion</strong></span></div>
           <div className="nursing-hero-float nursing-hero-float--bottom"><span className="nursing-float-dot" /> App-based learning</div>
           <div className="nursing-hero-index">L / N <span>01 — 04</span></div>
@@ -157,7 +157,7 @@ export default function LumeaNursingPage() {
 
       <section className="nursing-knowledge" id="resources">
         <div className="nursing-knowledge-heading">
-          <span className="nursing-kicker">06 / KNOWLEDGE & INSIGHT</span>
+          <span className="nursing-kicker">07 / KNOWLEDGE & INSIGHT</span>
           <h2>Keep curiosity<br /><em>in your care journey.</em></h2>
           <p>A growing knowledge space can help learners stay connected to important topics, professional conversations and the wider world of nursing.</p>
         </div>
@@ -167,13 +167,49 @@ export default function LumeaNursingPage() {
         </div>
       </section>
 
-      <section className="nursing-notice">
+
+      <section className="nursing-learning-pathway" id="pathway">
+        <div className="nursing-pathway-heading">
+          <span className="nursing-kicker">03 / A CLEARER LEARNING JOURNEY</span>
+          <h2>Small steps.<br /><em>Stronger understanding.</em></h2>
+          <p>A supportive learning rhythm can help learners move from first exposure to confident recall. LumeaNursing is designed to complement classroom teaching, guided practice and ongoing professional development.</p>
+        </div>
+        <div className="nursing-pathway-steps">
+          {[
+            ['01','Discover','Explore a topic and build an understanding of the essential concepts.'],
+            ['02','Understand','Use visual explanations and structured learning resources to connect ideas.'],
+            ['03','Apply','Work through clinical scenarios that encourage safe reasoning and reflection.'],
+            ['04','Revisit','Return to key knowledge areas and identify where further learning may help.'],
+          ].map(([number,title,text]) => <article className="nursing-pathway-step" key={number}>
+            <span>{number}</span><div className="nursing-pathway-marker" /><h3>{title}</h3><p>{text}</p>
+          </article>)}
+        </div>
+      </section>
+
+      <section className="nursing-institution" id="institutions">
+        <div className="nursing-institution-image">
+          <img src="/images/home-nursing-digital.jpg" alt="Nursing educators and learners collaborating in a clinical education setting" />
+          <div className="nursing-image-stamp"><Users size={22} /><span>LEARNING<br />TOGETHER</span></div>
+        </div>
+        <div className="nursing-institution-copy">
+          <span className="nursing-kicker">06 / FOR EDUCATORS & INSTITUTIONS</span>
+          <h2>Learning resources that complement the classroom.</h2>
+          <p>Nursing colleges, educators and healthcare learning teams can explore how digital resources may support teaching, reinforce important concepts and encourage independent study.</p>
+          <div className="nursing-institution-points">
+            <div><CheckCircle2 size={18} /><span><strong>Teaching support</strong> — supplementary resources that sit alongside faculty-led learning.</span></div>
+            <div><CheckCircle2 size={18} /><span><strong>Flexible access</strong> — digital learning that can be revisited beyond scheduled sessions.</span></div>
+            <div><CheckCircle2 size={18} /><span><strong>Partner conversations</strong> — discuss learning needs, resource priorities and potential collaboration.</span></div>
+          </div>
+          <Link href="/contact?brand=nursing&enquiry=institution" className="nursing-button">Discuss an institutional partnership <ArrowRight size={17} /></Link>
+        </div>
+      </section>
+\n      <section className="nursing-notice">
         <div className="nursing-notice-icon"><ShieldCheck size={22} /></div>
         <div><h3>Learning &amp; professional notice</h3><p>LumeaNursing is an app-based learning platform providing supplementary nursing learning resources. It does not replace accredited nursing programmes or supervised clinical practice, grant nursing licences or registration, or guarantee employment.</p></div>
       </section>
 
       <section className="nursing-section nursing-faq" id="faq">
-        <div className="nursing-section-heading"><span>07 / CLARITY & GUIDANCE</span><h2>Questions, answered.</h2><p>Useful information about the platform and its role in supporting nursing education.</p></div>
+        <div className="nursing-section-heading"><span>08 / CLARITY & GUIDANCE</span><h2>Questions, answered.</h2><p>Useful information about the platform and its role in supporting nursing education.</p></div>
         <Accordion items={brand.faqs} accentColor="#9B704A" />
       </section>
 
