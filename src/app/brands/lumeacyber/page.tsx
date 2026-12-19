@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {
   ArrowUpRight, ArrowRight, ShieldCheck, ScanEye, Network, LockKeyhole,
   BrainCircuit, GraduationCap, Users, Database, Cloud, KeyRound, Bug,
-  Eye, CheckCircle2, Activity, Layers3, ChevronRight
+  Eye, CheckCircle2, Layers3, ChevronRight
 } from 'lucide-react';
 import { BRANDS } from '@/data/brands';
 import { Accordion } from '@/components/ui/Accordion';
@@ -40,8 +40,8 @@ const approach = [
 export default function LumeaCyberPage() {
   const brand = BRANDS.cyber;
   return (
-    <main className="brand-theme brand-theme--cyber cyber-v3">
-      <section className="cv3-hero">
+    <main className="brand-theme brand-theme--cyber cyber-v4">
+      <section className="cv4-hero">
         <div className="cv3-hero-glow" aria-hidden="true" />
         <div className="cv3-shell cv3-hero-grid">
           <div className="cv3-hero-copy">
