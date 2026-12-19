@@ -3500,3 +3500,32 @@ main.brand-theme.brand-theme--cyber .cyber-outline-cta {
 @media (max-width: 1023px) {
   .lumea-site-header { backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
 }
+
+
+/* Homepage orbit and brand wordmarks: explicit sizing and high contrast. */
+.redesign-orbit-section { padding:88px 0 96px; color:#FFFFFF; background:linear-gradient(135deg,#0D2030,#173443 58%,#102936); }
+.redesign-orbit-heading { max-width:720px; margin:0 auto 30px; text-align:center; }
+.redesign-orbit-heading h2 { margin:14px 0 12px; color:#FFFFFF; font-size:clamp(34px,4vw,48px); font-weight:750; letter-spacing:-.045em; line-height:1.1; }
+.redesign-orbit-heading h2 span { color:#8FE0D2; }
+.redesign-orbit-heading p { color:#D5E2E7; font-size:14px; line-height:1.75; }
+.redesign-orbit-section .text-silver,.redesign-orbit-section .text-slate-300 { color:#E0E9ED !important; }
+.redesign-orbit-section button { color:#FFFFFF; }
+.redesign-orbit-section button span,.redesign-orbit-section button strong { color:#FFFFFF !important; }
+.redesign-brand-logo { width:auto !important; height:49px !important; max-width:100% !important; min-width:145px; object-fit:contain; object-position:left center; }
+.redesign-brand-logo-skill,.redesign-brand-logo-go { width:205px !important; height:52px !important; min-width:205px; }
+.redesign-brand-logo-skill { filter:none; }
+.redesign-brand-logo-go { filter:none; }
+/* Navigation labels stay bright against the dark sticky header in every state. */
+header.lumea-site-header nav.lumea-main-nav > a,
+header.lumea-site-header nav.lumea-main-nav > div > button,
+header.lumea-site-header nav.lumea-main-nav > a:visited,
+header.lumea-site-header nav.lumea-main-nav > div > button span { color:#F4F8FA !important; opacity:1 !important; visibility:visible !important; }
+header.lumea-site-header nav.lumea-main-nav > a:hover,
+header.lumea-site-header nav.lumea-main-nav > div > button:hover { color:#FFFFFF !important; background:rgba(143,224,210,.13) !important; }
+header.lumea-site-header nav.lumea-main-nav > a[aria-current="page"],
+header.lumea-site-header nav.lumea-main-nav > a[aria-current="page"] * { color:#9BE8D9 !important; }
+header.lumea-site-header nav.lumea-main-nav svg { color:#A8C9D0 !important; opacity:1 !important; }
+@media(max-width:900px) {
+ .redesign-orbit-section { padding:70px 0; }
+ .redesign-brand-logo-skill,.redesign-brand-logo-go { width:185px !important; min-width:0; height:44px !important; }
+}
