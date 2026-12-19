@@ -146,6 +146,13 @@ export default function LumeaSkillPage() {
       <section className="skill-hero">
         <div className="skill-wrap skill-hero-grid">
           <div className="skill-reveal">
+            <img
+              src="/logos/lumea-skill-white.png"
+              alt="LumeaSkill logo"
+              className="skill-hero-logo"
+              width="190"
+              height="66"
+            />
             <div className="skill-kicker">LumeaSkill · Language & learning</div>
             <h1 className="skill-display">Language opens doors. <em>Your next chapter starts here.</em></h1>
             <p className="skill-hero-copy">German is our specialisation. English test preparation is part of the journey too. Learn through live classes, recorded lessons, AI-supported practice and real conversations—with a learning format that fits your life.</p>
