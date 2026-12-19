@@ -4753,3 +4753,12 @@ main.cyber-v4 .cv4-inline-link{color:#FF791B!important;-webkit-text-fill-color:#
   color: #ffffff !important;
   opacity: 1 !important;
 }
+
+
+/* LumeaCyber trust & responsibility checklist: requested pure-white copy. */
+main.cyber-v4 .cv4-trust-list > div,
+main.cyber-v4 .cv4-trust-list > div span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}
