@@ -1642,37 +1642,37 @@ header .lumea-nav-dropdown [class*="text-silver/"] { color:#C5D9EE !important; }
 .brand-theme--cyber [class*="text-cerulean"] { color:#55D7FF !important; }
 .brand-theme--cyber [class*="text-\\[\\#B026FF\\]"] { color:#C4A1FF !important; }
 
-/* LumeaNursing: deepen the aqua palette while keeping it warm and clinical. */
+/* LumeaNursing: soft pale-mint canvas with crisp, accessible dark typography. */
 .nursing-page {
-  color:#E7FFFC !important;
+  color:#173B39 !important;
   background:
-    radial-gradient(ellipse at 88% 8%,rgba(45,212,191,.23),transparent 36%),
-    radial-gradient(ellipse at 8% 70%,rgba(20,184,166,.17),transparent 40%),
-    linear-gradient(145deg,#073B46 0%,#07545A 52%,#082F43 100%) !important;
+    radial-gradient(ellipse at 88% 7%,rgba(173,226,207,.34),transparent 36%),
+    radial-gradient(ellipse at 8% 72%,rgba(201,237,222,.42),transparent 42%),
+    linear-gradient(145deg,#F2FBF6 0%,#E7F6EE 52%,#F6FCF8 100%) !important;
 }
-.nursing-page :is(h1,h2,h3,h4,strong) { color:#F2FFFD !important; }
-.nursing-page :is(p,li) { color:#D5F4EF !important; }
-.nursing-page .nursing-hero h1 span { color:#6EE7D8 !important; }
-.nursing-page .nursing-kicker { color:#83F0E1 !important; }
+.nursing-page :is(h1,h2,h3,h4,strong) { color:#173B39 !important; }
+.nursing-page :is(p,li,small,label) { color:#45645D !important; }
+.nursing-page .nursing-hero h1 span { color:#16877B !important; }
+.nursing-page .nursing-kicker,
+.nursing-page .nursing-section-heading > span { color:#167C70 !important; }
 .nursing-page .nursing-solution-card,
 .nursing-page .nursing-reason-card,
 .nursing-page .nursing-audience-card,
 .nursing-page .nursing-notice {
-  background:rgba(5,38,49,.72) !important;
-  border-color:rgba(110,231,216,.22) !important;
-  box-shadow:0 16px 38px rgba(0,0,0,.18);
+  background:rgba(255,255,255,.84) !important;
+  border-color:rgba(69,137,117,.18) !important;
+  box-shadow:0 14px 34px rgba(35,83,67,.08);
 }
 .nursing-page .nursing-community {
-  background:linear-gradient(115deg,#0B5960,#087D78 58%,#0D655F) !important;
-  border:1px solid rgba(110,231,216,.24);
+  background:linear-gradient(115deg,#D7EEE3,#C4E5D6 58%,#E2F3E9) !important;
+  border:1px solid rgba(69,137,117,.2);
 }
-.nursing-page .nursing-icon { background:rgba(110,231,216,.14) !important; color:#79F0DF !important; }
-.nursing-page .nursing-image-badge { background:rgba(4,35,46,.9) !important; border-color:rgba(110,231,216,.28); }
-.nursing-page .nursing-image-badge strong { color:#9BF4E8 !important; }
-.nursing-page .nursing-brand-lockup img { filter:drop-shadow(0 3px 14px rgba(0,0,0,.24)); }
-.nursing-page .nursing-notice-icon { background:rgba(110,231,216,.14); color:#8AF2E5; }
-.nursing-page .nursing-section-heading > span { color:#80EBDD !important; }
-.nursing-page .nursing-button { background:linear-gradient(135deg,#16C7B4,#0B988F); color:#042A35 !important; }
+.nursing-page .nursing-icon { background:#D8F0E5 !important; color:#167C70 !important; }
+.nursing-page .nursing-image-badge { background:rgba(248,253,249,.96) !important; border-color:rgba(69,137,117,.22); }
+.nursing-page .nursing-image-badge strong { color:#176D62 !important; }
+.nursing-page .nursing-brand-lockup img { filter:drop-shadow(0 3px 12px rgba(31,76,60,.12)); }
+.nursing-page .nursing-notice-icon { background:#DDF2E7; color:#176D62; }
+.nursing-page .nursing-button { background:linear-gradient(135deg,#168F82,#08766D); color:#FFFFFF !important; }
 
 /* LumeaSkill: move from pale white to a richer midnight/royal-blue learning identity. */
 .brand-theme--skill {
