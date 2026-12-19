@@ -5,6 +5,7 @@ import {
   Globe2, Cpu, Sparkles, CheckCircle2
 } from 'lucide-react';
 import { BRANDS, CONTACT_INFO, GROUP_SOLUTIONS } from '@/data/brands';
+import { BrandOrbit } from '@/components/ui/BrandOrbit';
 
 const brandOrder = ['cyber', 'nursing', 'skill', 'go'] as const;
 const brandVisuals = {
@@ -13,6 +14,7 @@ const brandVisuals = {
   skill: { image: '/images/home-skill-study.jpg', eyebrow: 'LANGUAGES · PROFESSIONAL SKILLS', description: 'Building practical communication and career skills for a connected world.' },
   go: { image: '/images/home-global-horizons.jpg', eyebrow: 'GLOBAL EDUCATION', description: 'Helping students and families make informed decisions about international study.' },
 };
+const brandLogoAssets: Record<string, string> = { cyber: '/logos/lumea-cyber-crop.png', nursing: '/logos/lumea-nursing-crop.png', skill: '/logos/lumea-skill-wordmark.svg', go: '/logos/lumea-go-wordmark.svg' };
 const capabilityIcons = [ShieldCheck, Cpu, HeartPulse];
 const brandIcons = { cyber: ShieldCheck, nursing: HeartPulse, skill: Languages, go: Globe2 };
 
@@ -65,6 +67,8 @@ export default function ModernHomePage() {
         </div>
       </section>
 
+      <section className="redesign-orbit-section"><div className="redesign-shell"><div className="redesign-orbit-heading"><div className="redesign-eyebrow redesign-eyebrow-light">THE LUMEA ECOSYSTEM</div><h2>Four specialist brands.<br /><span>Connected by one vision.</span></h2><p>Select a brand to explore how each specialist team contributes to the LUMEA Group.</p></div><BrandOrbit /></div></section>
+
       <section id="our-brands" className="redesign-brands-section">
         <div className="redesign-shell">
           <div className="redesign-section-heading">
@@ -81,7 +85,7 @@ export default function ModernHomePage() {
                   <div className="redesign-brand-image"><img src={visual.image} alt={visual.eyebrow} /><span className="redesign-card-number">0{index + 1}</span><span className="redesign-card-arrow"><ArrowUpRight size={19} /></span></div>
                   <div className="redesign-brand-content">
                     <div className="redesign-brand-topline"><span className="redesign-brand-icon"><Icon size={17} /></span><span>{visual.eyebrow}</span></div>
-                    <img className="redesign-brand-logo" src={brand.logoUrl} alt={brand.name} />
+                    <img className={`redesign-brand-logo redesign-brand-logo-${id}`} src={brandLogoAssets[id]} alt={brand.name} />
                     <h3>{brand.tagline}</h3>
                     <p>{visual.description}</p>
                     <span className="redesign-card-link">Explore {brand.name} <ArrowRight size={15} /></span>
