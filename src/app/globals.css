@@ -4159,3 +4159,18 @@ body:has(main.cyber-v4) .lumea-site-footer .bg-cerulean\/5{background:rgba(255,1
 @media(max-width:760px){main.cyber-v4 .cv4-shell{width:calc(100% - 38px)}main.cyber-v4 .cv4-hero-grid{grid-template-columns:1fr;padding-top:65px;padding-bottom:48px;gap:40px}main.cyber-v4 .cv4-hero-copy h1{font-size:clamp(44px,11vw,62px)!important}main.cyber-v4 .cv4-logo{height:46px;margin:24px 0 18px}main.cyber-v4 .cv4-art-frame{height:390px}main.cyber-v4 .cv4-hero-bottom>div{justify-content:flex-start;gap:13px 24px}main.cyber-v4 .cv4-intro,main.cyber-v4 .cv4-risk,main.cyber-v4 .cv4-capabilities,main.cyber-v4 .cv4-framework,main.cyber-v4 .cv4-learning,main.cyber-v4 .cv4-process,main.cyber-v4 .cv4-trust,main.cyber-v4 .cv4-faq,main.cyber-v4 .cv4-cta{padding:72px 0}main.cyber-v4 .cv4-intro-grid,main.cyber-v4 .cv4-framework-grid,main.cyber-v4 .cv4-learning-grid,main.cyber-v4 .cv4-trust-grid{grid-template-columns:1fr;gap:30px}main.cyber-v4 .cv4-section-head{display:block;margin-bottom:30px}main.cyber-v4 .cv4-section-head>p{margin-top:18px}main.cyber-v4 .cv4-cap-grid{grid-template-columns:repeat(2,1fr)}main.cyber-v4 .cv4-process-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){main.cyber-v4 .cv4-shell{width:calc(100% - 30px)}main.cyber-v4 .cv4-risk-grid,main.cyber-v4 .cv4-cap-grid,main.cyber-v4 .cv4-process-grid{grid-template-columns:1fr}main.cyber-v4 .cv4-risk-grid article,main.cyber-v4 .cv4-cap-grid article{min-height:0}main.cyber-v4 .cv4-art-frame{height:330px}main.cyber-v4 .cv4-art-caption{left:18px;bottom:35px}main.cyber-v4 .cv4-layer{grid-template-columns:22px 36px 1fr 14px;gap:9px;padding:14px 10px}main.cyber-v4 .cv4-layer-icon{width:34px;height:34px}main.cyber-v4 .cv4-layer p{font-size:9px!important}main.cyber-v4 .cv4-learning-visual{padding-left:14px}main.cyber-v4 .cv4-learning-image{height:260px}main.cyber-v4 .cv4-learning-card{width:88%;padding:15px}main.cyber-v4 .cv4-cta-foot{flex-direction:column;gap:10px;margin-top:45px}}
 @media(prefers-reduced-motion:reduce){main.cyber-v4 *,main.cyber-v4 *:before,main.cyber-v4 *:after{animation:none!important;transition:none!important}}
+
+
+/* Final route-specific polish: consistent orange interaction states and keyboard focus. */
+main.cyber-v4 :is(a,button):focus-visible{outline:2px solid #FF6B00!important;outline-offset:4px}
+body:has(main.cyber-v4) .lumea-topbar .text-cerulean,
+body:has(main.cyber-v4) .lumea-site-header .text-cerulean,
+body:has(main.cyber-v4) .lumea-site-footer .text-cerulean,
+body:has(main.cyber-v4) .lumea-site-footer [class*="text-cerulean"],
+body:has(main.cyber-v4) .lumea-site-footer [class*="hover\\:text-cerulean"]:hover{color:#FF791B!important}
+body:has(main.cyber-v4) .lumea-topbar .bg-cerulean,
+body:has(main.cyber-v4) .lumea-site-header .bg-cerulean{background:#FF6B00!important}
+body:has(main.cyber-v4) .lumea-topbar svg,
+body:has(main.cyber-v4) .lumea-site-header .lumea-main-nav button svg{color:#FF791B}
+body:has(main.cyber-v4) .lumea-site-header .lumea-main-nav a:focus-visible,
+body:has(main.cyber-v4) .lumea-site-header .lumea-main-nav button:focus-visible{outline-color:#FF6B00!important}
