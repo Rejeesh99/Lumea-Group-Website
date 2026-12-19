@@ -3635,3 +3635,48 @@ main.brand-theme.brand-theme--cyber .cyber-outline-cta:hover { border-color:#70E
 @media(prefers-reduced-motion:reduce) {
  main.brand-theme.brand-theme--cyber .cyber-scan-line,main.brand-theme.brand-theme--cyber .cyber-node,main.brand-theme.brand-theme--cyber .cyber-visual-stage { animation:none!important; }
 }
+
+
+/* Navigation visibility fix: prevent inherited/utility text styles from hiding labels. */
+header.lumea-site-header nav.lumea-main-nav {
+  color:#F4F8FA !important;
+  background:transparent !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+header.lumea-site-header nav.lumea-main-nav > a,
+header.lumea-site-header nav.lumea-main-nav > div > button {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  color:#F4F8FA !important;
+  -webkit-text-fill-color:#F4F8FA !important;
+  background-color:transparent !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.24);
+}
+header.lumea-site-header nav.lumea-main-nav > a *,
+header.lumea-site-header nav.lumea-main-nav > div > button * {
+  color:#F4F8FA !important;
+  -webkit-text-fill-color:#F4F8FA !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+header.lumea-site-header nav.lumea-main-nav > a:hover,
+header.lumea-site-header nav.lumea-main-nav > div > button:hover {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  background-color:rgba(143,224,210,.14) !important;
+}
+header.lumea-site-header nav.lumea-main-nav > a[aria-current="page"],
+header.lumea-site-header nav.lumea-main-nav > a[aria-current="page"] * {
+  color:#9BE8D9 !important;
+  -webkit-text-fill-color:#9BE8D9 !important;
+  background-color:rgba(143,224,210,.1) !important;
+}
+header.lumea-site-header nav.lumea-main-nav svg {
+  color:#A8C9D0 !important;
+  stroke:#A8C9D0 !important;
+  -webkit-text-fill-color:#A8C9D0 !important;
+}
