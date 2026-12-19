@@ -2,154 +2,123 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  ShieldCheck, LockKeyhole, ArrowRight, CheckCircle2, BrainCircuit, GraduationCap,
-  Search, Users, Database, Lightbulb, Activity, Radar, Server, Fingerprint,
-  Network, ScanEye, Bug, Cloud, KeyRound, FileSearch, Workflow, Terminal,
-  ShieldAlert, Binary, Eye, Layers3, CircleDot, ChevronRight
+  ArrowUpRight, ArrowRight, ShieldCheck, ScanEye, Network, LockKeyhole,
+  BrainCircuit, GraduationCap, Users, Database, Cloud, KeyRound, Bug,
+  Eye, CheckCircle2, Activity, Layers3, ChevronRight
 } from 'lucide-react';
 import { BRANDS } from '@/data/brands';
 import { Accordion } from '@/components/ui/Accordion';
 
 export const metadata: Metadata = {
   title: 'LumeaCyber | Cybersecurity, AI & Digital Resilience',
-  description: 'Cyber risk discovery, authorised security assessment, security awareness, responsible AI and applied cybersecurity learning for organisations and teams.',
+  description: 'Understand digital risk, strengthen security and build practical cyber capability with LumeaCyber.',
 };
 
 const capabilities = [
-  { icon: ScanEye, code: '01 / DISCOVER', title: 'Cyber risk discovery', desc: 'Build a clearer picture of your digital environment, important information, dependencies and likely exposure. Turn uncertainty into a prioritised view of what needs attention.' },
-  { icon: ShieldCheck, code: '02 / ASSESS', title: 'Authorised security assessment', desc: 'Scoped vulnerability assessment and security testing, performed only with written authorisation and agreed boundaries. Findings are explained with context and practical remediation priorities.' },
-  { icon: Network, code: '03 / ARCHITECT', title: 'Secure systems & architecture', desc: 'Review how applications, infrastructure, identities and data fit together, and identify opportunities to strengthen security through thoughtful design and configuration.' },
-  { icon: BrainCircuit, code: '04 / INTELLIGENCE', title: 'AI & applied data science', desc: 'Explore machine learning and data analysis for real operational questions, with security, privacy, data quality and explainability considered from the outset.' },
-  { icon: Users, code: '05 / PEOPLE', title: 'Security awareness', desc: 'Help people recognise phishing, social engineering and unsafe information handling through practical, relevant learning—not fear-based messaging.' },
-  { icon: GraduationCap, code: '06 / CAPABILITY', title: 'Cybersecurity learning', desc: 'Support individuals, teams and institutions with hands-on learning pathways across networks, systems, security fundamentals and responsible digital practice.' },
+  { n: '01', icon: ScanEye, title: 'Cyber risk discovery', text: 'Understand your digital environment, identify important assets and build a clearer picture of where exposure may exist.' },
+  { n: '02', icon: ShieldCheck, title: 'Authorised security assessment', text: 'Scoped vulnerability assessment and security testing, with written authorisation, clear boundaries and actionable reporting.' },
+  { n: '03', icon: Network, title: 'Secure systems & architecture', text: 'Review how infrastructure, applications, identities and information connect—and where stronger design can reduce risk.' },
+  { n: '04', icon: BrainCircuit, title: 'AI & applied data science', text: 'Explore practical AI and data opportunities with security, privacy, data quality and responsible use considered from day one.' },
+  { n: '05', icon: Users, title: 'Security awareness', text: 'Help teams recognise social engineering, handle information safely and make better everyday security decisions.' },
+  { n: '06', icon: GraduationCap, title: 'Cybersecurity learning', text: 'Build practical knowledge through applied learning in networks, systems, security fundamentals and digital resilience.' },
 ];
 
-const layers = [
-  { n: '01', title: 'Governance & risk', desc: 'Understand business context, critical assets, responsibilities and risk priorities.', icon: Layers3 },
-  { n: '02', title: 'Identity & access', desc: 'Review how people, devices and services are authenticated and authorised.', icon: KeyRound },
-  { n: '03', title: 'Infrastructure & cloud', desc: 'Consider networks, endpoints, cloud environments and secure configuration.', icon: Cloud },
-  { n: '04', title: 'Applications & data', desc: 'Examine application exposure, information flows, privacy and data protection.', icon: Database },
-  { n: '05', title: 'People & response', desc: 'Strengthen awareness, escalation paths and readiness to respond to incidents.', icon: Users },
+const signals = [
+  { icon: Eye, title: 'People & identity', text: 'Who can access your systems, and should they?' },
+  { icon: Bug, title: 'Systems & exposure', text: 'Where could weaknesses create an opening?' },
+  { icon: Database, title: 'Information & data', text: 'What matters most, and how is it protected?' },
+  { icon: Cloud, title: 'Infrastructure & cloud', text: 'How resilient are the services you depend on?' },
 ];
 
-const threats = [
-  { icon: Eye, title: 'Phishing & social engineering', desc: 'Deceptive messages and impersonation that target people and business processes.' },
-  { icon: Bug, title: 'Vulnerable software', desc: 'Weaknesses in applications, devices and configurations that may create exposure.' },
-  { icon: KeyRound, title: 'Identity compromise', desc: 'Stolen credentials, excessive privileges and poorly protected accounts.' },
-  { icon: Database, title: 'Data exposure', desc: 'Sensitive information disclosed through weak controls or unsafe handling.' },
-];
-
-const process = [
-  ['01', 'Listen & scope', 'Understand your objectives, environment, constraints and concerns.'],
-  ['02', 'Map & assess', 'Agree the assets, methods, boundaries and evidence relevant to the engagement.'],
-  ['03', 'Explain priorities', 'Present findings in plain language, with risk context and practical next steps.'],
-  ['04', 'Improve & review', 'Support remediation planning and review progress against agreed objectives.'],
+const approach = [
+  ['01', 'Understand', 'Start with your goals, operating context, assets and concerns.'],
+  ['02', 'Assess', 'Agree a proportionate scope and examine the areas that matter.'],
+  ['03', 'Prioritise', 'Translate observations into clear risks and practical next steps.'],
+  ['04', 'Strengthen', 'Support improvement through informed action and ongoing learning.'],
 ];
 
 export default function LumeaCyberPage() {
   const brand = BRANDS.cyber;
   return (
-    <main className="brand-theme brand-theme--cyber cyber-v2">
-      <section className="cyber-v2-hero">
-        <div className="cyber-v2-grid" aria-hidden="true" />
-        <div className="cyber-v2-orb cyber-v2-orb-a" aria-hidden="true" />
-        <div className="cyber-v2-orb cyber-v2-orb-b" aria-hidden="true" />
-        <div className="cyber-v2-shell cyber-v2-hero-layout">
-          <div className="cyber-v2-hero-copy">
-            <div className="cyber-v2-eyebrow"><span className="cyber-v2-live-dot" /> DIGITAL SECURITY / RISK / INTELLIGENCE</div>
-            <img className="cyber-v2-logo" src={brand.logoWhiteUrl} alt="LumeaCyber" />
-            <div className="cyber-v2-overline">PROTECT YOUR DIGITAL WORLD</div>
-            <h1>See beyond the<br /><em>surface.</em> Secure what<br />matters.</h1>
-            <p className="cyber-v2-lede">Cybersecurity is more than technology. It is understanding what matters, where exposure exists, and how to make your organisation more resilient—one informed decision at a time.</p>
-            <div className="cyber-v2-actions">
-              <Link href="/contact?brand=cyber" className="cyber-v2-button-primary">Discuss your security needs <ArrowRight size={17}/></Link>
-              <a href="#cyber-capabilities" className="cyber-v2-button-quiet">Explore our capabilities <ChevronRight size={16}/></a>
+    <main className="brand-theme brand-theme--cyber cyber-v3">
+      <section className="cv3-hero">
+        <div className="cv3-hero-glow" aria-hidden="true" />
+        <div className="cv3-shell cv3-hero-grid">
+          <div className="cv3-hero-copy">
+            <div className="cv3-eyebrow"><span /> CYBERSECURITY · AI · DATA SCIENCE</div>
+            <img className="cv3-logo" src={brand.logoWhiteUrl} alt="LumeaCyber" />
+            <p className="cv3-tagline">PROTECT YOUR DIGITAL WORLD</p>
+            <h1>See the whole picture.<br/><em>Secure what matters.</em></h1>
+            <p className="cv3-lede">Digital security is not a single product or a one-time check. It is the ability to understand your environment, make confident decisions and keep moving forward with resilience.</p>
+            <div className="cv3-hero-actions">
+              <Link href="/contact?brand=cyber" className="cv3-btn">Talk to our team <ArrowUpRight size={17}/></Link>
+              <a href="#cv3-capabilities" className="cv3-text-link">Explore capabilities <ArrowRight size={16}/></a>
             </div>
-            <div className="cyber-v2-trustline"><span><ShieldCheck size={15}/> Authorised by design</span><span><LockKeyhole size={15}/> Confidential by practice</span><span><Activity size={15}/> Practical by focus</span></div>
+            <div className="cv3-proof"><span><ShieldCheck size={16}/> Responsible security practice</span><span><LockKeyhole size={16}/> Confidential by approach</span></div>
           </div>
-          <div className="cyber-v2-visual-wrap">
-            <div className="cyber-v2-visual">
-              <div className="cyber-v2-visual-top"><span><i/> SECURITY PERSPECTIVE / 001</span><span>RISK IS CONNECTED</span></div>
-              <img src="/images/lumeacyber-hero.webp" alt="Secure digital infrastructure and data centre environment" />
-              <div className="cyber-v2-visual-shade" />
-              <div className="cyber-v2-reticle cyber-v2-reticle-one" /><div className="cyber-v2-reticle cyber-v2-reticle-two" />
-              <div className="cyber-v2-crosshair">+</div>
-              <div className="cyber-v2-data-tag cyber-v2-tag-one"><span>01 / IDENTITY</span><strong>Who has access?</strong></div>
-              <div className="cyber-v2-data-tag cyber-v2-tag-two"><span>02 / EXPOSURE</span><strong>Where are the gaps?</strong></div>
-              <div className="cyber-v2-data-tag cyber-v2-tag-three"><span>03 / RESILIENCE</span><strong>What matters most?</strong></div>
-              <div className="cyber-v2-visual-bottom"><span>UNDERSTAND THE ENVIRONMENT</span><span className="cyber-v2-wave"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></span><span>BUILD RESILIENCE</span></div>
+          <div className="cv3-hero-art">
+            <div className="cv3-art-frame">
+              <img src="/images/lumeacyber-hero.webp" alt="Secure digital infrastructure in a data centre" />
+              <div className="cv3-art-overlay" />
+              <div className="cv3-art-caption"><span>CONNECTED SYSTEMS</span><b>One clear view.<br/>Stronger decisions.</b></div>
+              <div className="cv3-art-coordinate">LC / 001 — DIGITAL RESILIENCE</div>
+              <div className="cv3-art-orbit cv3-art-orbit-a" /><div className="cv3-art-orbit cv3-art-orbit-b" />
+              <div className="cv3-art-node cv3-art-node-a" /><div className="cv3-art-node cv3-art-node-b" /><div className="cv3-art-node cv3-art-node-c" />
             </div>
-            <div className="cyber-v2-side-note"><span>SECURITY IS A CONTINUOUS PRACTICE</span><b>Clarity → Action → Resilience</b></div>
+            <div className="cv3-art-foot"><span>UNDERSTAND RISK</span><span className="cv3-art-line"/><span>BUILD RESILIENCE</span></div>
           </div>
         </div>
-        <div className="cyber-v2-hero-foot"><span>CYBER RISK</span><span>SECURE TECHNOLOGY</span><span>RESPONSIBLE AI</span><span>HUMAN CAPABILITY</span></div>
+        <div className="cv3-hero-bottom"><div className="cv3-shell"><span>CYBER RISK</span><span>SECURE TECHNOLOGY</span><span>RESPONSIBLE AI</span><span>HUMAN CAPABILITY</span></div></div>
       </section>
 
-      <section className="cyber-v2-intro">
-        <div className="cyber-v2-shell cyber-v2-intro-grid">
-          <div><div className="cyber-v2-section-kicker">01 / THE LUMEACYBER APPROACH</div><h2>Security that starts<br/>with <em>understanding.</em></h2></div>
-          <div className="cyber-v2-intro-body">
-            <p className="cyber-v2-lead">LumeaCyber is LUMEA Group’s cybersecurity, AI and data science brand. We help organisations understand digital risk, make more informed technology decisions and build practical security capability.</p>
-            <p>Every environment is different. We begin by understanding your context, then agree a clear scope and explain the options. Our focus is on useful insight, responsible practice and recommendations your people can act on.</p>
-            <div className="cyber-v2-principle"><span>OUR PRINCIPLE</span><strong>Security should enable progress—not stand in its way.</strong></div>
+      <section className="cv3-intro">
+        <div className="cv3-shell cv3-intro-grid">
+          <div><p className="cv3-kicker">01 / A CLEARER APPROACH TO SECURITY</p><h2>Complex threats.<br/><em>Clear thinking.</em></h2></div>
+          <div><p className="cv3-intro-lead">LumeaCyber brings together cybersecurity, artificial intelligence and data science to help organisations understand digital risk and make better-informed technology decisions.</p><p>We start by listening. We learn what matters to your organisation, establish a clear scope and explain the options in language your team can use. The result should be more than a technical report—it should help you decide what to do next.</p><div className="cv3-statement"><span>OUR BELIEF</span><strong>Security should make progress safer—not make progress harder.</strong></div></div>
+        </div>
+      </section>
+
+      <section className="cv3-risk">
+        <div className="cv3-shell">
+          <div className="cv3-section-head"><div><p className="cv3-kicker">02 / THE DIGITAL LANDSCAPE</p><h2>Everything is connected.<br/><em>So is the risk.</em></h2></div><p>Security depends on how people, systems, applications and information work together. Looking at them in isolation can leave important gaps unseen.</p></div>
+          <div className="cv3-risk-grid">{signals.map((x)=><article key={x.title}><div className="cv3-icon"><x.icon size={21}/></div><h3>{x.title}</h3><p>{x.text}</p><span>RISK AREA <b>↗</b></span></article>)}</div>
+        </div>
+      </section>
+
+      <section id="cv3-capabilities" className="cv3-capabilities">
+        <div className="cv3-shell">
+          <div className="cv3-section-head"><div><p className="cv3-kicker">03 / WHAT WE DO</p><h2>Practical capability.<br/><em>Real-world relevance.</em></h2></div><p>Focused support across security, intelligent technology and the people who use it—shaped around your needs and operating context.</p></div>
+          <div className="cv3-cap-grid">{capabilities.map((x)=><article key={x.n}><div className="cv3-cap-top"><span>{x.n} / CAPABILITY</span><x.icon size={22}/></div><h3>{x.title}</h3><p>{x.text}</p><div className="cv3-cap-rule"/></article>)}</div>
+        </div>
+      </section>
+
+      <section className="cv3-framework">
+        <div className="cv3-shell cv3-framework-grid">
+          <div><p className="cv3-kicker">04 / THINK IN LAYERS</p><h2>Stronger security<br/>starts with the <em>foundations.</em></h2><p>There is no universal checklist that fits every organisation. A useful security view considers the layers that support your operations and how they depend on one another.</p><Link href="/contact?brand=cyber" className="cv3-inline-link">Discuss your environment <ArrowUpRight size={16}/></Link></div>
+          <div className="cv3-layer-stack">
+            {[['01','Governance & risk','Priorities, responsibilities and critical assets',Layers3],['02','Identity & access','People, devices, permissions and authentication',KeyRound],['03','Infrastructure & cloud','Networks, endpoints, platforms and configuration',Cloud],['04','Applications & information','Software, data flows, privacy and protection',Database],['05','People & response','Awareness, escalation and incident readiness',Users]].map(([n,t,d,I])=>{const Icon=I as typeof Layers3;return <div className="cv3-layer" key={n as string}><span>{n as string}</span><div className="cv3-layer-icon"><Icon size={19}/></div><div><h3>{t as string}</h3><p>{d as string}</p></div><ChevronRight size={17}/></div>;})}
           </div>
         </div>
       </section>
 
-      <section className="cyber-v2-threat-section">
-        <div className="cyber-v2-shell">
-          <div className="cyber-v2-section-head"><div><div className="cyber-v2-section-kicker">02 / THE THREAT LANDSCAPE</div><h2>Digital risks are <em>connected.</em></h2></div><p>Modern risk rarely sits in one place. People, devices, applications, identities and information all form part of the same environment.</p></div>
-          <div className="cyber-v2-threat-grid">
-            {threats.map((t) => <article key={t.title} className="cyber-v2-threat-card"><div className="cyber-v2-iconbox"><t.icon size={21}/></div><div><h3>{t.title}</h3><p>{t.desc}</p></div><span className="cyber-v2-card-index">RISK / 0{threats.indexOf(t)+1}</span></article>)}
-          </div>
-          <div className="cyber-v2-threat-note"><ShieldAlert size={18}/><span>Awareness is the starting point. The right response depends on your organisation, systems, risk appetite and operating context.</span></div>
+      <section className="cv3-learning">
+        <div className="cv3-shell cv3-learning-grid">
+          <div><p className="cv3-kicker">05 / PEOPLE ARE PART OF SECURITY</p><h2>Build knowledge.<br/><em>Build resilience.</em></h2><p>Technology alone cannot create a secure organisation. People need the confidence to recognise risks, ask better questions and apply safer practices in their everyday work.</p><p>LumeaCyber supports practical cybersecurity learning for individuals, teams and institutions—connecting core concepts with real-world digital behaviour.</p><Link href="/contact?brand=cyber" className="cv3-btn cv3-btn-secondary">Explore learning with us <ArrowUpRight size={16}/></Link></div>
+          <div className="cv3-learning-visual"><div className="cv3-learning-image"><img src="/images/lumeacyber-hero.webp" alt="Digital infrastructure representing cybersecurity learning" /></div><div className="cv3-learning-card"><span>CAPABILITY IS A SECURITY CONTROL</span><strong>Awareness → Understanding → Better decisions</strong></div></div>
         </div>
       </section>
 
-      <section id="cyber-capabilities" className="cyber-v2-capabilities">
-        <div className="cyber-v2-shell">
-          <div className="cyber-v2-section-head"><div><div className="cyber-v2-section-kicker">03 / WHAT WE DO</div><h2>Capability for a more<br/><em>resilient digital world.</em></h2></div><p>Focused support across cyber risk, security assessment, intelligent technology and the people who use it.</p></div>
-          <div className="cyber-v2-cap-grid">
-            {capabilities.map((c) => <article key={c.code} className="cyber-v2-cap-card"><div className="cyber-v2-cap-top"><span>{c.code}</span><c.icon size={23}/></div><h3>{c.title}</h3><p>{c.desc}</p><div className="cyber-v2-card-line"/></article>)}
-          </div>
-        </div>
+      <section className="cv3-process">
+        <div className="cv3-shell"><div className="cv3-section-head"><div><p className="cv3-kicker">06 / HOW WE WORK</p><h2>Clear from the<br/><em>first conversation.</em></h2></div><p>We make the work understandable from the beginning: what is being considered, what is in scope, what will be delivered and what happens next.</p></div><div className="cv3-process-grid">{approach.map(([n,t,d])=><article key={n}><span>{n}</span><div/><h3>{t}</h3><p>{d}</p></article>)}</div></div>
       </section>
 
-      <section className="cyber-v2-architecture">
-        <div className="cyber-v2-shell cyber-v2-architecture-grid">
-          <div className="cyber-v2-architecture-copy"><div className="cyber-v2-section-kicker">04 / DEFENCE IN DEPTH</div><h2>Look at the whole<br/><em>security picture.</em></h2><p>Strong security is not a single product or a one-time check. It comes from understanding how different parts of an organisation work together—and where improvements can make the greatest difference.</p><Link href="/contact?brand=cyber" className="cyber-v2-text-link">Talk through your environment <ArrowRight size={16}/></Link><div className="cyber-v2-architecture-stamp"><Network size={20}/><span>CONNECTED SYSTEMS<br/><b>CONNECTED RESPONSIBILITY</b></span></div></div>
-          <div className="cyber-v2-layer-list">{layers.map((l)=><article key={l.n} className="cyber-v2-layer"><span className="cyber-v2-layer-number">{l.n}</span><div className="cyber-v2-layer-icon"><l.icon size={19}/></div><div><h3>{l.title}</h3><p>{l.desc}</p></div><span className="cyber-v2-layer-status"><i/> LAYER</span></article>)}</div>
-        </div>
+      <section className="cv3-trust">
+        <div className="cv3-shell cv3-trust-grid"><div><p className="cv3-kicker">07 / TRUST & RESPONSIBILITY</p><h2>Security work<br/>begins with <em>trust.</em></h2><p>Our approach is built around clear expectations, proportionate methods and respect for the people and systems involved.</p></div><div className="cv3-trust-list">{['Written scope and explicit authorisation before any security testing.','Confidential handling of findings and client information.','Plain-language reporting with prioritised, practical recommendations.','Honest limits—no assessment can promise complete security.'].map(x=><div key={x}><CheckCircle2 size={19}/><span>{x}</span></div>)}</div></div>
       </section>
 
-      <section className="cyber-v2-learning">
-        <div className="cyber-v2-shell cyber-v2-learning-grid">
-          <div><div className="cyber-v2-section-kicker">05 / PEOPLE ARE PART OF THE DEFENCE</div><h2>Build skills.<br/><em>Build confidence.</em></h2><p>Technology alone cannot create a resilient organisation. People need the knowledge and confidence to recognise risk, make sound decisions and use digital systems responsibly.</p><Link href="/contact?brand=cyber" className="cyber-v2-button-primary">Explore learning partnerships <ArrowRight size={16}/></Link></div>
-          <div className="cyber-v2-learning-panel"><div className="cyber-v2-terminal-head"><span><i/> LEARNING ENVIRONMENT</span><span>HUMAN + TECHNOLOGY</span></div><div className="cyber-v2-terminal-body"><div className="cyber-v2-terminal-symbol"><Terminal size={25}/></div><div className="cyber-v2-terminal-prompt">skills.build(<b>resilience</b>)</div><div className="cyber-v2-terminal-rule"/>{['Understand networks and systems','Recognise common attack patterns','Apply safer digital practices','Think critically about technology'].map((x,i)=><div className="cyber-v2-terminal-row" key={x}><span>0{i+1}</span><CheckCircle2 size={15}/>{x}</div>)}<div className="cyber-v2-terminal-foot">OUTPUT: PRACTICAL KNOWLEDGE / CONTINUOUS LEARNING</div></div></div>
-        </div>
-      </section>
+      <section className="cv3-faq"><div className="cv3-shell"><p className="cv3-kicker">08 / QUESTIONS & ANSWERS</p><h2>Good questions deserve<br/><em>clear answers.</em></h2><div className="cv3-faq-box"><Accordion items={brand.faqs} accentColor="#68E4D1"/></div></div></section>
 
-      <section className="cyber-v2-process">
-        <div className="cyber-v2-shell"><div className="cyber-v2-section-head"><div><div className="cyber-v2-section-kicker">06 / HOW WE WORK</div><h2>Disciplined process.<br/><em>Clear outcomes.</em></h2></div><p>We make the work understandable from the beginning: what is being considered, what is in scope, what will be delivered and what happens next.</p></div>
-          <div className="cyber-v2-process-grid">{process.map(([n,t,d])=><article key={n}><span className="cyber-v2-process-num">{n}</span><div className="cyber-v2-process-mark"><i/></div><h3>{t}</h3><p>{d}</p></article>)}</div>
-        </div>
-      </section>
-
-      <section className="cyber-v2-audience">
-        <div className="cyber-v2-shell"><div className="cyber-v2-section-kicker">07 / WHO WE SUPPORT</div><h2>Designed around real<br/><em>operational needs.</em></h2><div className="cyber-v2-audience-grid">
-          <article><Server size={22}/><h3>Businesses & organisations</h3><p>Leaders, IT managers and teams who need a clearer view of digital risk and a practical plan for improvement.</p></article>
-          <article><Binary size={22}/><h3>Teams working with AI & data</h3><p>Organisations exploring AI and data science and wanting to consider security, privacy and responsible use from the outset.</p></article>
-          <article><GraduationCap size={22}/><h3>Learners & institutions</h3><p>People starting or advancing in cybersecurity, and institutions looking to strengthen the way they teach it.</p></article>
-        </div></div>
-      </section>
-
-      <section className="cyber-v2-commitments">
-        <div className="cyber-v2-shell cyber-v2-commit-grid"><div><div className="cyber-v2-section-kicker">08 / TRUST & RESPONSIBILITY</div><h2>Good security work<br/>begins with <em>trust.</em></h2><p>We believe security engagements should be clear, authorised, proportionate and respectful of the people and systems involved.</p></div><ul>{['Written scope and authorisation before any security testing.','Confidential handling of findings and client information.','Plain-language reporting with prioritised, practical recommendations.','Honest limits: no assessment can promise that an organisation is completely secure.'].map(x=><li key={x}><CheckCircle2 size={18}/>{x}</li>)}</ul></div>
-      </section>
-
-      <section className="cyber-v2-faq"><div className="cyber-v2-shell"><div className="cyber-v2-section-kicker">09 / QUESTIONS & ANSWERS</div><h2>Clarity before you <em>begin.</em></h2><div className="cyber-v2-faq-inner"><Accordion items={brand.faqs} accentColor="#54E6D2" /></div></div></section>
-
-      <section className="cyber-v2-final-cta"><div className="cyber-v2-cta-grid" aria-hidden="true"/><div className="cyber-v2-shell"><div className="cyber-v2-section-kicker">START WITH A CLEARER PICTURE</div><h2>Your security journey<br/>starts with a <em>conversation.</em></h2><p>Tell us what you are working on. We’ll listen, understand your needs and help identify a sensible next step.</p><div className="cyber-v2-actions"><Link href="/contact?brand=cyber" className="cyber-v2-button-primary">Talk to LumeaCyber <ArrowRight size={17}/></Link><Link href="/brands" className="cyber-v2-button-quiet">Explore LUMEA Group <ArrowRight size={16}/></Link></div><div className="cyber-v2-cta-foot"><span>LUMEACYBER / PROTECT YOUR DIGITAL WORLD</span><span>CYBERSECURITY · AI · DATA SCIENCE</span></div></div></section>
+      <section className="cv3-cta"><div className="cv3-cta-glow" aria-hidden="true"/><div className="cv3-shell"><p className="cv3-kicker">START WITH A CLEARER PICTURE</p><h2>Let's make your<br/>digital future <em>stronger.</em></h2><p>Tell us what you are working on. We’ll listen, understand your needs and help identify a sensible next step.</p><div className="cv3-hero-actions"><Link href="/contact?brand=cyber" className="cv3-btn">Talk to LumeaCyber <ArrowUpRight size={17}/></Link><Link href="/brands" className="cv3-text-link">Explore LUMEA Group <ArrowRight size={16}/></Link></div><div className="cv3-cta-foot"><span>LUMEACYBER / PROTECT YOUR DIGITAL WORLD</span><span>CYBERSECURITY · AI · DATA SCIENCE</span></div></div></section>
     </main>
   );
 }
