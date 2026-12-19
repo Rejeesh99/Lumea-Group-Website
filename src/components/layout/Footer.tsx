@@ -61,7 +61,7 @@ export function Footer() {
                 <li key={brand.id}>
                   <Link href={`/brands/${brand.slug}`} className="footer-brand-link group flex items-center justify-between gap-2">
                     <span className="footer-brand-lockup">
-                      <img src={brand.logoUrl} alt={brand.name} />
+                      <img src={brand.logoWhiteUrl} alt={brand.name} />
                       <sup aria-label="Trademark">™</sup>
                     </span>
                     {brand.isFlagship && <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-cerulean/10 text-cerulean border border-cerulean/30">Flagship</span>}
