@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import type { LeadershipProfile } from '@/data/leadership';
-import { ChevronDown, Linkedin, UserRound, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ChevronDown, Linkedin, UserRound, Sparkles } from 'lucide-react';
 
 interface LeadershipPageProps {
   title: string;
