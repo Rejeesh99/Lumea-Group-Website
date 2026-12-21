@@ -5568,22 +5568,6 @@ main.cyber-v4 .cv4-cta-foot span {
 
 
 .brand-theme--go .go-wordmark__type {
-  display:block;
-  width:clamp(260px, 39vw, 520px);
-  height:auto;
-  max-width:100%;
-  object-fit:contain;
-}
-@media (max-width: 640px) {
-  .brand-theme--go .go-wordmark__type {
-  display:block;
-  width:clamp(230px, 27vw, 350px);
-  height:auto;
-  max-width:100%;
-  object-fit:contain;
-}
-@media (max-width: 640px) {
-  .brand-theme--go .go-wordmark__type {
   display: block;
   width: clamp(230px, 27vw, 350px);
   height: auto;
