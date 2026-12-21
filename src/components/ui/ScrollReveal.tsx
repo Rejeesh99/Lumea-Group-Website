@@ -3,49 +3,68 @@
 import { useEffect } from 'react';
 
 /**
- * Site-wide FadeUp: reveal page sections and their main content blocks as
- * they enter the viewport. No wrapper is rendered, preserving page layout.
+ * Observe reveal targets across the whole application, including content
+ * mounted later during client-side navigation. Fixed UI (chat, cookie notice,
+ * navigation and footer) is deliberately excluded from the reveal system.
  */
 export function ScrollReveal() {
   useEffect(() => {
-    const targets = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        [
-          'main section',
-          'main article',
-          'main section > header',
-          'main section > div',
-          'main section [class*="grid"] > *',
-          'main article > div',
-          'main [data-fade-up]',
-        ].join(', ')
-      )
-    );
+    const selector = [
+      'main section',
+      'main article',
+      'main [data-fade-up]',
+      'main [data-fade-up-group] > *',
+      'main [class*="grid"] > *',
+    ].join(', ');
 
-    const uniqueTargets = [...new Set(targets)];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
 
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      uniqueTargets.forEach((element) => element.classList.add('fade-up-visible'));
-      return;
-    }
-
-    uniqueTargets.forEach((element) => element.classList.add('fade-up'));
-
-    const observer = new IntersectionObserver(
+    const observed = new WeakSet<Element>();
+    const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             (entry.target as HTMLElement).classList.add('fade-up-visible');
-            observer.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -28px 0px' }
     );
 
-    uniqueTargets.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    const observeWithin = (root: ParentNode) => {
+      if (root instanceof Element && root.matches(selector) && !observed.has(root)) {
+        observed.add(root);
+        root.classList.add('fade-up');
+        revealObserver.observe(root);
+      }
+
+      root.querySelectorAll?.<HTMLElement>(selector).forEach((element) => {
+        if (observed.has(element)) return;
+        observed.add(element);
+        element.classList.add('fade-up');
+        revealObserver.observe(element);
+      });
+    };
+
+    // Observe all routes on initial load and any route content inserted later.
+    observeWithin(document.querySelector('main') ?? document.body);
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node instanceof HTMLElement && (node.closest('main') || node.matches('main'))) {
+            observeWithin(node);
+          }
+        });
+      });
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutationObserver.disconnect();
+      revealObserver.disconnect();
+    };
   }, []);
 
   return null;
