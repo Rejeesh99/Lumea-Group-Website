@@ -290,7 +290,7 @@ export function LumeaChatbot() {
         aria-label={t.open}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        className="fixed bottom-5 right-5 z-[70] group flex items-center gap-2.5 rounded-full border border-white/15 bg-[#101923]/95 p-2 pr-4 text-white shadow-[0_10px_36px_rgba(0,0,0,.32),0_0_24px_rgba(0,174,239,.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#37DCCB]/50 hover:shadow-[0_14px_42px_rgba(0,174,239,.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00AEEF]"
+        className="fixed bottom-5 right-3 z-[70] group flex items-center gap-2 rounded-full border border-white/15 bg-[#101923]/95 p-2 text-white shadow-[0_10px_36px_rgba(0,0,0,.32),0_0_24px_rgba(0,174,239,.12)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#37DCCB]/50 hover:shadow-[0_14px_42px_rgba(0,174,239,.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00AEEF] sm:right-5 sm:gap-2.5 sm:pr-4"
       >
         <span className="relative flex h-14 w-14 shrink-0 items-center justify-center text-[#43C5F5]">
           <span className="absolute bottom-1 h-1.5 w-8 rounded-full bg-[#45DCCB]/35 blur-md" />
@@ -299,20 +299,20 @@ export function LumeaChatbot() {
           </motion.span>
           <span className="absolute right-0 top-1 h-3 w-3 rounded-full border-2 border-[#101722] bg-emerald-400" />
         </span>
-        <span className="text-left">
+        <span className="hidden text-left sm:block">
           <span className="block text-sm font-bold tracking-wide">Chat with LUMI</span>
           <span className="block text-[10px] text-slate-400">We’re here to help</span>
         </span>
-        <ArrowRight className="ml-1 h-4 w-4 text-[#43DCCB] transition-transform group-hover:translate-x-0.5" />
+        <ArrowRight className="hidden h-4 w-4 text-[#43DCCB] transition-transform group-hover:translate-x-0.5 sm:ml-1 sm:block" />
       </button>
 
       {isOpen && (
-        <motion.div initial={{ opacity: 0, y: 16, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }} transition={{ duration: .22, ease: "easeOut" }} className="fixed bottom-[5.25rem] right-3 z-[80] w-[min(380px,calc(100vw-1.5rem))] sm:bottom-24 sm:right-6">
+        <motion.div initial={{ opacity: 0, y: 16, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }} transition={{ duration: .22, ease: "easeOut" }} className="fixed bottom-[11rem] right-3 z-[80] w-[min(380px,calc(100vw-1.5rem))] sm:bottom-24 sm:right-6">
           <section
             role="dialog"
             aria-modal="false"
             aria-label="LUMEA virtual assistant"
-            className="flex h-[min(570px,calc(100dvh-112px))] w-full flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#0D151D] text-slate-100 shadow-[0_24px_80px_rgba(0,0,0,.48),0_0_38px_rgba(0,174,239,.10)] ring-1 ring-black/20"
+            className="flex h-[min(520px,calc(100dvh-200px))] w-full flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#0D151D] text-slate-100 shadow-[0_24px_80px_rgba(0,0,0,.48),0_0_38px_rgba(0,174,239,.10)] ring-1 ring-black/20"
           >
             <header className="relative z-40 overflow-visible border-b border-white/[.12] bg-[radial-gradient(circle_at_top_right,rgba(0,174,239,.18),transparent_52%),#0B1E36] px-4 pb-3 pt-4">
               <div className="flex items-start justify-between gap-3">
