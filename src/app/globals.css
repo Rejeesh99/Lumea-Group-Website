@@ -5643,25 +5643,25 @@ main.cyber-v4 .cv4-layer h3 {
 }
 
 
-/* Gentle scroll reveal: sections ease into view as visitors move down the page. */
-.scroll-reveal {
+/* FADEUP — refined site-wide reveal as content enters the viewport. */
+.fade-up {
   opacity: 0;
-  transform: translate3d(0, 30px, 0);
-  filter: blur(3px);
+  transform: translate3d(0, 38px, 0);
+  filter: blur(2px);
   transition:
-    opacity 850ms cubic-bezier(.22, 1, .36, 1),
-    transform 850ms cubic-bezier(.22, 1, .36, 1),
-    filter 850ms cubic-bezier(.22, 1, .36, 1);
+    opacity 760ms cubic-bezier(.22, 1, .36, 1),
+    transform 760ms cubic-bezier(.22, 1, .36, 1),
+    filter 760ms cubic-bezier(.22, 1, .36, 1);
   will-change: opacity, transform, filter;
 }
-.scroll-reveal.scroll-reveal-visible {
+.fade-up.fade-up-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   filter: blur(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal,
-  .scroll-reveal.scroll-reveal-visible {
+  .fade-up,
+  .fade-up.fade-up-visible {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
