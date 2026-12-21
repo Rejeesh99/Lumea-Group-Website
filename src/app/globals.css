@@ -5214,3 +5214,56 @@ main.cyber-v4 .cv4-art-coordinate {
   .redesign-brand-logo-lockup-skill .redesign-brand-logo,
   .redesign-brand-logo-lockup-go .redesign-brand-logo {height:46px!important;max-width:210px!important}
 }
+
+
+/* Homepage brand logo alignment: identical visual boxes for all four brands.
+   Uniform dimensions prevent Cyber/Nursing from overpowering Skill/Go. */
+.redesign-brand-logo-lockup {
+  box-sizing:border-box !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  width:220px !important;
+  max-width:100% !important;
+  height:62px !important;
+  min-height:62px !important;
+  margin:17px 0 10px !important;
+  padding:0 15px 0 0 !important;
+  line-height:1 !important;
+}
+.redesign-brand-logo-lockup .redesign-brand-logo,
+.redesign-brand-logo-lockup-skill .redesign-brand-logo,
+.redesign-brand-logo-lockup-go .redesign-brand-logo {
+  display:block !important;
+  box-sizing:border-box !important;
+  width:205px !important;
+  max-width:205px !important;
+  min-width:0 !important;
+  height:46px !important;
+  max-height:46px !important;
+  margin:0 !important;
+  object-fit:contain !important;
+  object-position:left center !important;
+}
+.redesign-brand-logo-lockup>sup {
+  top:5px !important;
+  right:0 !important;
+  font-size:9px !important;
+  line-height:1 !important;
+}
+@media(max-width:640px) {
+  .redesign-brand-logo-lockup {
+    width:190px !important;
+    height:52px !important;
+    min-height:52px !important;
+    margin:13px 0 8px !important;
+  }
+  .redesign-brand-logo-lockup .redesign-brand-logo,
+  .redesign-brand-logo-lockup-skill .redesign-brand-logo,
+  .redesign-brand-logo-lockup-go .redesign-brand-logo {
+    width:176px !important;
+    max-width:176px !important;
+    height:40px !important;
+    max-height:40px !important;
+  }
+}
