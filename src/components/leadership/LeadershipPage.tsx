@@ -46,7 +46,7 @@ function ProfileCard({ profile, index, accent }: { profile: LeadershipProfile; i
   );
 }
 
-function DirectorShowcase({ profiles, accentColor }: { profiles: LeadershipProfile[]; accentColor: string }) {
+function DirectorShowcase({ profiles, accentColor, boardType }: { profiles: LeadershipProfile[]; accentColor: string; boardType: 'Directors' | 'Advisors' }) {
   const [selected, setSelected] = useState<LeadershipProfile | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [failedPhotos, setFailedPhotos] = useState<string[]>([]);
@@ -71,10 +71,10 @@ function DirectorShowcase({ profiles, accentColor }: { profiles: LeadershipProfi
   const duration = reduceMotion ? 0.01 : 0.58;
 
   return (
-    <section aria-label="Board of Directors" className="relative">
+    <section aria-label={boardType === 'Directors' ? 'Board of Directors' : 'Advisory Council'} className="relative">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-        <div><p className="text-[10px] font-bold uppercase tracking-[.24em]" style={{ color: accentColor }}>The people behind our purpose</p><h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Leadership, in focus.</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-[#AFC4D8]">Meet the people shaping our direction, standards and ambition.</p></div>
-        <span className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-xs font-semibold text-[#B8CADD]">05 Directors <span className="mx-1 text-white/30">/</span> Select a portrait to explore</span>
+        <div><p className="text-[10px] font-bold uppercase tracking-[.24em]" style={{ color: accentColor }}>{boardType === 'Directors' ? 'The people behind our purpose' : 'Experience and insight for the journey ahead'}</p><h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{boardType === 'Directors' ? 'Leadership, in focus.' : 'Perspective, in focus.'}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-[#AFC4D8]">{boardType === 'Directors' ? 'Meet the people shaping our direction, standards and ambition.' : 'Explore the profiles and perspectives supporting the LUMEA vision.'}</p></div>
+        <span className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-xs font-semibold text-[#B8CADD]">{String(profiles.length).padStart(2, '0')} {boardType} <span className="mx-1 text-white/30">/</span> Select a portrait to explore</span>
       </div>
 
       <motion.div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 lg:gap-3 xl:gap-4" onMouseLeave={() => setHovered(null)}>
@@ -98,18 +98,18 @@ function DirectorShowcase({ profiles, accentColor }: { profiles: LeadershipProfi
 
       <AnimatePresence>
         {selected && (
-          <motion.div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#020812]/75 p-3 backdrop-blur-xl sm:p-6 lg:p-10" role="dialog" aria-modal="true" aria-label={`Director profile: ${selected.name}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration }}>
+          <motion.div className="fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-[#020812]/75 px-3 py-4 backdrop-blur-xl sm:px-6 sm:py-8 lg:px-10" role="dialog" aria-modal="true" aria-label={`${boardType === 'Directors' ? 'Director' : 'Advisor'} profile: ${selected.name}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration }}>
             <motion.button type="button" aria-label="Close director profile" className="absolute inset-0 h-full w-full cursor-default" onClick={() => setSelected(null)} />
-            <motion.article layoutId={`director-panel-${selected.id}`} className="relative z-10 my-auto grid w-full max-w-6xl overflow-hidden rounded-[1.5rem] border border-white/15 bg-[#091B30] shadow-[0_35px_120px_rgba(0,0,0,.62)] sm:rounded-[2rem] lg:min-h-[min(760px,86vh)] lg:grid-cols-[.88fr_1.12fr]" transition={{ duration, ease: [0.22, 1, 0.36, 1] }}>
-              <div className="relative min-h-[300px] overflow-hidden bg-[#071321] sm:min-h-[390px] lg:min-h-full">
+            <motion.article layoutId={`director-panel-${selected.id}`} className="relative z-10 mx-auto grid w-full max-w-6xl overflow-visible rounded-[1.5rem] border border-white/15 bg-[#091B30] shadow-[0_35px_120px_rgba(0,0,0,.62)] sm:rounded-[2rem] lg:min-h-[min(700px,82vh)] lg:grid-cols-[.88fr_1.12fr]" transition={{ duration, ease: [0.22, 1, 0.36, 1] }}>
+              <div className="relative min-h-[300px] overflow-hidden rounded-t-[1.5rem] bg-[#071321] sm:min-h-[390px] sm:rounded-t-[2rem] lg:min-h-[650px] lg:rounded-l-[2rem] lg:rounded-tr-none">
                 {selected.photo && !failedPhotos.includes(selected.id) ? <motion.img layoutId={`director-image-${selected.id}`} src={selected.photo} alt={`Portrait of ${selected.name}`} className="absolute inset-0 h-full w-full object-cover object-[center_18%]" transition={{ duration, ease: [0.22, 1, 0.36, 1] }} /> : <div className="absolute inset-0 flex items-center justify-center text-white/40"><UserRound className="h-24 w-24" /></div>}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#061323]/90 via-transparent to-[#061323]/10 lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#091B30]/25" />
                 <div className="absolute bottom-5 left-5 rounded-full border border-white/20 bg-[#06162B]/65 px-4 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-white backdrop-blur-lg">LUMEA GROUP · LEADERSHIP</div>
               </div>
-              <div className="relative flex max-h-[88vh] flex-col overflow-y-auto px-6 py-7 sm:px-9 sm:py-9 lg:px-12 lg:py-12">
+              <div className="relative flex min-w-0 flex-col px-6 pb-8 pt-7 sm:px-9 sm:pb-10 sm:pt-9 lg:px-12 lg:py-12">
                 <button type="button" onClick={() => setSelected(null)} aria-label="Close profile" className="absolute right-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[.06] text-white transition hover:border-white/40 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-6 sm:top-6"><X className="h-5 w-5" /></button>
                 <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : .16, duration: .45 }}>
-                  <p className="text-[10px] font-bold uppercase tracking-[.24em]" style={{ color: accentColor }}>Director profile <span className="mx-2 text-white/25">/</span> Executive leadership</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[.24em]" style={{ color: accentColor }}>{boardType === 'Directors' ? 'Director profile' : 'Advisor profile'} <span className="mx-2 text-white/25">/</span> {boardType === 'Directors' ? 'Executive leadership' : 'Advisory council'}</p>
                   <h2 className="mt-5 max-w-xl pr-8 font-display text-3xl font-extrabold leading-[1.08] tracking-[-.04em] text-white sm:text-4xl lg:text-5xl">{selected.name}</h2>
                   <p className="mt-4 max-w-xl text-sm font-semibold leading-6 sm:text-base" style={{ color: accentColor }}>{selected.designation}</p>
                 </motion.div>
@@ -165,7 +165,7 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#91AFC5]"><span className="h-px w-10" style={{ background: accentColor }} />Experience <span className="text-white/25">/</span> Perspective <span className="text-white/25">/</span> Progress</div>
           </div>
         </header>
-        {isDirectors ? <DirectorShowcase profiles={orderedProfiles} accentColor={accentColor} /> : <>
+        {<DirectorShowcase profiles={orderedProfiles} accentColor={accentColor} boardType={isDirectors ? 'Directors' : 'Advisors'} />}{false && <>
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[.24em]" style={{ color: accentColor }}>{eyebrow}</p><h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Guidance that strengthens our vision</h2></div><span className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-xs font-semibold text-[#B8CADD]">{String(orderedProfiles.length).padStart(2, '0')} Profiles</span></div>
           <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">{orderedProfiles.map((profile, index) => <ProfileCard key={profile.id} profile={profile} index={index} accent={accent} />)}</div>
         </>}
