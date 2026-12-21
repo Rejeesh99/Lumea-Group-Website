@@ -1,13 +1,45 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect } from 'react';
 
-type ScrollRevealProps = {
-  children: ReactNode;
-  delay?: number;
-};
+/**
+ * Adds a gentle, one-time reveal to content as it enters the viewport.
+ * This component intentionally renders no wrapper, so it can sit in the
+ * root layout without changing the page structure.
+ */
+export function ScrollReveal() {
+  useEffect(() => {
+    const targets = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        'main section, main article, main .lumea-depth-card'
+      )
+    );
 
-/* Keep page content visible on first paint; motion must never create blank sections. */
-export function ScrollReveal({ children }: ScrollRevealProps) {
-  return <div>{children}</div>;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
+      targets.forEach((element) => element.classList.add('scroll-reveal-visible'));
+      return;
+    }
+
+    targets.forEach((element) => element.classList.add('scroll-reveal'));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('scroll-reveal-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -48px 0px' }
+    );
+
+    targets.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  return null;
 }
