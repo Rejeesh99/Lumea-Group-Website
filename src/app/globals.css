@@ -5168,10 +5168,10 @@ main.cyber-v4 .cv4-art-coordinate {
 .redesign-brand-logo-lockup .redesign-brand-logo{margin:0;max-width:min(100%,220px);height:48px;width:auto;object-fit:contain;object-position:left center}
 .redesign-brand-logo-lockup>sup{position:absolute;top:-5px;right:0;color:#173B5B;font:800 10px/1 Arial,sans-serif}
 .cv4-logo-lockup{position:relative;display:inline-flex;align-items:flex-start;padding-right:0;line-height:0}
-.cv4-logo-lockup>sup{position:absolute;top:24px;right:-3px;transform:translateX(100%);color:#FFFFFF;font:800 10px/1 Arial,sans-serif;letter-spacing:.01em;text-shadow:0 1px 5px rgba(0,0,0,.65)}
+.cv4-logo-lockup>sup{position:absolute;top:24px;right:0;transform:none;color:#FFFFFF;font:800 10px/1 Arial,sans-serif;letter-spacing:.01em;text-shadow:0 1px 5px rgba(0,0,0,.65)}
 .cv4-logo-lockup .cv4-logo{margin-right:0}
 .footer-brand-lockup{padding-right:0}
-.footer-brand-lockup sup{right:-2px;transform:translateX(100%);color:#FFFFFF}
+.footer-brand-lockup sup{right:0;transform:none;color:#FFFFFF}
 .footer-brand-link{min-height:31px}
 .footer-brand-lockup{position:relative;display:inline-flex;align-items:flex-start;padding-right:12px;line-height:0}
 .footer-brand-lockup img{display:block;width:auto;height:29px;max-width:142px;object-fit:contain;object-position:left center}
