@@ -213,9 +213,9 @@ export const BRANDS: Record<string, BrandData> = {
       {
         id: 'nursing-vr-sim',
         name: 'Virtual Reality (VR) Immersive Ward Simulations',
-        description: 'Planned immersive learning experiences for emergency triage and procedure-based scenarios.',
-        status: 'PLANNED',
-        statusNote: 'Planned technological evolution in partnership with simulation labs.'
+        description: 'Immersive learning experiences for emergency triage and procedure-based scenarios, using virtual ward environments and guided clinical simulations.',
+        status: 'AVAILABLE',
+        statusNote: 'Available as an immersive learning offering; specific module access and delivery arrangements are confirmed with the LumeaNursing team.'
       }
     ],
     targetAudiences: [
@@ -246,14 +246,14 @@ export const BRANDS: Record<string, BrandData> = {
       },
       {
         question: 'Are VR simulation modules currently accessible?',
-        answer: 'VR-based immersive learning is an area of planned development. Current app-based content is available, while VR module access and rollout depend on development and institutional partners.'
+        answer: 'VR-based immersive learning is available as part of the LumeaNursing learning offering. Please contact the team to confirm the modules, access arrangements and any partner-facility requirements.'
       }
     ],
     complianceNotes: [
       "LumeaNursing's app-based learning platform does not replace accredited statutory nursing programmes.",
       'We do not grant nursing registration, licensing, or legal authority to practise.',
       'We do not guarantee employment, placements, or hospital appointments.',
-      'VR-based immersive ward simulations are a planned learning enhancement, subject to development and institutional partnerships.'
+      'VR-based immersive ward simulations are available as an educational learning offering; specific modules and delivery arrangements may vary by institutional partner.'
     ],
     ctaText: 'Connect with LumeaNursing'
   },
