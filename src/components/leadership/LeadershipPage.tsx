@@ -80,6 +80,11 @@ function ProfileCard({ profile, index, accent }: { profile: LeadershipProfile; i
 }
 
 export function LeadershipPage({ title, eyebrow, description, profiles, accent }: LeadershipPageProps) {
+  // Keep the Directors page in the approved board sequence regardless of source-array ordering.
+  const directorOrder = ['Vijayaraj Biju S.R.', 'Rajeev Aalinkeel', 'Shibu Itty Mathew', 'Rajesh R', 'Sooraj V P'];
+  const displayProfiles = title === 'Our Directors'
+    ? [...profiles].sort((a, b) => directorOrder.indexOf(a.name) - directorOrder.indexOf(b.name))
+    : profiles;
   const cyan = accent === 'blue';
   const accentColor = cyan ? '#65D4FF' : '#F0A6C5';
   const accentSoft = cyan ? 'rgba(101,212,255,.13)' : 'rgba(240,166,197,.13)';
@@ -125,11 +130,11 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
             <p className="text-[10px] font-bold uppercase tracking-[.24em]" style={{ color: accentColor }}>{eyebrow}</p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{cyan ? 'Leadership that moves us forward' : 'Guidance that strengthens our vision'}</h2>
           </div>
-          <span className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-xs font-semibold text-[#B8CADD]">{String(profiles.length).padStart(2, '0')} {cyan ? 'Directors' : 'Profiles'}</span>
+          <span className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-xs font-semibold text-[#B8CADD]">{String(displayProfiles.length).padStart(2, '0')} {cyan ? 'Directors' : 'Profiles'}</span>
         </div>
 
         <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-          {profiles.map((profile, index) => <ProfileCard key={profile.id} profile={profile} index={index} accent={accent} />)}
+          {displayProfiles.map((profile, index) => <ProfileCard key={profile.id} profile={profile} index={index} accent={accent} />)}
         </div>
       </div>
     </div>
