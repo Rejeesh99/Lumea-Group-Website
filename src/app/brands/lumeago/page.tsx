@@ -1,223 +1,141 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Compass, Globe2, FileText, CheckCircle2, AlertCircle, ArrowRight, ShieldCheck, Users, MapPin } from 'lucide-react';
+import {
+  ArrowRight, Globe2, GraduationCap, Compass, FileCheck2, Wallet,
+  Plane, ShieldCheck, Users, MapPin, BookOpen, ClipboardList, HeartHandshake,
+  CheckCircle2, Sparkles, Languages, Building2
+} from 'lucide-react';
 import { BRANDS } from '@/data/brands';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Accordion } from '@/components/ui/Accordion';
 import { BrandPhoto } from '@/components/ui/BrandPhoto';
 
 export const metadata: Metadata = {
-  title: 'LumeaGo — Global Education Guidance',
-  description: 'Study abroad with clearer information and better preparation. Ethical international university counselling, application support, and student-family guidance.',
+  title: 'LumeaGo — Study Beyond Borders',
+  description: 'Student-first international education guidance, university and course exploration, application support and pre-departure preparation.',
 };
+
+const journeyIcons = [Compass, FileCheck2, GraduationCap, Plane];
+const journeyLabels = [
+  ['01', 'Discover your direction', 'Start with your interests, academic background, preferred subjects and longer-term goals.'],
+  ['02', 'Build a realistic plan', 'Explore suitable destinations, institutions, entry requirements, costs and timelines.'],
+  ['03', 'Prepare your applications', 'Organise application materials and receive structured guidance through the submission process.'],
+  ['04', 'Get ready for the next step', 'Understand offer-related decisions and prepare for the practicalities of studying overseas.'],
+];
+
+const destinationThemes = [
+  { name: 'Germany', detail: 'Explore programmes, language expectations, admission routes and realistic living costs.', icon: Languages },
+  { name: 'United Kingdom', detail: 'Understand course options, entry criteria, tuition considerations and application timelines.', icon: GraduationCap },
+  { name: 'Europe & beyond', detail: 'Compare suitable international study destinations against your academic and personal priorities.', icon: Globe2 },
+];
+
+const principles = [
+  { icon: ShieldCheck, title: 'Honest guidance', text: 'Clear information, realistic expectations and no promises of guaranteed admission or visas.' },
+  { icon: Wallet, title: 'Financial clarity', text: 'Discuss tuition, living costs and funding considerations before making major decisions.' },
+  { icon: Users, title: 'Family-aware support', text: 'Keep students and families informed with a considered, approachable guidance process.' },
+];
 
 export default function LumeaGoPage() {
   const brand = BRANDS.go;
 
   return (
-    <div className="brand-theme brand-theme--go text-silver">
-      {/* Hero Section */}
-      <div className="relative pt-16 pb-20 md:pt-24 md:pb-28 px-4 sm:px-6 max-w-7xl mx-auto overflow-hidden">
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#38BDF8]/10 blur-[130px] pointer-events-none" />
-
-        <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-[#38BDF8]/30 text-[#38BDF8] text-xs font-mono font-semibold">
-            <Compass className="w-3.5 h-3.5" />
-            <span>GLOBAL EDUCATION GUIDANCE</span>
-          </div>
-
-          <div className="py-2">
-            <span className="go-wordmark mx-auto" role="img" aria-label="LumeaGo">
+    <main className="brand-theme brand-theme--go go-page">
+      <section className="go-hero" id="top">
+        <div className="go-hero-orbit go-hero-orbit--one" />
+        <div className="go-hero-orbit go-hero-orbit--two" />
+        <div className="go-hero-inner">
+          <div className="go-hero-copy">
+            <span className="go-eyebrow"><span /> GLOBAL EDUCATION GUIDANCE</span>
+            <div className="go-wordmark go-wordmark--hero" role="img" aria-label="LumeaGo">
               <img src={brand.markUrl} alt="" aria-hidden="true" className="go-wordmark__mark" />
               <span className="go-wordmark__lumea">Lumea</span><span className="go-wordmark__go">Go</span><sup>™</sup>
-            </span>
-          </div>
-
-          <h1 className="go-hero-copy text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight font-display">
-            Study abroad with<br />
-            <span className="go-hero-copy__accent">clearer information</span> and better preparation.
-          </h1>
-
-          <p className="go-hero-description text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            {brand.lede}
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <Link
-              href="/contact?brand=go"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#38BDF8] text-jet hover:bg-[#0EA5E9] transition-all shadow-lg"
-            >
-              <span>Schedule Guidance Session</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <a
-              href="#journey"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white bg-charcoal border border-graphite hover:border-slate-400 transition-colors"
-            >
-              <span>The 4-Step Guidance Journey</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6"><BrandPhoto src="/images/go-campus-hero.jpg" alt="University campus building" label="A world of education opportunities" accent="#38BDF8" className="h-[230px] sm:h-[340px]" /></section>
-
-      {/* Mandatory Ethical & Privacy Disclaimer Notice */}
-      <section className="border-y border-graphite/60 bg-charcoal/50 py-6 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto p-4 rounded-2xl bg-jet/80 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs text-amber-200/90 leading-relaxed">
-          <div className="w-10 h-10 rounded-xl bg-amber-950/60 text-amber-400 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <div className="space-y-1">
-            <strong className="block text-amber-300 font-semibold text-sm">
-              Student-First Ethical Advisory Standards:
-            </strong>
-            <p>
-              LumeaGo strictly never guarantees university admission, visa approvals, scholarships, or post-study employment. Furthermore, initial counselling enquiries never request passport details, national IDs, or sensitive bank records. Specific country institutional tie-ups marked for confirmation remain unconfirmed until formally validated.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section id="services" className="py-20 px-4 sm:px-6 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs uppercase tracking-widest font-mono text-[#38BDF8] font-semibold">
-            Guidance Scope
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
-            Ethical International Education Advisory
-          </h2>
-          <p className="text-sm text-silver">
-            Transparent support designed to eliminate predatory sales tactics and promote genuine student academic fit.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {brand.services.map((s) => (
-            <div
-              key={s.id}
-              className="p-6 rounded-2xl bg-charcoal/70 border border-graphite hover:border-[#38BDF8]/40 transition-colors flex flex-col justify-between space-y-4"
-            >
-              <div className="space-y-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-lg font-bold text-white font-display">{s.name}</h3>
-                  <StatusBadge status={s.status} note={s.statusNote} className="shrink-0" />
-                </div>
-                <p className="text-sm sm:text-base text-silver leading-relaxed">
-                  {s.description}
-                </p>
-              </div>
-
-              {s.statusNote && (
-                <div className="p-2.5 rounded-lg bg-jet/60 border border-graphite/60 text-[11px] text-silver/80 italic">
-                  Note: {s.statusNote}
-                </div>
-              )}
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Student Guidance Journey: Enquire → Counselling → Application → Next Steps */}
-      <section id="journey" className="py-20 bg-charcoal/40 border-y border-graphite/60 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-xs uppercase tracking-widest font-mono text-[#38BDF8] font-semibold">
-              Transparent Roadmap
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
-              The 4-Stage Student Guidance Journey
-            </h2>
-            <p className="text-sm text-silver">
-              A structured, stress-free pathway from first conversation to international arrival.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {brand.engagementProcess?.map((step) => (
-              <div
-                key={step.step}
-                className="p-6 rounded-2xl bg-jet/90 border border-graphite flex flex-col justify-between space-y-3 relative group hover:border-[#38BDF8]/50 transition-colors"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#38BDF8]/15 text-[#38BDF8] font-mono font-bold text-sm flex items-center justify-center">
-                  0{step.step}
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white font-display">{step.title}</h3>
-                  <p className="text-sm text-silver mt-2 leading-relaxed">{step.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Target Audiences: Students, Parents & Families, Partner Institutions */}
-      <section className="py-20 px-4 sm:px-6 max-w-7xl mx-auto space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs uppercase tracking-widest font-mono text-[#38BDF8] font-semibold">
-            Stakeholder Alignment
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-display">
-            Who We Guide & Support
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {brand.targetAudiences.map((aud, idx) => (
-            <div key={idx} className="p-6 rounded-2xl bg-charcoal/60 border border-graphite space-y-4">
-              <h3 className="text-xl font-bold text-white font-display">{aud.title}</h3>
-              <p className="text-sm text-silver leading-relaxed">{aud.description}</p>
-              <ul className="space-y-1.5 text-sm text-slate-300 pt-2 border-t border-graphite/40">
-                {aud.points.map((p, pIdx) => (
-                  <li key={pIdx} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ul>
+            <h1>Study beyond borders.<br /><em>Move forward</em> with clarity.</h1>
+            <p className="go-hero-lede">{brand.lede}</p>
+            <div className="go-hero-actions">
+              <Link href="/contact?brand=go" className="go-button">Plan your next step <ArrowRight size={17} /></Link>
+              <a href="#journey" className="go-link-button">Explore our approach <ArrowRight size={16} /></a>
             </div>
-          ))}
+            <div className="go-hero-trust"><span><ShieldCheck size={15} /> Student-first guidance</span><span><Globe2 size={15} /> Global outlook</span></div>
+          </div>
+          <div className="go-hero-visual">
+            <BrandPhoto src="/images/go-campus-hero.jpg" alt="University campus and learning environment" label="Your next chapter starts with a clear plan" accent="#38BDF8" className="go-hero-photo" />
+            <div className="go-visual-card"><span className="go-visual-card-icon"><Compass size={20} /></span><div><small>YOUR JOURNEY</small><strong>Ambition to opportunity</strong></div><ArrowRight size={18} /></div>
+            <div className="go-visual-coordinate">GLOBAL PATHWAYS / L-GO 01</div>
+          </div>
+        </div>
+        <div className="go-hero-bottom"><span>THOUGHTFUL ADVICE</span><span>REALISTIC PREPARATION</span><span>CONFIDENT DECISIONS</span></div>
+      </section>
+
+      <section className="go-intro" id="about">
+        <div className="go-section-label">01 / A BETTER WAY TO PLAN</div>
+        <div className="go-intro-grid">
+          <h2>Big ambitions deserve <em>clear guidance.</em></h2>
+          <div><p>{brand.overview}</p><p>Every student's journey is different. We help you ask the right questions, compare options carefully and understand the steps involved before committing to a destination or institution.</p></div>
+        </div>
+        <div className="go-principle-grid">
+          {principles.map(({icon:Icon,title,text},i)=><article key={title}><span className="go-card-index">0{i+1}</span><Icon size={24}/><h3>{title}</h3><p>{text}</p></article>)}
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="py-20 bg-charcoal/30 border-t border-graphite/60 px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto space-y-8">
-          <div className="text-center space-y-2">
-            <span className="text-xs uppercase tracking-widest font-mono text-[#38BDF8] font-semibold">
-              Clarity & Transparency
-            </span>
-            <h2 className="text-3xl font-extrabold text-white font-display">
-              Frequently Asked Questions
-            </h2>
-          </div>
-          <Accordion items={brand.faqs} accentColor="#38BDF8" />
+      <section className="go-destinations" id="destinations">
+        <div className="go-section-heading">
+          <span className="go-section-label">02 / EXPLORE YOUR OPTIONS</span>
+          <h2>Find a destination that<br /><em>fits your future.</em></h2>
+          <p>Start with your goals, not a sales pitch. Explore study destinations through the lens of course suitability, entry requirements, budget and personal readiness.</p>
+        </div>
+        <div className="go-destination-grid">
+          {destinationThemes.map(({name,detail,icon:Icon},i)=><article key={name}><div className="go-destination-top"><span>DESTINATION / 0{i+1}</span><Icon size={25}/></div><h3>{name}</h3><p>{detail}</p><Link href="/contact?brand=go">Discuss your options <ArrowRight size={15}/></Link></article>)}
+        </div>
+        <p className="go-destination-note">Destination guidance is tailored to the student's profile. Institution-specific partnerships and admissions arrangements are confirmed individually and are not implied by this overview.</p>
+      </section>
+
+      <section className="go-services" id="services">
+        <div className="go-section-heading go-section-heading--light">
+          <span className="go-section-label">03 / HOW WE CAN HELP</span>
+          <h2>Practical support, <em>step by step.</em></h2>
+          <p>From the first profile conversation to preparing for departure, our guidance is designed to make a complex process easier to understand.</p>
+        </div>
+        <div className="go-service-grid">
+          {brand.services.map((s,i)=><article key={s.id}><div className="go-service-top"><span>0{i+1} / SUPPORT</span><StatusBadge status={s.status} note={s.statusNote}/></div><h3>{s.name}</h3><p>{s.description}</p>{s.statusNote&&<small>{s.statusNote}</small>}</article>)}
         </div>
       </section>
 
-      {/* Contact CTA */}
-      <section className="py-16 text-center border-t border-graphite/60 px-4">
-        <div className="max-w-2xl mx-auto space-y-4">
-          <h3 className="text-2xl sm:text-3xl font-bold text-white font-display">
-            Begin your international education journey
-          </h3>
-          <p className="text-xs sm:text-sm text-silver">
-            Book an honest, profile-first counselling session with our advisors in Kochi.
-          </p>
-          <div className="pt-2">
-            <Link
-              href="/contact?brand=go"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold bg-[#38BDF8] text-jet hover:bg-[#0EA5E9] transition-all shadow-lg"
-            >
-              <span>{brand.ctaText}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+      <section className="go-journey" id="journey">
+        <div className="go-journey-heading"><span className="go-section-label">04 / THE LUMEAGO JOURNEY</span><h2>Four considered steps.<br /><em>One clearer direction.</em></h2><p>A structured process helps students and families understand what comes next and make informed decisions along the way.</p></div>
+        <div className="go-journey-list">
+          {journeyLabels.map(([number,title,description],i)=>{const Icon=journeyIcons[i];return <article key={number}><span className="go-journey-number">{number}</span><span className="go-journey-icon"><Icon size={22}/></span><div><h3>{title}</h3><p>{description}</p></div><ArrowRight className="go-journey-arrow" size={20}/></article>})}
         </div>
       </section>
-    </div>
+
+      <section className="go-audience" id="who-we-support">
+        <div className="go-section-heading"><span className="go-section-label">05 / WHO WE SUPPORT</span><h2>A journey shared by <em>students and families.</em></h2><p>Good decisions happen when the people involved have the information and space they need to move forward with confidence.</p></div>
+        <div className="go-audience-grid">
+          {brand.targetAudiences.map((aud,i)=><article key={aud.title}><span className="go-audience-number">0{i+1}</span><h3>{aud.title}</h3><p>{aud.description}</p><ul>{aud.points.map(point=><li key={point}><CheckCircle2 size={15}/>{point}</li>)}</ul></article>)}
+        </div>
+      </section>
+
+      <section className="go-ethics">
+        <div className="go-ethics-icon"><ShieldCheck size={29}/></div>
+        <div><span className="go-section-label">06 / OUR COMMITMENT</span><h2>Advice you can <em>make decisions with.</em></h2><p>LumeaGo does not guarantee university admission, visa approval, scholarships or employment. Admission and immigration decisions are made by the relevant institutions and authorities. We focus on transparent guidance, realistic preparation and respectful handling of student information.</p></div>
+        <div className="go-ethics-stamp">STUDENT<br/>FIRST</div>
+      </section>
+
+      <section className="go-faq" id="faq">
+        <div className="go-faq-heading"><span className="go-section-label">07 / CLARITY & TRANSPARENCY</span><h2>Questions worth<br /><em>asking first.</em></h2><p>Understand the role of guidance and what to consider before beginning your international education journey.</p></div>
+        <div className="go-faq-content"><Accordion items={brand.faqs} accentColor="#38BDF8"/></div>
+      </section>
+
+      <section className="go-final-cta" id="contact">
+        <div className="go-cta-glow"/>
+        <span className="go-section-label">YOUR NEXT CHAPTER STARTS HERE</span>
+        <Globe2 size={30}/>
+        <h2>Make your next move<br /><em>with confidence.</em></h2>
+        <p>Tell us what you hope to study and where you hope to go. We can help you explore the questions, options and practical steps ahead.</p>
+        <Link href="/contact?brand=go" className="go-button">Talk to LumeaGo <ArrowRight size={17}/></Link>
+        <span className="go-cta-foot">LUMEAGO™ / STUDY BEYOND BORDERS</span>
+      </section>
+    </main>
   );
 }
