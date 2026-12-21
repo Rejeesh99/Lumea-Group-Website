@@ -5580,3 +5580,64 @@ main.cyber-v4 .cv4-cta-foot span {
     width: clamp(215px, 62vw, 285px);
   }
 }
+
+
+/* LumeaCyber — improve readability of micro-labels and supporting text */
+main.cyber-v4 .cv4-kicker,
+main.cyber-v4 .cv4-eyebrow,
+main.cyber-v4 .cv4-tagline {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+main.cyber-v4 .cv4-art-caption span,
+main.cyber-v4 .cv4-art-coordinate,
+main.cyber-v4 .cv4-art-foot,
+main.cyber-v4 .cv4-hero-bottom > div,
+main.cyber-v4 .cv4-cap-top span,
+main.cyber-v4 .cv4-statement span,
+main.cyber-v4 .cv4-risk-grid article > span,
+main.cyber-v4 .cv4-learning-card span,
+main.cyber-v4 .cv4-cta-foot {
+  font-size: 10px !important;
+  line-height: 1.55 !important;
+}
+main.cyber-v4 .cv4-proof span,
+main.cyber-v4 .cv4-text-link,
+main.cyber-v4 .cv4-inline-link,
+main.cyber-v4 .cv4-btn {
+  font-size: 13px !important;
+}
+main.cyber-v4 .cv4-risk-grid p,
+main.cyber-v4 .cv4-cap-grid p,
+main.cyber-v4 .cv4-layer p,
+main.cyber-v4 .cv4-process-grid p {
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+main.cyber-v4 .cv4-layer > span,
+main.cyber-v4 .cv4-learning-card strong,
+main.cyber-v4 .cv4-trust-list > div {
+  font-size: 13px !important;
+}
+main.cyber-v4 .cv4-statement strong,
+main.cyber-v4 .cv4-layer h3 {
+  font-size: 15px !important;
+}
+@media (max-width: 760px) {
+  main.cyber-v4 .cv4-kicker,
+  main.cyber-v4 .cv4-eyebrow,
+  main.cyber-v4 .cv4-tagline {
+    font-size: 11px !important;
+  }
+  main.cyber-v4 .cv4-art-caption span,
+  main.cyber-v4 .cv4-art-coordinate,
+  main.cyber-v4 .cv4-art-foot,
+  main.cyber-v4 .cv4-hero-bottom > div,
+  main.cyber-v4 .cv4-cap-top span,
+  main.cyber-v4 .cv4-statement span,
+  main.cyber-v4 .cv4-risk-grid article > span,
+  main.cyber-v4 .cv4-learning-card span,
+  main.cyber-v4 .cv4-cta-foot {
+    font-size: 10px !important;
+  }
+}
