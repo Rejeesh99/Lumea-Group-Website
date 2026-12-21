@@ -99,11 +99,24 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent, 
       <div className={`pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full blur-[120px] ${accent === 'blue' ? 'bg-cerulean/10' : 'bg-rose/10'}`} />
       {minimalProfiles ? (
         <div className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 md:px-8 md:py-20">
-          <div className="mb-10 flex flex-col gap-3 sm:mb-14">
-            <span className={`text-xs font-bold uppercase tracking-[0.24em] ${accentText}`}>Leadership</span>
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Board of Directors</h1>
-            <div className="h-1 w-16 rounded-full bg-gradient-to-r from-[#53CBFF] to-[#2DD4BF]" />
-          </div>
+          <header className="relative mb-12 overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(ellipse_at_top_right,rgba(45,212,191,.15),transparent_42%),linear-gradient(120deg,#07172B_0%,#0A2544_52%,#07182D_100%)] px-7 py-12 shadow-[0_28px_80px_rgba(0,0,0,.24)] sm:mb-16 sm:px-12 sm:py-16">
+            <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-cyan-100/10" />
+            <div className="pointer-events-none absolute -right-5 -top-9 h-44 w-44 rounded-full border border-teal-100/10" />
+            <div className="relative max-w-3xl">
+              <span className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.28em] ${accentText}`}>
+                <span className="h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_12px_currentColor]" />
+                LUMEA Group · Leadership & Governance
+              </span>
+              <h1 className="mt-5 font-display text-4xl font-extrabold tracking-[-0.045em] text-white sm:text-6xl">The Board of Directors</h1>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-[#C5D8E8] sm:text-base">
+                Meet the leaders bringing together strategic direction, technology, operational experience and a shared commitment to LUMEA Group’s progress.
+              </p>
+              <div className="mt-8 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#91AFC5]">
+                <span className="h-px w-10 bg-gradient-to-r from-[#53CBFF] to-[#2DD4BF]" />
+                Leadership · Experience · Direction
+              </div>
+            </div>
+          </header>
           <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-6 lg:gap-7">
             {profiles.map((profile, index) => (
               <div key={profile.id} className={index === 3 ? 'lg:col-span-2 lg:col-start-2' : index === 4 ? 'lg:col-span-2 lg:col-start-4' : 'lg:col-span-2'}>
