@@ -5317,3 +5317,20 @@ main.cyber-v4 .cv4-art-coordinate {
 .lumea-site-footer .footer-guiding-philosophy > div:nth-child(3) {
   color:#111827 !important;
 }
+
+
+/* Definitive override: the general footer grid rule above sets nested divs
+   to white with !important. Match that selector's specificity for this card. */
+.lumea-site-footer .grid.grid-cols-1 > div > .footer-guiding-philosophy,
+.lumea-site-footer .grid.grid-cols-1 > div > .footer-guiding-philosophy > div,
+.lumea-site-footer .grid.grid-cols-1 > div > .footer-guiding-philosophy > div:first-child,
+.lumea-site-footer .grid.grid-cols-1 > div > .footer-guiding-philosophy > div:nth-child(2),
+.lumea-site-footer .grid.grid-cols-1 > div > .footer-guiding-philosophy > div:nth-child(3) {
+  color:#111827 !important;
+  -webkit-text-fill-color:#111827 !important;
+  opacity:1 !important;
+}
+.lumea-site-footer .grid.grid-cols-1 > div > .footer-guiding-philosophy {
+  background:#FFFFFF !important;
+  border-color:#CBD5E1 !important;
+}
