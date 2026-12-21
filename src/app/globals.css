@@ -5491,3 +5491,74 @@ main.cyber-v4 .cv4-cta-foot span {
 .go-page .go-cta-glow{position:absolute;z-index:-1;width:500px;height:500px;border-radius:50%;background:rgba(12,165,180,.12);filter:blur(90px);top:15%;left:calc(50% - 250px)}
 @media(max-width:900px){.go-page .go-hero-inner{grid-template-columns:1fr;gap:3rem}.go-page .go-hero-copy{max-width:760px}.go-page .go-hero-visual{max-width:760px;width:100%;margin:auto;padding-left:0}.go-page .go-visual-card{left:1rem}.go-page .go-intro-grid,.go-page .go-journey,.go-page .go-faq{grid-template-columns:1fr;gap:2rem}.go-page .go-service-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.go-page .go-hero{padding-top:5.5rem}.go-page .go-hero h1{font-size:clamp(2.55rem,12vw,3.7rem)}.go-page .go-hero-photo{height:320px!important}.go-page .go-hero-bottom{flex-wrap:wrap;justify-content:center;text-align:center;font-size:.53rem}.go-page .go-principle-grid,.go-page .go-destination-grid,.go-page .go-service-grid,.go-page .go-audience-grid{grid-template-columns:1fr}.go-page .go-principle-grid article{min-height:190px}.go-page .go-journey-list article{grid-template-columns:30px 42px 1fr;gap:.65rem}.go-page .go-journey-icon{width:40px;height:40px}.go-page .go-journey-arrow{display:none}.go-page .go-ethics{grid-template-columns:48px 1fr;gap:1rem;margin:2.5rem 1rem}.go-page .go-ethics-icon{width:48px;height:48px}.go-page .go-ethics-stamp{grid-column:2;justify-self:start}.go-page .go-final-cta h2{font-size:2.8rem}}
+
+
+/* LumeaGo contrast and legibility corrections — scoped to the Go page */
+.brand-theme--go.go-page{color:#102D3B!important}
+.brand-theme--go.go-page .go-hero-copy{color:#FFFFFF!important}
+.brand-theme--go.go-page .go-hero h1,
+.brand-theme--go.go-page .go-hero h1 span{color:#FFFFFF!important}
+.brand-theme--go.go-page .go-hero h1 em{color:#70E0D8!important}
+.brand-theme--go.go-page .go-hero-lede{color:#E1F0F4!important}
+.brand-theme--go.go-page .go-link-button{color:#FFFFFF!important}
+.brand-theme--go.go-page .go-hero-trust,
+.brand-theme--go.go-page .go-hero-trust span{color:#D2E7EC!important}
+.brand-theme--go.go-page .go-hero-bottom,
+.brand-theme--go.go-page .go-hero-bottom span{color:#D2E7EC!important}
+.brand-theme--go.go-page .go-hero-bottom{border-color:rgba(210,231,236,.32)!important}
+.brand-theme--go.go-page .go-section-label{color:#087783!important}
+.brand-theme--go.go-page .go-intro h2,
+.brand-theme--go.go-page .go-section-heading h2,
+.brand-theme--go.go-page .go-journey h2,
+.brand-theme--go.go-page .go-ethics h2,
+.brand-theme--go.go-page .go-faq h2{color:#09283A!important}
+.brand-theme--go.go-page .go-intro h2 em,
+.brand-theme--go.go-page .go-section-heading h2 em,
+.brand-theme--go.go-page .go-journey h2 em,
+.brand-theme--go.go-page .go-ethics h2 em,
+.brand-theme--go.go-page .go-faq h2 em{color:#087F83!important}
+.brand-theme--go.go-page .go-intro-grid>div p,
+.brand-theme--go.go-page .go-section-heading>p,
+.brand-theme--go.go-page .go-journey-heading>p,
+.brand-theme--go.go-page .go-faq-heading>p{color:#405D69!important}
+.brand-theme--go.go-page .go-principle-grid h3,
+.brand-theme--go.go-page .go-destination-grid h3,
+.brand-theme--go.go-page .go-audience-grid h3{color:#09283A!important}
+.brand-theme--go.go-page .go-principle-grid p,
+.brand-theme--go.go-page .go-destination-grid p,
+.brand-theme--go.go-page .go-audience-grid p{color:#405D69!important}
+.brand-theme--go.go-page .go-card-index,
+.brand-theme--go.go-page .go-destination-note{color:#526B76!important}
+.brand-theme--go.go-page .go-destination-grid a{color:#066C76!important}
+.brand-theme--go.go-page .go-service-grid h3{color:#FFFFFF!important}
+.brand-theme--go.go-page .go-service-grid p{color:#E0EDF1!important}
+.brand-theme--go.go-page .go-service-grid small{color:#C7E5E7!important}
+.brand-theme--go.go-page .go-service-top>span{color:#9AE9E1!important}
+.brand-theme--go.go-page .go-section-heading--light .go-section-label{color:#9AE9E1!important}
+.brand-theme--go.go-page .go-section-heading--light h2{color:#FFFFFF!important}
+.brand-theme--go.go-page .go-section-heading--light h2 em{color:#75E2D9!important}
+.brand-theme--go.go-page .go-section-heading--light>p{color:#E0EDF1!important}
+.brand-theme--go.go-page .go-journey-number{color:#087783!important}
+.brand-theme--go.go-page .go-journey-list h3{color:#09283A!important}
+.brand-theme--go.go-page .go-journey-list p{color:#405D69!important}
+.brand-theme--go.go-page .go-audience-grid li{color:#344F5A!important}
+.brand-theme--go.go-page .go-ethics>div:nth-child(2)>p{color:#405D69!important}
+.brand-theme--go.go-page .go-ethics-stamp{color:#066C76!important;border-color:#75BDB9!important}
+.brand-theme--go.go-page .go-faq{color:#102D3B!important}
+.brand-theme--go.go-page .go-faq-content,
+.brand-theme--go.go-page .go-faq-content *{color:inherit}
+.brand-theme--go.go-page .go-final-cta .go-section-label{color:#A8F0E8!important}
+.brand-theme--go.go-page .go-final-cta h2{color:#FFFFFF!important}
+.brand-theme--go.go-page .go-final-cta h2 em{color:#75E2D9!important}
+.brand-theme--go.go-page .go-final-cta>p{color:#E0EDF1!important}
+.brand-theme--go.go-page .go-cta-foot{color:#C4E0E5!important}
+.brand-theme--go.go-page .go-visual-card{color:#09283A!important}
+.brand-theme--go.go-page .go-visual-card small{color:#066C76!important}
+.brand-theme--go.go-page .go-visual-card strong{color:#09283A!important}
+.brand-theme--go.go-page .go-wordmark--hero .go-wordmark__lumea{color:#FFFFFF!important}
+.brand-theme--go.go-page .go-wordmark--hero .go-wordmark__go{color:#75E2D9!important}
+.brand-theme--go.go-page .go-wordmark--hero sup{color:#FFFFFF!important}
+.brand-theme--go.go-page .go-button,
+.brand-theme--go.go-page .go-button:visited{color:#062335!important}
+.brand-theme--go.go-page .go-service-grid .status-badge,
+.brand-theme--go.go-page .go-service-grid [class*="status"]{color:#E8F7F7}
