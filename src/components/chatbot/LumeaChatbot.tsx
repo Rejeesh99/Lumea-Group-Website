@@ -180,6 +180,14 @@ const copy = {
 };
 
 
+const starterPrompts: Record<AssistantId, string[]> = {
+  lumi: ['What is LUMEA Group?', 'Explore the four LUMEA brands', 'How can I contact LUMEA?'],
+  cyber: ['What cybersecurity services do you offer?', 'How do you approach security assessments?', 'Who can use LumeaCyber?'],
+  nurse: ['What does LumeaNursing offer?', 'Tell me about the VR learning', 'Who are the programmes for?'],
+  skill: ['What courses does LumeaSkill offer?', 'Do you offer German classes?', 'How can I improve my language skills?'],
+  go: ['How does the study abroad process work?', 'Which destinations can I explore?', 'How can you help with applications?'],
+};
+
 const LumiRobot3D = dynamic(() => import('./LumiRobot3D'), { ssr: false });
 
 function LumiRobot({ compact = false, mood = 'idle' }: { compact?: boolean; mood?: RobotMood }) {
@@ -414,14 +422,27 @@ export function LumeaChatbot() {
                     </div>
                     <p className="text-lg font-bold text-white">{currentAssistant.label}</p>
                     <p className="max-w-[290px] text-sm leading-6 text-slate-300">{currentAssistant.description}. You are now chatting with {currentAssistant.name}.</p>
-                    <p className="text-xs text-slate-400">Ask a question to get started.</p>
+                    <p className="text-xs font-medium text-slate-400">Not sure where to start? Try a question:</p>
+                    <div className="mt-1 flex w-full max-w-[320px] flex-wrap justify-center gap-2">
+                      {starterPrompts[assistantId].map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          disabled={isSending}
+                          onClick={() => sendMessage(undefined, prompt)}
+                          className="rounded-full border border-[#45DCCB]/25 bg-[#45DCCB]/[.07] px-3 py-2 text-left text-[11px] font-medium leading-4 text-[#B9F5EC] transition hover:border-[#45DCCB]/60 hover:bg-[#45DCCB]/[.13] disabled:opacity-50"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )
               ) : (
                 <div className="space-y-4">
                   {messages.map((message) => (
                     <div key={message.id} className={'flex ' + (message.role === 'user' ? 'justify-end' : 'justify-start')}>
-                      <div className={'max-w-[88%] rounded-2xl px-3.5 py-3 text-sm leading-6 ' + (message.role === 'user' ? 'rounded-br-md bg-[#087EAD] text-white' : 'rounded-bl-md border border-white/10 bg-[#151F2C] text-slate-300')}>
+                      <div className={'max-w-[88%] rounded-2xl px-3.5 py-3 text-sm leading-6 shadow-sm ' + (message.role === 'user' ? 'rounded-br-md bg-gradient-to-br from-[#087EAD] to-[#075985] text-white' : 'rounded-bl-md border border-white/10 bg-[#151F2C] text-slate-200')}>
                         <p className="whitespace-pre-wrap">{message.text}</p>
                         {message.navigation?.length ? <div className="mt-3 flex flex-wrap gap-2">{message.navigation.map((item) => <a key={item.url + item.label} href={item.url} target={item.url.startsWith('/') ? undefined : '_blank'} rel={item.url.startsWith('/') ? undefined : 'noreferrer'} className="inline-flex items-center gap-1 rounded-lg border border-[#45DCCB]/25 bg-[#45DCCB]/[.07] px-2.5 py-1.5 text-[11px] font-semibold text-[#65E5D4]">{item.label}<ArrowRight className="h-3 w-3" /></a>)}</div> : null}
                       </div>
