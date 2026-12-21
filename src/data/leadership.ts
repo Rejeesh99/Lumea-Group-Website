@@ -10,14 +10,14 @@ export interface LeadershipProfile {
 export const DIRECTORS: LeadershipProfile[] = [
   {
     id: 'director-1',
-    photo: '/images/directors/Gemini_Generated_Image_137e64ace27453df.png',
+    photo: '/images/directors/Gemini_Generated_Image_2854ed3d16d1ab76(1).png',
     name: 'Vijayaraj Biju S.R.',
     designation: 'Chairman & Managing Director',
     biography: 'Vijayaraj Biju S.R. is the Chairman and Managing Director of SRB Elevates Private Limited and a respected entrepreneur with more than 35 years of leadership in South India’s construction and real estate sector. In 1989 he founded SRA Group in Bangalore, which has grown into a trusted name in construction and property development across residential, commercial and institutional projects. Under his leadership the group has expanded across Karnataka, Tamil Nadu and Kerala, with ventures including SRA Homes, SRA Constructions, SRA Developers and SRA Precast Solutions. His approach rests on transparency, quality and disciplined execution, from land acquisition and planning through to timely project delivery. At SRB Elevates, he provides strategic leadership and capital direction for a technology-enabled career ecosystem that trains healthcare and nursing professionals and places them internationally. He also serves as a Director of POLAR Group, supporting its growth in garment care and industrial laundry. He holds a Diploma in Civil Engineering from Dayananda Sagar Institute of Technology, Bangalore, and received an honorary doctorate in 2013 from the Open International University for the Construction Industry, Colombo. His honours include the Bharat Vibhushan Puraskar (2024), the Indian Icons Award (2023), the Best Builder Award (2015) and the Star of Asia Award (2014).',
   },
   {
     id: 'director-5',
-    photo: '/images/directors/Gemini_Generated_Image_2854ed3d16d1ab76(1).png',
+    photo: '/images/directors/Gemini_Generated_Image_137e64ace27453df.png',
     name: 'Rajeev Aalinkeel',
     designation: 'Chief Financial Officer & Chief Strategic Officer',
     biography: 'Rajeev Aalinkeel is the Chief Financial Officer and Chief Strategic Officer of SRB Elevates Private Limited, with nearly four decades of experience in family business, manufacturing, multinational operations and entrepreneurship. Born in Mangad, Kannur, he began his career in 1985 managing his family’s textile business and petrol pump. In 1995 he founded his own garments manufacturing and interlining fabric business in Kerala. From 2000 to 2020 he headed Procurement and Operations for a Dubai-based multinational dealing in garments, FMCG and packaging, negotiating supply agreements with partners across Asia, the Middle East and Europe. On returning to Kerala, he founded POLAR Drycleaning and Laundry in Ernakulam in 2023, where he serves as Managing Director. At SRB Elevates, he leads the company’s strategic growth planning and acts as its main liaison with Central and State Government bodies on schemes, incentives and policy programmes. He also draws on his international procurement experience to support the company’s global employer partnerships and placement network. His wide commercial network across Kerala and the UAE, and his hands-on experience of building businesses at every scale, make him a valued member of the leadership team.',
