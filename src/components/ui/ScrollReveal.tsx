@@ -3,41 +3,48 @@
 import { useEffect } from 'react';
 
 /**
- * Adds a gentle, one-time reveal to content as it enters the viewport.
- * This component intentionally renders no wrapper, so it can sit in the
- * root layout without changing the page structure.
+ * Site-wide FadeUp: reveal page sections and their main content blocks as
+ * they enter the viewport. No wrapper is rendered, preserving page layout.
  */
 export function ScrollReveal() {
   useEffect(() => {
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        'main section, main article, main .lumea-depth-card'
+        [
+          'main section',
+          'main article',
+          'main section > header',
+          'main section > div',
+          'main section [class*="grid"] > *',
+          'main article > div',
+          'main [data-fade-up]',
+        ].join(', ')
       )
     );
 
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !('IntersectionObserver' in window)
-    ) {
-      targets.forEach((element) => element.classList.add('scroll-reveal-visible'));
+    const uniqueTargets = [...new Set(targets)];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      uniqueTargets.forEach((element) => element.classList.add('fade-up-visible'));
       return;
     }
 
-    targets.forEach((element) => element.classList.add('scroll-reveal'));
+    uniqueTargets.forEach((element) => element.classList.add('fade-up'));
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('scroll-reveal-visible');
+            (entry.target as HTMLElement).classList.add('fade-up-visible');
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -48px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
     );
 
-    targets.forEach((element) => observer.observe(element));
+    uniqueTargets.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
 
