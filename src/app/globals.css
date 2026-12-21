@@ -5334,3 +5334,53 @@ main.cyber-v4 .cv4-art-coordinate {
   background:#FFFFFF !important;
   border-color:#CBD5E1 !important;
 }
+
+
+/* LumeaCyber visibility fix: keep the hero and closing brand labels readable
+   even when shared/global typography rules are loaded after the page styles. */
+main.cyber-v4 .cv4-eyebrow,
+main.cyber-v4 .cv4-eyebrow *,
+main.cyber-v4 .cv4-tagline,
+main.cyber-v4 .cv4-cta-foot,
+main.cyber-v4 .cv4-cta-foot span {
+  color:#F5F8FA !important;
+  -webkit-text-fill-color:#F5F8FA !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  text-shadow:0 1px 10px rgba(0,0,0,.65),0 0 14px rgba(255,107,0,.16) !important;
+}
+main.cyber-v4 .cv4-eyebrow {
+  font-size:11px !important;
+  font-weight:700 !important;
+}
+main.cyber-v4 .cv4-tagline {
+  color:#FF9A52 !important;
+  -webkit-text-fill-color:#FF9A52 !important;
+  font-size:11px !important;
+  font-weight:800 !important;
+  letter-spacing:.13em !important;
+}
+main.cyber-v4 .cv4-cta-foot {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  padding-top:18px !important;
+  border-top:1px solid rgba(255,255,255,.28) !important;
+}
+main.cyber-v4 .cv4-cta-foot span {
+  display:inline-block !important;
+  color:#F5F8FA !important;
+  -webkit-text-fill-color:#F5F8FA !important;
+  font-size:10px !important;
+  font-weight:700 !important;
+  letter-spacing:.09em !important;
+  line-height:1.6 !important;
+}
+@media(max-width:760px) {
+  main.cyber-v4 .cv4-cta-foot {
+    align-items:flex-start !important;
+    flex-direction:column !important;
+    gap:10px !important;
+  }
+}
