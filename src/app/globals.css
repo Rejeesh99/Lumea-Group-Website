@@ -5181,3 +5181,36 @@ main.cyber-v4 .cv4-art-coordinate {
  .redesign-brand-logo-lockup .redesign-brand-logo{height:44px;max-width:185px}
  .footer-brand-lockup img{height:26px}
 }
+
+
+/* Header logo contrast: render the complete LUMEA wordmark clearly on the dark navigation bar. */
+.lumea-site-header .lumea-header-logo img {
+  filter:brightness(0) invert(1) drop-shadow(0 1px 5px rgba(0,0,0,.28)) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.lumea-site-header .lumea-header-logo sup {
+  color:#FFFFFF !important;
+  text-shadow:0 1px 4px rgba(0,0,0,.65) !important;
+}
+.lumea-site-footer .lumea-footer-logo img {
+  filter:brightness(0) invert(1) !important;
+  opacity:1 !important;
+}
+.redesign-brand-logo-lockup-skill .redesign-brand-logo,
+.redesign-brand-logo-lockup-go .redesign-brand-logo {
+  height:54px !important;
+  max-width:min(100%,245px) !important;
+  width:auto !important;
+  object-fit:contain !important;
+  object-position:left center !important;
+}
+.redesign-brand-logo-lockup-skill,
+.redesign-brand-logo-lockup-go {
+  min-height:58px;
+  align-items:center;
+}
+@media(max-width:640px){
+  .redesign-brand-logo-lockup-skill .redesign-brand-logo,
+  .redesign-brand-logo-lockup-go .redesign-brand-logo {height:46px!important;max-width:210px!important}
+}
