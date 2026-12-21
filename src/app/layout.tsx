@@ -4,6 +4,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CookieBanner } from '@/components/ui/CookieBanner';
 import { BackToTop } from '@/components/ui/BackToTop';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { LumeaChatbot } from '@/components/chatbot/LumeaChatbot';
 
 export const metadata: Metadata = {
@@ -132,6 +133,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-jet text-silver antialiased flex flex-col selection:bg-cerulean selection:text-jet">
         <Navbar />
         <main className="flex-1">{children}</main>
+        <ScrollReveal />
         <Footer />
         <CookieBanner />
         <BackToTop />
