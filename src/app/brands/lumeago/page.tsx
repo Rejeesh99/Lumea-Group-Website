@@ -49,7 +49,7 @@ export default function LumeaGoPage() {
             <span className="go-eyebrow"><span /> GLOBAL EDUCATION GUIDANCE</span>
             <div className="go-wordmark go-wordmark--hero" role="img" aria-label="LumeaGo">
               <img src={brand.markUrl} alt="" aria-hidden="true" className="go-wordmark__mark" />
-              <span className="go-wordmark__lumea">Lumea</span><span className="go-wordmark__go">Go</span><sup>™</sup>
+              <img src="/logos/lumea-go-wordmark.svg" alt="LumeaGo — Study Beyond Borders" className="go-wordmark__type" />
             </div>
             <h1>Study beyond borders.<br /><em>Move forward</em> with clarity.</h1>
             <p className="go-hero-lede">{brand.lede}</p>
