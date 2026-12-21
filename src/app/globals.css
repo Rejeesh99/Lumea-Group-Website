@@ -5293,3 +5293,27 @@ main.cyber-v4 .cv4-art-coordinate {
     top:4px !important;
   }
 }
+
+
+/* Guiding Philosophy card: force dark text above broad footer contrast rules. */
+.lumea-site-footer .footer-guiding-philosophy,
+.lumea-site-footer .footer-guiding-philosophy * {
+  color:#111827 !important;
+  -webkit-text-fill-color:#111827 !important;
+  opacity:1 !important;
+}
+.lumea-site-footer .footer-guiding-philosophy {
+  background:#FFFFFF !important;
+  border:1px solid #CBD5E1 !important;
+}
+.lumea-site-footer .footer-guiding-philosophy > div:first-child {
+  color:#111827 !important;
+  font-weight:800 !important;
+}
+.lumea-site-footer .footer-guiding-philosophy > div:nth-child(2) {
+  color:#111827 !important;
+  font-weight:600 !important;
+}
+.lumea-site-footer .footer-guiding-philosophy > div:nth-child(3) {
+  color:#111827 !important;
+}
