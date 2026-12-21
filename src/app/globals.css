@@ -5267,3 +5267,29 @@ main.cyber-v4 .cv4-art-coordinate {
     max-height:40px !important;
   }
 }
+
+
+/* Final homepage logo optical balancing: Skill and Go artwork includes more
+   internal canvas whitespace, so enlarge only their rendered artwork while
+   keeping the same logo slot and baseline as Cyber and Nursing. */
+.redesign-brand-logo-lockup-skill .redesign-brand-logo,
+.redesign-brand-logo-lockup-go .redesign-brand-logo {
+  transform:scale(1.48) !important;
+  transform-origin:left center !important;
+}
+.redesign-brand-logo-lockup-skill>sup,
+.redesign-brand-logo-lockup-go>sup {
+  right:19px !important;
+  top:5px !important;
+}
+@media(max-width:640px) {
+  .redesign-brand-logo-lockup-skill .redesign-brand-logo,
+  .redesign-brand-logo-lockup-go .redesign-brand-logo {
+    transform:scale(1.38) !important;
+  }
+  .redesign-brand-logo-lockup-skill>sup,
+  .redesign-brand-logo-lockup-go>sup {
+    right:17px !important;
+    top:4px !important;
+  }
+}
