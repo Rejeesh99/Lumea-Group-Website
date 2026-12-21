@@ -85,13 +85,8 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
   const orderedProfiles = title === 'Our Directors'
     ? [...profiles].sort((a, b) => directorOrder.indexOf(a.name) - directorOrder.indexOf(b.name))
     : profiles;
-  // Keep names and biographies in the approved order, but swap only the portrait assets: 1↔3 and 4↔5.
-  const displayProfiles = title === 'Our Directors' && orderedProfiles.length >= 5
-    ? orderedProfiles.map((profile, index) => {
-        const photoSourceIndex = [2, 1, 0, 4, 3][index];
-        return { ...profile, photo: orderedProfiles[photoSourceIndex]?.photo ?? profile.photo };
-      })
-    : orderedProfiles;
+  // The newly uploaded portraits are assigned directly to each director in leadership.ts.
+  const displayProfiles = orderedProfiles;
   const cyan = accent === 'blue';
   const accentColor = cyan ? '#65D4FF' : '#F0A6C5';
   const accentSoft = cyan ? 'rgba(101,212,255,.13)' : 'rgba(240,166,197,.13)';
