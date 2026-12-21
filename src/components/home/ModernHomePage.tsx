@@ -14,7 +14,7 @@ const brandVisuals = {
   skill: { image: '/images/home-skill-study.jpg', eyebrow: 'LANGUAGES · PROFESSIONAL SKILLS', description: 'Building practical communication and career skills for a connected world.' },
   go: { image: '/images/home-global-horizons.jpg', eyebrow: 'GLOBAL EDUCATION', description: 'Helping students and families make informed decisions about international study.' },
 };
-const brandLogoAssets: Record<string, string> = { cyber: '/logos/lumea-cyber-crop.png', nursing: '/logos/lumea-nursing-crop.png', skill: '/logos/lumea-skill-crop.png', go: '/logos/lumea-go-crop.png' };
+const brandLogoAssets: Record<string, string> = { cyber: '/logos/lumea-cyber-crop.png', nursing: '/logos/lumea-nursing-crop.png', skill: '/logos/lumea-skill.png', go: '/logos/lumea-go.png' };
 const capabilityIcons = [ShieldCheck, Cpu, HeartPulse];
 const brandIcons = { cyber: ShieldCheck, nursing: HeartPulse, skill: Languages, go: Globe2 };
 
