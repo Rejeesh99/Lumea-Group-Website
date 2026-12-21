@@ -152,7 +152,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ answer: refusals[language], navigation: contactLink, source: 'safety' });
     }
 
-    const greeting = /^(hi|hello|hey|good morning|good afternoon|good evening|hai)[!. ]*$/i.test(question);
+    const greeting = /^(?:hi|hello|hey|hai|good morning|good afternoon|good evening)(?:[\s,]+(?:lumi|lumea))?[!. ,]*$/i.test(question.trim());
     if (greeting) {
       const greetings: Record<Language,string> = {
         en: 'Hello! I am LUMI, the LUMEA Group assistant. How can I help you today?',
