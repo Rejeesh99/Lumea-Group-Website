@@ -138,7 +138,7 @@ export default function LumeaNursingPage() {
             <article><span>02</span><div><h3>Learn through scenario-based practice</h3><p>Work through guided situations such as patient observation, prioritisation and emergency-response concepts.</p></div></article>
             <article><span>03</span><div><h3>Reflect and build clinical confidence</h3><p>Review choices and learning points in a safe educational setting, alongside faculty guidance.</p></div></article>
           </div>
-          <p className="nursing-vr-note">VR learning is an educational supplement and does not replace supervised clinical placements or hands-on skills training. Availability of VR modules may depend on development and institutional partners.</p>
+          <p className="nursing-vr-note">VR learning is an educational supplement and does not replace supervised clinical placements or hands-on skills training. Contact the LumeaNursing team to confirm available modules and access arrangements.</p>
         </div>
       </section>
 
