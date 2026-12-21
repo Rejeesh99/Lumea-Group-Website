@@ -377,7 +377,7 @@ export const BRANDS: Record<string, BrandData> = {
     kicker: 'Global Horizons',
     tagline: 'Transparent advice. Real preparation. Global futures.',
     officialTagline: 'Study Beyond Borders',
-    logoUrl: '/logos/lumea-go-crop.png',
+    logoUrl: '/logos/lumea-go-wordmark.svg',
     logoWhiteUrl: '/logos/lumea-go-wordmark.svg',
     markUrl: '/logos/lumea-go-mark.png',
     headline: 'Study abroad with clearer information and better preparation.',
