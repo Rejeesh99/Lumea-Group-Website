@@ -5384,3 +5384,26 @@ main.cyber-v4 .cv4-cta-foot span {
     gap:10px !important;
   }
 }
+
+
+/* LumeaNursing — immersive VR study section */
+.brand-theme--nursing.nursing-page .nursing-vr-study {
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(2rem,6vw,5.5rem);
+  padding:6rem clamp(1.5rem,7vw,7rem);
+  background:linear-gradient(135deg,#BDEFE3 0%,#DDF8F1 52%,#C5F2E8 100%)!important;
+}
+.brand-theme--nursing.nursing-page .nursing-vr-visual{position:relative;min-height:480px;overflow:hidden;border-radius:8px;box-shadow:0 24px 55px rgba(7,59,61,.16)}
+.brand-theme--nursing.nursing-page .nursing-vr-visual>img{display:block;width:100%;height:480px;object-fit:cover;filter:saturate(.9)}
+.brand-theme--nursing.nursing-page .nursing-vr-overlay{position:absolute;left:1.25rem;bottom:1.25rem;display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;background:rgba(5,57,61,.94);color:#E8FFF8;border:1px solid rgba(143,235,220,.35)}
+.brand-theme--nursing.nursing-page .nursing-vr-overlay span{font-size:.65rem;font-weight:850;letter-spacing:.13em;line-height:1.5}
+.brand-theme--nursing.nursing-page .nursing-vr-copy{max-width:620px}
+.brand-theme--nursing.nursing-page .nursing-vr-copy h2{margin:.85rem 0 1rem;color:#073B3D!important;font-size:clamp(2rem,3.8vw,3.35rem);line-height:1.08;letter-spacing:-.05em}
+.brand-theme--nursing.nursing-page .nursing-vr-copy h2 em{font-style:normal;color:#078F83!important}
+.brand-theme--nursing.nursing-page .nursing-vr-copy>p{color:#315D5B!important;line-height:1.8}
+.brand-theme--nursing.nursing-page .nursing-vr-points{display:grid;gap:1.1rem;margin:1.8rem 0}
+.brand-theme--nursing.nursing-page .nursing-vr-points article{display:grid;grid-template-columns:38px 1fr;gap:.9rem;padding-bottom:1rem;border-bottom:1px solid rgba(7,59,61,.16)}
+.brand-theme--nursing.nursing-page .nursing-vr-points article>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#087F75;color:#fff;font-size:.7rem;font-weight:850}
+.brand-theme--nursing.nursing-page .nursing-vr-points h3{margin:0 0 .3rem;color:#073B3D!important;font-size:1rem}
+.brand-theme--nursing.nursing-page .nursing-vr-points p{margin:0;color:#315D5B!important;font-size:.85rem;line-height:1.7}
+.brand-theme--nursing.nursing-page .nursing-vr-copy .nursing-vr-note{padding:1rem 1.1rem;background:rgba(7,59,61,.07);border-left:3px solid #078F83;font-size:.78rem;line-height:1.7}
+@media(max-width:760px){.brand-theme--nursing.nursing-page .nursing-vr-study{grid-template-columns:1fr;padding:3.5rem 1.2rem;gap:2rem}.brand-theme--nursing.nursing-page .nursing-vr-visual,.brand-theme--nursing.nursing-page .nursing-vr-visual>img{min-height:320px;height:320px}}
