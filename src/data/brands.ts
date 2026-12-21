@@ -211,13 +211,6 @@ export const BRANDS: Record<string, BrandData> = {
         statusNote: 'Subject to regional partner facility availability.'
       },
       {
-        id: 'nursing-ai-assisted',
-        name: 'AI-Assisted Diagnostic & Triage Learning Modules',
-        description: 'Planned adaptive learning tools offering scenario feedback and clinical pathway exploration through the app.',
-        status: 'PLANNED',
-        statusNote: 'Currently in curriculum validation and planned for phased release.'
-      },
-      {
         id: 'nursing-vr-sim',
         name: 'Virtual Reality (VR) Immersive Ward Simulations',
         description: 'Planned immersive learning experiences for emergency triage and procedure-based scenarios.',
@@ -253,14 +246,14 @@ export const BRANDS: Record<string, BrandData> = {
       },
       {
         question: 'Are VR simulation modules currently accessible?',
-        answer: 'VR simulation modules and AI-assisted learning features are planned enhancements. Current app-based content and feature availability should be confirmed with the LumeaNursing team.'
+        answer: 'VR-based immersive learning is an area of planned development. Current app-based content is available, while VR module access and rollout depend on development and institutional partners.'
       }
     ],
     complianceNotes: [
       "LumeaNursing's app-based learning platform does not replace accredited statutory nursing programmes.",
       'We do not grant nursing registration, licensing, or legal authority to practise.',
       'We do not guarantee employment, placements, or hospital appointments.',
-      'AI-assisted tutors and VR ward simulations are planned future enhancements.'
+      'VR-based immersive ward simulations are a planned learning enhancement, subject to development and institutional partnerships.'
     ],
     ctaText: 'Connect with LumeaNursing'
   },
