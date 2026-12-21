@@ -443,7 +443,7 @@ export function LumeaChatbot() {
                   onBlur={() => { if (!input.trim()) setRobotMood('idle'); }}
                   placeholder={t.placeholder}
                   aria-label={t.placeholder}
-                  className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none placeholder:text-slate-500"
+                  className="lumi-message-input min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none placeholder:text-slate-400" style={{ color: "#FFFFFF", WebkitTextFillColor: "#FFFFFF", caretColor: "#45DCCB", backgroundColor: "transparent" }}
                 />
                 <button type="submit" aria-label="Send message" disabled={!input.trim() || isSending} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#48E2CF] to-[#26B6D7] text-[#061018] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40">
                   <Send className="h-4 w-4" />
