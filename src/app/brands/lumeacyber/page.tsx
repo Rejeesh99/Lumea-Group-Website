@@ -46,7 +46,7 @@ export default function LumeaCyberPage() {
         <div className="cv4-shell cv4-hero-grid">
           <div className="cv4-hero-copy">
             <div className="cv4-eyebrow"><span /> CYBERSECURITY · AI · DATA SCIENCE</div>
-            <span className="cv4-logo-lockup"><img className="cv4-logo" src={brand.logoWhiteUrl} alt="LumeaCyber" /><sup aria-label="Trademark">™</sup></span>
+            <span className="cv4-logo-lockup"><img className="cv4-logo" src={brand.logoWhiteUrl} alt="LumeaCyber™" /><sup aria-hidden="true">™</sup></span>
             <p className="cv4-tagline">PROTECT YOUR DIGITAL WORLD</p>
             <h1>See the whole picture.<br/><em>Secure what matters.</em></h1>
             <p className="cv4-lede">Digital security is not a single product or a one-time check. It is the ability to understand your environment, make confident decisions and keep moving forward with resilience.</p>
