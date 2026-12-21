@@ -5691,3 +5691,25 @@ html.lenis [data-lenis-prevent] {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Keep the LUMEA hero caption clear of the overlapping global-campus tile. */
+.redesign-hero-visual .redesign-visual-caption {
+  left: 178px;
+  right: 18px;
+  bottom: 22px;
+  max-width: 310px;
+  z-index: 4;
+  text-shadow: 0 2px 12px rgba(0,0,0,.7);
+}
+.redesign-hero-visual .redesign-visual-caption strong {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .redesign-hero-visual .redesign-visual-caption {
+    left: 132px;
+    right: 12px;
+    bottom: 18px;
+    max-width: 230px;
+  }
+}
