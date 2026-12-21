@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   Activity, ArrowRight, BookOpen, Brain, CheckCircle2, ClipboardCheck,
-  GraduationCap, HeartHandshake, HeartPulse, Laptop, Lightbulb, ShieldCheck,
+  GraduationCap, HeartHandshake, HeartPulse, Laptop, Lightbulb, ShieldCheck, Glasses,
   Stethoscope, Users, Video, Building2,
 } from 'lucide-react';
 import { BRANDS } from '@/data/brands';
@@ -121,6 +121,24 @@ export default function LumeaNursingPage() {
               <StatusBadge status={service.status} note={service.statusNote} className="nursing-status" />
             </article>;
           })}
+        </div>
+      </section>
+
+      <section className="nursing-vr-study" id="vr-learning">
+        <div className="nursing-vr-visual">
+          <img src="/images/nursing-clinical-lab.jpg" alt="Clinical simulation learning environment for nursing students" />
+          <div className="nursing-vr-overlay"><Glasses size={30} /><span>IMMERSIVE<br />CLINICAL LEARNING</span></div>
+        </div>
+        <div className="nursing-vr-copy">
+          <span className="nursing-kicker">03 / IMMERSIVE NURSING STUDY</span>
+          <h2>Step inside the learning experience with <em>VR study.</em></h2>
+          <p>Virtual reality can bring nursing concepts into an immersive, interactive environment. Learners can explore simulated ward settings, observe clinical situations and practise structured decision-making in a guided learning context.</p>
+          <div className="nursing-vr-points">
+            <article><span>01</span><div><h3>Explore virtual ward environments</h3><p>Become familiar with simulated patient-care settings, equipment layouts and clinical workflows.</p></div></article>
+            <article><span>02</span><div><h3>Learn through scenario-based practice</h3><p>Work through guided situations such as patient observation, prioritisation and emergency-response concepts.</p></div></article>
+            <article><span>03</span><div><h3>Reflect and build clinical confidence</h3><p>Review choices and learning points in a safe educational setting, alongside faculty guidance.</p></div></article>
+          </div>
+          <p className="nursing-vr-note">VR learning is an educational supplement and does not replace supervised clinical placements or hands-on skills training. Availability of VR modules may depend on development and institutional partners.</p>
         </div>
       </section>
 
