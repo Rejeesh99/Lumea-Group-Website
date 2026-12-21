@@ -5562,3 +5562,17 @@ main.cyber-v4 .cv4-cta-foot span {
 .brand-theme--go.go-page .go-button:visited{color:#062335!important}
 .brand-theme--go.go-page .go-service-grid .status-badge,
 .brand-theme--go.go-page .go-service-grid [class*="status"]{color:#E8F7F7}
+
+
+.brand-theme--go .go-wordmark__type {
+  display:block;
+  width:clamp(260px, 39vw, 520px);
+  height:auto;
+  max-width:100%;
+  object-fit:contain;
+}
+@media (max-width: 640px) {
+  .brand-theme--go .go-wordmark__type {
+    width:clamp(245px, 78vw, 390px);
+  }
+}
