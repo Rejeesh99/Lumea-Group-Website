@@ -27,10 +27,10 @@ export function Footer() {
               An internationally ambitious, cybersecurity-led technology group bringing together cybersecurity, AI, software engineering, and human-centred learning to protect what matters and prepare for what comes next.
             </p>
 
-            <div className="p-3.5 rounded-xl bg-charcoal/70 border border-graphite text-xs text-slate-300 space-y-1">
-              <div className="text-[10px] uppercase font-bold tracking-wider text-cerulean">Guiding Philosophy</div>
-              <div className="font-medium text-white italic">&ldquo;Securing the digital world. Enabling human progress.&rdquo;</div>
-              <div className="text-[11px] text-silver">&ldquo;Technology creates opportunities and protects them.&rdquo;</div>
+            <div className="p-3.5 rounded-xl bg-white border border-slate-200 text-xs text-black space-y-1">
+              <div className="text-[10px] uppercase font-bold tracking-wider text-black">Guiding Philosophy</div>
+              <div className="font-medium text-black italic">&ldquo;Securing the digital world. Enabling human progress.&rdquo;</div>
+              <div className="text-[11px] text-black">&ldquo;Technology creates opportunities and protects them.&rdquo;</div>
             </div>
 
             <div className="pt-2 text-xs text-silver space-y-1">
