@@ -141,7 +141,7 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
   const boardLabel = cyan ? 'Board of Directors' : 'Advisory Council';
 
   return (
-    <div className="lumea-leadership-page relative isolate min-h-screen overflow-hidden bg-[#06162B] text-white">
+    <div className="lumea-leadership-page relative isolate min-h-screen overflow-x-clip bg-[#06162B] text-white">
       <style>{`
         @keyframes leadership-enter { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes leadership-glow { 0%,100% { opacity:.45; transform:scale(1); } 50% { opacity:.8; transform:scale(1.08); } }
@@ -165,10 +165,7 @@ export function LeadershipPage({ title, eyebrow, description, profiles, accent }
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#91AFC5]"><span className="h-px w-10" style={{ background: accentColor }} />Experience <span className="text-white/25">/</span> Perspective <span className="text-white/25">/</span> Progress</div>
           </div>
         </header>
-        {<DirectorShowcase profiles={orderedProfiles} accentColor={accentColor} boardType={isDirectors ? 'Directors' : 'Advisors'} />}{false && <>
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[.24em]" style={{ color: accentColor }}>{eyebrow}</p><h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Guidance that strengthens our vision</h2></div><span className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-xs font-semibold text-[#B8CADD]">{String(orderedProfiles.length).padStart(2, '0')} Profiles</span></div>
-          <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">{orderedProfiles.map((profile, index) => <ProfileCard key={profile.id} profile={profile} index={index} accent={accent} />)}</div>
-        </>}
+        <DirectorShowcase profiles={orderedProfiles} accentColor={accentColor} boardType={isDirectors ? 'Directors' : 'Advisors'} />
       </div>
     </div>
   );
