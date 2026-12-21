@@ -81,7 +81,7 @@ function ProfileCard({ profile, index, accent }: { profile: LeadershipProfile; i
 
 export function LeadershipPage({ title, eyebrow, description, profiles, accent }: LeadershipPageProps) {
   // Keep the Directors page in the approved board sequence regardless of source-array ordering.
-  const directorOrder = ['Vijayaraj Biju S.R.', 'Rajeev Aalinkeel', 'Shibu Itty Mathew', 'Rajesh R', 'Sooraj V P'];
+  const directorOrder = ['Shibu Itty Mathew', 'Rajeev Aalinkeel', 'Vijayaraj Biju S.R.', 'Sooraj V P', 'Rajesh R'];
   const displayProfiles = title === 'Our Directors'
     ? [...profiles].sort((a, b) => directorOrder.indexOf(a.name) - directorOrder.indexOf(b.name))
     : profiles;
