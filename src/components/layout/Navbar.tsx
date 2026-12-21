@@ -288,6 +288,15 @@ export function Navbar() {
             </Link>
 
             <Link
+              href="/directors"
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                pathname.startsWith('/directors') || pathname.startsWith('/advisors') ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
+              }`}
+            >
+              Leadership
+            </Link>
+
+            <Link
               href="/insights"
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 pathname === '/insights' ? 'text-cerulean bg-charcoal/80' : 'text-slate-300 hover:text-white hover:bg-charcoal/40'
@@ -391,6 +400,12 @@ export function Navbar() {
                 className="block p-3 rounded-xl text-base font-semibold text-white hover:bg-charcoal"
               >
                 About LUMEA Group
+              </Link>
+              <Link
+                href="/directors"
+                className="block p-3 rounded-xl text-base font-semibold text-white hover:bg-charcoal"
+              >
+                Directors
               </Link>
               <Link
                 href="/insights"
