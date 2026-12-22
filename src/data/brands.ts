@@ -262,65 +262,33 @@ export const BRANDS: Record<string, BrandData> = {
     id: 'skill',
     slug: 'lumeaskill',
     name: 'LumeaSkill',
-    fullName: 'LumeaSkill — Skills, Languages & Careers',
-    category: 'Skills, Languages & Careers',
+    fullName: 'LumeaSkill — German Language Learning A1 to C2',
+    category: 'German Language Learning',
     kicker: 'Empowerment & Capability',
-    tagline: 'Skills that open doors. Languages that connect futures.',
+    tagline: 'German for every stage of your journey.',
     officialTagline: "Language isn't a limit",
     logoUrl: '/logos/lumea-skill-crop.png',
     logoWhiteUrl: '/logos/lumea-skill-white.png',
     markUrl: '/logos/lumea-skill-mark.png',
-    headline: 'Skills and languages that open the next door.',
-    lede: 'Comprehensive linguistic mastery, structured examination preparation, and practical digital skills engineered to bridge the talent divide between ambition and global career opportunities.',
+    headline: 'German language learning, from first words to confident communication.',
+    lede: 'A German-first learning ecosystem with structured CEFR-aligned courses from A1 to C2, live and recorded classes, AI-supported speaking practice, grammar support and exam preparation.',
     accentColor: '#2563EB',
     glowColor: 'rgba(37, 99, 235, 0.25)',
     isFlagship: false,
     coreFocus: [
-      'Linguistic Mastery & Global Communication',
-      'Targeted International Examination Preparation',
-      'Pragmatic Digital & Technical Skill Upgrading',
-      'Professional Career Alignment & Employability Mentorship'
+      'German Language Learning from A1 to C2',
+      'Live and Recorded German Classes',
+      'AI-Supported Speaking & Pronunciation Practice',
+      'Grammar Lab, Exam Preparation & Progress Tracking'
     ],
-    overview: 'LumeaSkill operates at the vital intersection of human capability and global workforce mobility. By providing rigorous linguistic training, structured exam coaching, and contemporary tech skill development, we enable professionals and learners to unlock their full global potential.',
+    overview: 'LumeaSkill focuses on German language learning from beginner to advanced levels. Its learning ecosystem brings together structured CEFR pathways, live and recorded lessons, AI-supported speaking practice, grammar support and progress tracking. International destination and career pathways are presented separately through LumeaGo.',
     services: [
-      {
-        id: 'skill-languages',
-        name: 'Professional Language Instruction',
-        description: 'Immersive communicative language courses designed for corporate, academic, and relocation environments.',
-        status: 'AVAILABLE'
-      },
-      {
-        id: 'skill-german',
-        name: 'German Language (A1 – B2) Dedicated Curriculum',
-        description: 'Structured CEFR-aligned German language mastery programmes tailored for European education and career pathways.',
-        status: 'OWNER_TO_CONFIRM',
-        statusNote: 'Requires administrator confirmation on current batch schedules.'
-      },
-      {
-        id: 'skill-exam-prep',
-        name: 'IELTS, OET & International Exam Preparation',
-        description: 'Diagnostic assessments, mock band scoring, and strategic test preparation modules for international standardized exams.',
-        status: 'OWNER_TO_CONFIRM',
-        statusNote: 'Course schedules and batch capacities subject to institutional confirmation.'
-      },
-      {
-        id: 'skill-practical-tech',
-        name: 'Practical Technical & Digital Skill Development',
-        description: 'Hands-on short courses in data fundamentals, secure software practices, and digital productivity tools.',
-        status: 'AVAILABLE'
-      },
-      {
-        id: 'skill-career-guidance',
-        name: 'Career Trajectory Advisory & Resume Strategy',
-        description: 'One-on-one professional profile optimization, international interview readiness, and portfolio mentorship.',
-        status: 'AVAILABLE'
-      },
-      {
-        id: 'skill-institutional',
-        name: 'Institutional Campus Upskilling Programmes',
-        description: 'Tailored training modules delivered in partnership with colleges to elevate student placement readiness.',
-        status: 'AVAILABLE'
-      }
+      { id: 'skill-german', name: 'German Language Courses (A1–C2)', description: 'Structured German language learning aligned with the CEFR, from beginner foundations through advanced communication.', status: 'AVAILABLE' },
+      { id: 'skill-live', name: 'Live & Recorded German Classes', description: 'Trainer-led live learning supported by recorded lessons for revision and flexible practice.', status: 'AVAILABLE' },
+      { id: 'skill-speaking', name: 'AI Speaking Lab', description: 'AI-supported speaking practice to help learners work on fluency, pronunciation and confidence.', status: 'AVAILABLE' },
+      { id: 'skill-grammar', name: 'Grammar Lab & Mock Tests', description: 'Focused grammar topics, guided practice, error correction, quizzes and mock tests.', status: 'AVAILABLE' },
+      { id: 'skill-exams', name: 'German Exam Preparation', description: 'Preparation pathways for German-language examinations including Goethe and TestDaF.', status: 'OWNER_TO_CONFIRM', statusNote: 'Specific exam batches and schedules should be confirmed with the team.' },
+      { id: 'skill-progress', name: 'Learning Roadmap & Progress Tracking', description: 'Structured milestones to help learners follow their progress from beginner foundations to confident communication.', status: 'AVAILABLE' }
     ],
     targetAudiences: [
       {
@@ -379,10 +347,10 @@ export const BRANDS: Record<string, BrandData> = {
     glowColor: 'rgba(56, 189, 248, 0.28)',
     isFlagship: false,
     coreFocus: [
-      'Ethical University & Course Selection Counselling',
-      'End-to-End Application Guidance & Documentation',
-      'Realistic Financial Planning & Pre-Departure Preparation',
-      'Holistic Support for Students & Anxious Families'
+      'Ausbildung, Pflege & German Career Pathways',
+      'IELTS & OET Preparation Guidance',
+      'Global Education & Destination Pathways',
+      'Profile Planning, Documentation & Counselling'
     ],
     overview: 'LumeaGo cuts through the misinformation and aggressive sales tactics common in the overseas education industry. We provide honest, student-centric guidance rooted in realistic academic matching, transparent financial breakdowns, and thorough cultural and lifestyle preparation.',
     services: [
