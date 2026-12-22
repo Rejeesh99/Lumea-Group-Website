@@ -135,7 +135,7 @@ export function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cerulean rounded-lg p-1">
             <div className="lumea-header-brand-plate">
-              <img src="/logos/lumea-group-header.webp" alt="LUMEA Group — Elevate Your Future" className="lumea-header-brand-image" />
+              <img src="/logos/lumea-group-header.jpg" alt="LUMEA Group — Elevate Your Future" className="lumea-header-brand-image" />
             </div>
           </Link>
 
