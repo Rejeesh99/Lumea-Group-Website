@@ -82,7 +82,7 @@ export function BrandOrbit() {
             <button
               onClick={() => setSelectedKey('cyber')}
               aria-pressed={selectedKey === 'cyber'}
-              className={`absolute top-2 left-1/2 -translate-x-1/2 z-20 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 min-w-[145px] flex items-center gap-2.5 ${
+              className={`absolute top-[56px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 min-w-[145px] flex items-center gap-2.5 ${
                 selectedKey === 'cyber'
                   ? 'bg-charcoal border-[#00AEEF] shadow-[0_0_20px_rgba(0,174,239,0.35)] scale-105 ring-1 ring-[#00AEEF]'
                   : 'bg-charcoal/90 border-graphite hover:border-graphite/80 hover:scale-102 text-silver'
@@ -101,7 +101,7 @@ export function BrandOrbit() {
             <button
               onClick={() => setSelectedKey('nursing')}
               aria-pressed={selectedKey === 'nursing'}
-              className={`absolute top-1/2 right-[-44px] -translate-y-1/2 z-20 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 min-w-[185px] flex items-center gap-2.5 ${
+              className={`absolute top-1/2 right-[-71px] -translate-y-1/2 z-20 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 min-w-[185px] flex items-center gap-2.5 ${
                 selectedKey === 'nursing'
                   ? 'bg-charcoal border-[#2DD4BF] shadow-[0_0_20px_rgba(45,212,191,0.35)] scale-105 ring-1 ring-[#2DD4BF]'
                   : 'bg-charcoal/90 border-graphite hover:border-graphite/80 hover:scale-102 text-silver'
@@ -120,7 +120,7 @@ export function BrandOrbit() {
             <button
               onClick={() => setSelectedKey('go')}
               aria-pressed={selectedKey === 'go'}
-              className={`absolute bottom-2 left-1/2 -translate-x-1/2 z-20 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 min-w-[145px] flex items-center gap-2.5 ${
+              className={`absolute bottom-[56px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 min-w-[145px] flex items-center gap-2.5 ${
                 selectedKey === 'go'
                   ? 'bg-charcoal border-[#F59E0B] shadow-[0_0_20px_rgba(245,158,11,0.35)] scale-105 ring-1 ring-[#F59E0B]'
                   : 'bg-charcoal/90 border-graphite hover:border-graphite/80 hover:scale-102 text-silver'
@@ -139,7 +139,7 @@ export function BrandOrbit() {
             <button
               onClick={() => setSelectedKey('skill')}
               aria-pressed={selectedKey === 'skill'}
-              className={`absolute top-1/2 left-[-44px] -translate-y-1/2 z-20 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 min-w-[145px] flex items-center gap-2.5 ${
+              className={`absolute top-1/2 left-[-31px] -translate-y-1/2 z-20 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 min-w-[145px] flex items-center gap-2.5 ${
                 selectedKey === 'skill'
                   ? 'bg-charcoal border-[#FF2E88] shadow-[0_0_20px_rgba(255,46,136,0.35)] scale-105 ring-1 ring-[#FF2E88]'
                   : 'bg-charcoal/90 border-graphite hover:border-graphite/80 hover:scale-102 text-silver'
