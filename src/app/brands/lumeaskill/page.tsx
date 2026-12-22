@@ -62,7 +62,7 @@ export default function LumeaSkillPage() {
  .ls-page .ls-hero p,.ls-page .ls-head p,.ls-page .ls-card p,.ls-page .ls-feature p,.ls-page .ls-step p,.ls-page .ls-hero-note{color:#405873!important}
  .ls-page .ls-eyebrow,.ls-page .ls-card-link,.ls-page .ls-text-link{color:#0759c9!important}
  .ls-page .ls-proof-row span{color:#123d83!important}
- .ls-page .ls-card ul{color:#344e6d!important}
+ .ls-page .ls-card ul,.ls-page .ls-card ul li{color:#263f60!important;opacity:1!important;visibility:visible!important;text-shadow:none!important;-webkit-text-fill-color:#263f60!important;font-weight:550!important} .ls-page .ls-card ul li::marker{color:#0759c9!important}
  .ls-page .ls-code{background:#dcecff!important;color:#064db3!important}
  .ls-page .ls-feature-icon{background:#dcecff!important;color:#064db3!important}
  .ls-page .ls-step b{color:#0759c9!important}
