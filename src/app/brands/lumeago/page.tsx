@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Globe2, BriefcaseBusiness, HeartPulse, CheckCircle2, Compass, Users, Target, Route, ShieldCheck, ClipboardCheck, MessageCircle, FileText } from 'lucide-react';
+import { ArrowRight, Globe2, BriefcaseBusiness, HeartPulse, CheckCircle2, Compass, Users, Target, Route, ShieldCheck, ClipboardCheck, MessageCircle, FileText, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
  title: 'LumeaGo — Study Beyond Borders | Global Education & Career Pathways',
