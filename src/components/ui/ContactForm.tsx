@@ -39,9 +39,6 @@ export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    if (preselectedBrand) {
-      setFormData(prev => ({ ...prev, brand: preselectedBrand }));
-    }
     setFormData(prev => ({
       ...prev,
       brand: preselectedBrand,
