@@ -134,11 +134,8 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cerulean rounded-lg p-1">
-            <div className="relative h-10 w-auto flex items-center">
-              <span className="lumea-logo-lockup lumea-header-logo">
-                <img src="/logos/lumea-group-white.png" alt="LUMEA Group" className="h-9 w-auto object-contain" />
-                <sup aria-label="Trademark">™</sup>
-              </span>
+            <div className="lumea-header-brand-plate">
+              <img src="/logos/lumea-group-header.webp" alt="LUMEA Group — Elevate Your Future" className="lumea-header-brand-image" />
             </div>
           </Link>
 
