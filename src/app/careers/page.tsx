@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, BriefcaseBusiness, GraduationCap, Lightbulb, Users } from 'lucide-react';
-import { CONTACT_INFO } from '@/data/brands';
 
 export const metadata: Metadata = {
   title: 'Careers — Grow with LUMEA Group',
@@ -41,9 +40,9 @@ export default function CareersPage() {
             Be part of a connected group working across technology, cybersecurity, healthcare learning and global education. Explore the possibility of growing with LUMEA.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <a href={`mailto:${CONTACT_INFO.email}?subject=Career%20Enquiry%20%E2%80%94%20LUMEA%20Group`} className="inline-flex items-center gap-2 rounded-full bg-cerulean px-7 py-3.5 text-sm font-semibold text-jet shadow-glow-blue transition hover:bg-cerulean-400">
+            <Link href="/contact?brand=group&enquiry=career" className="inline-flex items-center gap-2 rounded-full bg-cerulean px-7 py-3.5 text-sm font-semibold text-jet shadow-glow-blue transition hover:bg-cerulean-400">
               Send a Career Enquiry <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
             <Link href="/about" className="inline-flex items-center gap-2 rounded-full border border-graphite px-7 py-3.5 text-sm font-semibold text-white transition hover:border-cerulean/50 hover:bg-charcoal">
               Discover LUMEA
             </Link>
@@ -68,9 +67,9 @@ export default function CareersPage() {
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">
             Tell us about your experience, interests and the kind of opportunity you are looking for. You can contact our team directly for information about current or upcoming openings, internships and collaboration opportunities.
           </p>
-          <a href={`mailto:${CONTACT_INFO.email}?subject=Career%20Application%20%E2%80%94%20LUMEA%20Group`} className="mt-7 inline-flex items-center gap-2 rounded-full border border-cerulean/50 px-6 py-3 text-sm font-semibold text-cerulean transition hover:bg-cerulean hover:text-jet">
+          <Link href="/contact?brand=group&enquiry=career" className="mt-7 inline-flex items-center gap-2 rounded-full border border-cerulean/50 px-6 py-3 text-sm font-semibold text-cerulean transition hover:bg-cerulean hover:text-jet">
             Contact the LUMEA team <ArrowRight className="h-4 w-4" />
-          </a>
+          </Link>
           <p className="mt-5 text-xs text-silver/70">Please include your CV or portfolio and mention the LUMEA brand or area you are interested in.</p>
         </section>
       </div>
