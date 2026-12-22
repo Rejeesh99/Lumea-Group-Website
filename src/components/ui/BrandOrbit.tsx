@@ -263,8 +263,7 @@ export function BrandOrbit() {
                       style={{ backgroundColor: g.color }}
                     />
                     <span className="text-[10px] font-mono uppercase tracking-wide">
-                      <span className="text-white">LUMEA</span>
-                      <span style={{ color: g.color }}>{BRANDS[g.target].name.replace(/^Lumea/i, '')}</span>
+                      <span style={{ color: g.color }}>{({ cyber: 'LumeaCyber', nursing: 'LumeaNursing', go: 'LumeaGo', skill: 'LumeaSkill' } as const)[g.target]}</span>
                     </span>
                   </div>
                   <strong className="block text-white text-sm font-semibold mb-1 group-hover:text-cerulean transition-colors">
