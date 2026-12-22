@@ -20,6 +20,7 @@ interface FormData {
 export function ContactForm() {
   const searchParams = useSearchParams();
   const preselectedBrand = searchParams?.get('brand') || 'group';
+  const preselectedEnquiry = searchParams?.get('enquiry') || 'general';
 
   const [formData, setFormData] = useState<FormData>({
     name: '',
@@ -27,8 +28,8 @@ export function ContactForm() {
     phone: '',
     organisation: '',
     brand: preselectedBrand,
-    enquiryType: 'general',
-    message: '',
+    enquiryType: preselectedEnquiry,
+    message: preselectedEnquiry === 'career' ? 'I am interested in career, internship or collaboration opportunities with LUMEA Group. Please let me know about suitable current or upcoming openings.' : '',
     consent: false,
     honeypot: ''
   });
@@ -41,7 +42,15 @@ export function ContactForm() {
     if (preselectedBrand) {
       setFormData(prev => ({ ...prev, brand: preselectedBrand }));
     }
-  }, [preselectedBrand]);
+    setFormData(prev => ({
+      ...prev,
+      brand: preselectedBrand,
+      enquiryType: preselectedEnquiry,
+      message: preselectedEnquiry === 'career' && !prev.message
+        ? 'I am interested in career, internship or collaboration opportunities with LUMEA Group. Please let me know about suitable current or upcoming openings.'
+        : prev.message,
+    }));
+  }, [preselectedBrand, preselectedEnquiry]);
 
   const validate = (): boolean => {
     const newErrors: Partial<Record<keyof FormData, string>> = {};
@@ -275,6 +284,7 @@ export function ContactForm() {
             <option value="language-exam">Language or Exam Preparation (German/IELTS/OET)</option>
             <option value="study-abroad">Study Abroad Guidance</option>
             <option value="partnership">Institutional Collaboration / Lab Setup</option>
+            <option value="career">Career / Internship Opportunity</option>
             <option value="general">General Group Inquiries</option>
           </select>
         </div>
