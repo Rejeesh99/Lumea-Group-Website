@@ -55,6 +55,29 @@ export default function LumeaSkillPage() {
  .ls-cta{padding:75px 0;background:linear-gradient(115deg,#102e65,#155bc2);color:white;text-align:center}.ls-cta h2{font-size:clamp(34px,4.5vw,54px);line-height:1.08;max-width:760px;margin:16px auto}.ls-cta p{max-width:650px;margin:0 auto;color:#dceaff;line-height:1.75;font-size:14px}.ls-cta .ls-btn{background:white;color:var(--blue);margin-top:24px}
  @media(max-width:900px){.ls-hero-grid{grid-template-columns:1fr;gap:34px}.ls-hero-visual{min-height:340px}.ls-levels,.ls-ecosystem{grid-template-columns:repeat(2,1fr)}.ls-feature-grid{grid-template-columns:repeat(2,1fr)}.ls-roadmap{grid-template-columns:repeat(3,1fr)}}
  @media(max-width:560px){.ls-wrap{width:calc(100% - 32px)}.ls-hero{padding:52px 0}.ls-hero h1{font-size:43px}.ls-hero p{font-size:14px}.ls-hero-visual{min-height:260px}.ls-hero-note{left:8px;bottom:8px}.ls-proof-row{grid-template-columns:1fr 1fr;gap:14px;padding:17px 0}.ls-proof-row span{justify-content:flex-start;border:0;font-size:11px}.ls-section{padding:62px 0}.ls-levels,.ls-ecosystem,.ls-feature-grid{grid-template-columns:1fr 1fr;gap:10px}.ls-card img{height:110px}.ls-card-body{padding:13px}.ls-card p{min-height:0}.ls-card ul{font-size:11px}.ls-roadmap{grid-template-columns:1fr}.ls-step{padding:16px}.ls-actions .ls-btn{width:100%;justify-content:center}}
+
+ /* LumeaSkill contrast pass: keep every text layer distinct from its surface. */
+ .ls-page{color:#142b4d!important;background:#fff}
+ .ls-page .ls-hero h1,.ls-page .ls-head h2,.ls-page .ls-card h3,.ls-page .ls-feature h3,.ls-page .ls-step h3{color:#102b57!important}
+ .ls-page .ls-hero p,.ls-page .ls-head p,.ls-page .ls-card p,.ls-page .ls-feature p,.ls-page .ls-step p,.ls-page .ls-hero-note{color:#405873!important}
+ .ls-page .ls-eyebrow,.ls-page .ls-card-link,.ls-page .ls-text-link{color:#0759c9!important}
+ .ls-page .ls-proof-row span{color:#123d83!important}
+ .ls-page .ls-card ul{color:#344e6d!important}
+ .ls-page .ls-code{background:#dcecff!important;color:#064db3!important}
+ .ls-page .ls-feature-icon{background:#dcecff!important;color:#064db3!important}
+ .ls-page .ls-step b{color:#0759c9!important}
+ .ls-page .ls-eco{color:#fff!important;background:#102b57}
+ .ls-page .ls-eco h3{color:#fff!important;text-shadow:0 2px 8px #06152acc}
+ .ls-page .ls-eco p,.ls-page .ls-eco small{color:#f2f7ff!important;text-shadow:0 1px 5px #06152acc}
+ .ls-page .ls-cta{color:#fff!important}
+ .ls-page .ls-cta h2{color:#fff!important}
+ .ls-page .ls-cta p{color:#edf5ff!important}
+ .ls-page .ls-cta .ls-eyebrow{color:#d6eaff!important}
+ .ls-page .ls-btn{color:#fff!important;background:#0759c9!important}
+ .ls-page .ls-btn.alt{color:#064fb3!important;background:#fff!important;border-color:#75a9ec!important}
+ .ls-page .ls-cta .ls-btn{color:#064fb3!important;background:#fff!important}
+ .ls-page a:focus-visible{outline:3px solid #ffb020!important;outline-offset:3px}
+
  @media(prefers-reduced-motion:reduce){.ls-page *{transition:none!important;scroll-behavior:auto!important}}
  `}</style>
  <section className="ls-hero"><div className="ls-wrap ls-hero-grid"><div><img className="ls-logo" src="/logos/lumea-skill-crop.png" alt="LumeaSkill" /><span className="ls-eyebrow">German language learning ecosystem</span><h1>German for every stage of <em>your journey.</em></h1><p>Build confidence from your first German words to advanced communication. Learn through structured A1–C2 pathways, expert-led classes, recorded lessons, AI-supported speaking practice and focused exam preparation.</p><div className="ls-actions"><Link className="ls-btn" href="/contact?brand=skill&course=german">Start your German journey <ArrowRight size={16}/></Link><a className="ls-btn alt" href="#levels">Explore German levels <ArrowRight size={16}/></a></div></div><div className="ls-hero-visual"><img src="/images/skill-language-hero.jpg" alt="German language learning and study materials"/><div className="ls-hero-note"><strong>A1 → C2</strong>One structured learning journey</div></div></div></section>
