@@ -101,7 +101,7 @@ export function BrandOrbit() {
             <button
               onClick={() => setSelectedKey('nursing')}
               aria-pressed={selectedKey === 'nursing'}
-              className={`absolute top-1/2 right-0 -translate-y-1/2 translate-x-2 sm:translate-x-0 z-20 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 min-w-[165px] flex items-center gap-2.5 ${
+              className={`absolute top-1/2 right-2 -translate-y-1/2 translate-x-0 z-20 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 min-w-[185px] flex items-center gap-2.5 ${
                 selectedKey === 'nursing'
                   ? 'bg-charcoal border-[#2DD4BF] shadow-[0_0_20px_rgba(45,212,191,0.35)] scale-105 ring-1 ring-[#2DD4BF]'
                   : 'bg-charcoal/90 border-graphite hover:border-graphite/80 hover:scale-102 text-silver'
@@ -110,9 +110,9 @@ export function BrandOrbit() {
               <div className="w-8 h-8 rounded-lg bg-jet/90 border border-graphite/60 p-1 flex items-center justify-center shrink-0">
                 <img src="/logos/lumea-nursing-mark.png" alt="LumeaNursing" className="w-full h-full object-contain" />
               </div>
-              <div>
+              <div className="shrink-0 whitespace-nowrap">
                 <span className="block text-xs font-bold text-white">LumeaNursing</span>
-                <span className="block whitespace-nowrap text-[10px] text-silver/80">Health Education</span>
+                <span className="block text-[10px] leading-tight text-silver/80">Health Education</span>
               </div>
             </button>
 
