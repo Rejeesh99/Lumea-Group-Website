@@ -292,37 +292,23 @@ export const BRANDS: Record<string, BrandData> = {
     ],
     targetAudiences: [
       {
-        title: 'Aspiring Global Professionals',
-        description: 'Graduates and working individuals preparing for multinational careers or European opportunities.',
-        points: ['Language fluency', 'International workplace etiquette', 'Technical portfolio building', 'Interview simulations']
+        title: 'German Language Learners',
+        description: 'Beginners, students and working professionals who want to build German skills from A1 through advanced levels.',
+        points: ['CEFR-aligned learning', 'Everyday and professional communication', 'Speaking and pronunciation practice', 'Exam preparation pathways']
       },
       {
-        title: 'Healthcare Professionals (OET)',
-        description: 'Nurses and medical staff preparing for healthcare-specific language benchmarks.',
-        points: ['OET speaking & writing clinics', 'Clinical communication', 'Mock examinations', 'Personalized feedback']
-      },
-      {
-        title: 'Colleges & Educational Academies',
-        description: 'Institutions desiring turnkey value-add skill and communication modules for their student bodies.',
-        points: ['Campus bootcamps', 'Diagnostic benchmarking', 'Custom faculty workshops', 'Placement readiness']
+        title: 'Schools & Learning Institutions',
+        description: 'Institutions exploring structured German learning and flexible language-learning formats.',
+        points: ['German learning programmes', 'Live and recorded lesson formats', 'Progress tracking', 'Hybrid learning options']
       }
     ],
     faqs: [
-      {
-        question: 'Do you guarantee test scores or specific exam bands?',
-        answer: 'No. Language exam results depend fundamentally on the individual student’s dedication, baseline fluency, and practice. We provide structured training, diagnostic feedback, and proven strategies, but do not make false guarantees.'
-      },
-      {
-        question: 'Are German language batches and OET coaching currently open for registration?',
-        answer: 'Specific batch schedules and intake openings for German language (A1–B2) and IELTS/OET coaching are updated seasonally and subject to administrator confirmation. Please reach out to verify current batch availability.'
-      },
-      {
-        question: 'Are classes delivered online or offline in Kochi?',
-        answer: 'We provide hybrid options with structured virtual cohorts as well as physical sessions in Kochi, Kerala, depending on the course format.'
-      }
+      { question: 'Which German levels can I study?', answer: 'The learning pathway is organised around A1, A2, B1, B2, C1 and C2, with a supplementary Grammar Lab.' },
+      { question: 'How are classes delivered?', answer: 'The learning ecosystem includes live classes, recorded lessons, AI-supported speaking practice and flexible learning formats. Specific batch schedules should be confirmed with the team.' },
+      { question: 'Do you guarantee Goethe or TestDaF results?', answer: 'No. Exam outcomes depend on individual preparation and performance. LumeaSkill provides learning support and preparation, but does not guarantee examination results.' }
     ],
     complianceNotes: [
-      'German language curriculum and IELTS/OET coaching schedules are subject to administrator confirmation.',
+      'German course schedules and specific exam-preparation batches are subject to confirmation.',
       'LumeaSkill does not claim unverified exam body partnerships or guarantee examination scores.',
       'Course availability is subject to schedule confirmation.'
     ],
