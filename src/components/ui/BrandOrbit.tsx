@@ -262,7 +262,7 @@ export function BrandOrbit() {
                       className="w-2.5 h-2.5 rounded-full transition-transform group-hover:scale-125"
                       style={{ backgroundColor: g.color }}
                     />
-                    <span className="text-[10px] font-mono uppercase tracking-wide">
+                    <span className="text-[10px] font-mono tracking-wide">
                       <span style={{ color: g.color }}>{({ cyber: 'LumeaCyber', nursing: 'LumeaNursing', go: 'LumeaGo', skill: 'LumeaSkill' } as const)[g.target]}</span>
                     </span>
                   </div>
