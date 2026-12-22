@@ -34,13 +34,10 @@ const roadmap = [
 ];
 const ecosystem = [
   ['Deutsch Academy','Structured German learning from A1 to C2','/images/skill-language-hero.jpg'],
-  ['Career Pathways','German language learning aligned with personal goals','/images/home-skill-study.jpg'],
-  ['PflegeDeutsch','German language resources for nursing communication','/images/nursing-clinical-lab.jpg'],
   ['TechDeutsch','German vocabulary and communication for technology contexts','/images/cyber-ai-architecture.jpg'],
   ['KinderDeutsch','German learning designed for younger learners','/images/home-skill-study.jpg'],
   ['Hybrid Classroom','Flexible learning across online and in-person formats','/images/skill-language-hero.jpg'],
   ['SpeakLab','Focused speaking and pronunciation practice','/images/home-global-horizons.jpg'],
-  ['Global Languages','International language pathways and destination preparation','/images/home-global-horizons.jpg','go'],
 ];
 
 export default function LumeaSkillPage() {
