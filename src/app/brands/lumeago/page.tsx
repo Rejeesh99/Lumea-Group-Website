@@ -1,141 +1,68 @@
-import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight, Globe2, GraduationCap, Compass, FileCheck2, Wallet,
-  Plane, ShieldCheck, Users, MapPin, BookOpen, ClipboardList, HeartHandshake,
-  CheckCircle2, Sparkles, Languages, Building2
-} from 'lucide-react';
+import { ArrowRight, Globe2, GraduationCap, BriefcaseBusiness, HeartPulse, Languages, Plane, ClipboardCheck, FileText, MessageCircle, MapPin, ShieldCheck, Sparkles, CheckCircle2, Compass, BookOpen, Users, Target, Route } from 'lucide-react';
 import { BRANDS } from '@/data/brands';
-import { StatusBadge } from '@/components/ui/StatusBadge';
-import { Accordion } from '@/components/ui/Accordion';
-import { BrandPhoto } from '@/components/ui/BrandPhoto';
 
 export const metadata: Metadata = {
-  title: 'LumeaGo — Study Beyond Borders',
-  description: 'Student-first international education guidance, university and course exploration, application support and pre-departure preparation.',
+ title: 'LumeaGo — Study Beyond Borders | Global Education & Career Pathways',
+ description: 'Explore Ausbildung, Pflege, German Opportunity Card, IELTS, OET and international education and career pathways with LumeaGo.',
 };
-
-const journeyIcons = [Compass, FileCheck2, GraduationCap, Plane];
-const journeyLabels = [
-  ['01', 'Discover your direction', 'Start with your interests, academic background, preferred subjects and longer-term goals.'],
-  ['02', 'Build a realistic plan', 'Explore suitable destinations, institutions, entry requirements, costs and timelines.'],
-  ['03', 'Prepare your applications', 'Organise application materials and receive structured guidance through the submission process.'],
-  ['04', 'Get ready for the next step', 'Understand offer-related decisions and prepare for the practicalities of studying overseas.'],
+const img=(id:string,w=900)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
+const tracks=[
+ {title:'Ausbildung Pathway',tag:'GERMANY · VOCATIONAL TRAINING',image:img('photo-1581092160562-40aa08e78837'),icon:BriefcaseBusiness,copy:'Explore vocational training routes in Germany, combining German-language readiness with practical career planning.',points:['German language preparation pathway','Explore vocational training opportunities','Understand application stages and requirements'],cta:'Explore Ausbildung'},
+ {title:'Pflege Career Track',tag:'HEALTHCARE · GERMANY & GLOBAL',image:img('photo-1559839734-2b71ea197ec2'),icon:HeartPulse,copy:'A pathway for nursing and healthcare professionals exploring international career options and the language preparation involved.',points:['German for nursing and healthcare contexts','Understand professional pathway requirements','Explore destination-specific next steps'],cta:'Explore Pflege'},
+ {title:'Global Dual Track',tag:'GERMAN + INTERNATIONAL OPTIONS',image:img('photo-1523050854058-8df90110c9f1'),icon:Globe2,copy:'Combine German preparation with a wider view of international education and career destinations, keeping more than one route in consideration.',points:['Germany and other destination options','IELTS / OET preparation where relevant','Compare timelines and readiness'],cta:'Build a global plan'},
+ {title:'Chancenkarte Track',tag:'GERMANY · OPPORTUNITY CARD',image:img('photo-1467269204594-9661b134dd2b'),icon:Target,copy:'Understand the Germany Opportunity Card pathway, the profile considerations involved and the preparation steps to research before applying.',points:['Profile and eligibility exploration','German language readiness','Document and process guidance'],cta:'Discuss Chancenkarte'},
 ];
-
-const destinationThemes = [
-  { name: 'Germany', detail: 'Explore programmes, language expectations, admission routes and realistic living costs.', icon: Languages },
-  { name: 'United Kingdom', detail: 'Understand course options, entry criteria, tuition considerations and application timelines.', icon: GraduationCap },
-  { name: 'Europe & beyond', detail: 'Compare suitable international study destinations against your academic and personal priorities.', icon: Globe2 },
+const destinations=[
+ {name:'Germany',image:img('photo-1467269204594-9661b134dd2b'),copy:'Explore study, vocational training and career pathways, including Ausbildung, Pflege and Chancenkarte-related guidance.'},
+ {name:'United Kingdom',image:img('photo-1513635269975-59663e0ac1ad'),copy:'Explore education and career options, course fit, entry requirements and preparation considerations.'},
+ {name:'Canada',image:img('photo-1519501025264-65ba15a82390'),copy:'Understand study options and explore work and longer-term pathways based on current eligibility rules.'},
+ {name:'Australia',image:img('photo-1506973035872-a4ec16b8e8d9'),copy:'Explore study and skilled career options, with attention to course suitability and current requirements.'},
+ {name:'GCC',image:img('photo-1512453979798-5ea266f8880c'),copy:'Explore employment opportunities across the UAE, Qatar, Saudi Arabia and other GCC countries.'},
 ];
-
-const principles = [
-  { icon: ShieldCheck, title: 'Honest guidance', text: 'Clear information, realistic expectations and no promises of guaranteed admission or visas.' },
-  { icon: Wallet, title: 'Financial clarity', text: 'Discuss tuition, living costs and funding considerations before making major decisions.' },
-  { icon: Users, title: 'Family-aware support', text: 'Keep students and families informed with a considered, approachable guidance process.' },
+const support=[
+ {icon:ClipboardCheck,title:'Mock Tests',copy:'Practice assessments for IELTS and OET to help understand readiness and identify areas to improve.'},
+ {icon:Users,title:'Expert Counselling',copy:'Discuss your profile, goals and preferred destinations with a guidance team.'},
+ {icon:MessageCircle,title:'Speaking Support',copy:'Build confidence and communication skills through focused speaking practice.'},
+ {icon:Target,title:'Profile Planning',copy:'Review education, experience and goals to plan realistic next steps.'},
+ {icon:FileText,title:'Documentation Guidance',copy:'Understand common document requirements and organise application materials.'},
+ {icon:Route,title:'Progress Tracking',copy:'Keep track of preparation milestones, tasks and next actions.'},
 ];
-
-export default function LumeaGoPage() {
-  const brand = BRANDS.go;
-
-  return (
-    <main className="brand-theme brand-theme--go go-page">
-      <section className="go-hero" id="top">
-        <div className="go-hero-orbit go-hero-orbit--one" />
-        <div className="go-hero-orbit go-hero-orbit--two" />
-        <div className="go-hero-inner">
-          <div className="go-hero-copy">
-            <span className="go-eyebrow"><span /> GLOBAL EDUCATION GUIDANCE</span>
-            <div className="go-wordmark go-wordmark--hero" role="img" aria-label="LumeaGo">
-              <img src={brand.markUrl} alt="" aria-hidden="true" className="go-wordmark__mark" />
-              <img src="/logos/lumea-go-wordmark.svg" alt="LumeaGo — Study Beyond Borders" className="go-wordmark__type" />
-            </div>
-            <h1>Study beyond borders.<br /><em>Move forward</em> with clarity.</h1>
-            <p className="go-hero-lede">{brand.lede}</p>
-            <div className="go-hero-actions">
-              <Link href="/contact?brand=go" className="go-button">Plan your next step <ArrowRight size={17} /></Link>
-              <a href="#journey" className="go-link-button">Explore our approach <ArrowRight size={16} /></a>
-            </div>
-            <div className="go-hero-trust"><span><ShieldCheck size={15} /> Student-first guidance</span><span><Globe2 size={15} /> Global outlook</span></div>
-          </div>
-          <div className="go-hero-visual">
-            <BrandPhoto src="/images/go-campus-hero.jpg" alt="University campus and learning environment" label="Your next chapter starts with a clear plan" accent="#38BDF8" className="go-hero-photo" />
-            <div className="go-visual-card"><span className="go-visual-card-icon"><Compass size={20} /></span><div><small>YOUR JOURNEY</small><strong>Ambition to opportunity</strong></div><ArrowRight size={18} /></div>
-            <div className="go-visual-coordinate">GLOBAL PATHWAYS / L-GO 01</div>
-          </div>
-        </div>
-        <div className="go-hero-bottom"><span>THOUGHTFUL ADVICE</span><span>REALISTIC PREPARATION</span><span>CONFIDENT DECISIONS</span></div>
-      </section>
-
-      <section className="go-intro" id="about">
-        <div className="go-section-label">01 / A BETTER WAY TO PLAN</div>
-        <div className="go-intro-grid">
-          <h2>Big ambitions deserve <em>clear guidance.</em></h2>
-          <div><p>{brand.overview}</p><p>Every student's journey is different. We help you ask the right questions, compare options carefully and understand the steps involved before committing to a destination or institution.</p></div>
-        </div>
-        <div className="go-principle-grid">
-          {principles.map(({icon:Icon,title,text},i)=><article key={title}><span className="go-card-index">0{i+1}</span><Icon size={24}/><h3>{title}</h3><p>{text}</p></article>)}
-        </div>
-      </section>
-
-      <section className="go-destinations" id="destinations">
-        <div className="go-section-heading">
-          <span className="go-section-label">02 / EXPLORE YOUR OPTIONS</span>
-          <h2>Find a destination that<br /><em>fits your future.</em></h2>
-          <p>Start with your goals, not a sales pitch. Explore study destinations through the lens of course suitability, entry requirements, budget and personal readiness.</p>
-        </div>
-        <div className="go-destination-grid">
-          {destinationThemes.map(({name,detail,icon:Icon},i)=><article key={name}><div className="go-destination-top"><span>DESTINATION / 0{i+1}</span><Icon size={25}/></div><h3>{name}</h3><p>{detail}</p><Link href="/contact?brand=go">Discuss your options <ArrowRight size={15}/></Link></article>)}
-        </div>
-        <p className="go-destination-note">Destination guidance is tailored to the student's profile. Institution-specific partnerships and admissions arrangements are confirmed individually and are not implied by this overview.</p>
-      </section>
-
-      <section className="go-services" id="services">
-        <div className="go-section-heading go-section-heading--light">
-          <span className="go-section-label">03 / HOW WE CAN HELP</span>
-          <h2>Practical support, <em>step by step.</em></h2>
-          <p>From the first profile conversation to preparing for departure, our guidance is designed to make a complex process easier to understand.</p>
-        </div>
-        <div className="go-service-grid">
-          {brand.services.map((s,i)=><article key={s.id}><div className="go-service-top"><span>0{i+1} / SUPPORT</span><StatusBadge status={s.status} note={s.statusNote}/></div><h3>{s.name}</h3><p>{s.description}</p>{s.statusNote&&<small>{s.statusNote}</small>}</article>)}
-        </div>
-      </section>
-
-      <section className="go-journey" id="journey">
-        <div className="go-journey-heading"><span className="go-section-label">04 / THE LUMEAGO JOURNEY</span><h2>Four considered steps.<br /><em>One clearer direction.</em></h2><p>A structured process helps students and families understand what comes next and make informed decisions along the way.</p></div>
-        <div className="go-journey-list">
-          {journeyLabels.map(([number,title,description],i)=>{const Icon=journeyIcons[i];return <article key={number}><span className="go-journey-number">{number}</span><span className="go-journey-icon"><Icon size={22}/></span><div><h3>{title}</h3><p>{description}</p></div><ArrowRight className="go-journey-arrow" size={20}/></article>})}
-        </div>
-      </section>
-
-      <section className="go-audience" id="who-we-support">
-        <div className="go-section-heading"><span className="go-section-label">05 / WHO WE SUPPORT</span><h2>A journey shared by <em>students and families.</em></h2><p>Good decisions happen when the people involved have the information and space they need to move forward with confidence.</p></div>
-        <div className="go-audience-grid">
-          {brand.targetAudiences.map((aud,i)=><article key={aud.title}><span className="go-audience-number">0{i+1}</span><h3>{aud.title}</h3><p>{aud.description}</p><ul>{aud.points.map(point=><li key={point}><CheckCircle2 size={15}/>{point}</li>)}</ul></article>)}
-        </div>
-      </section>
-
-      <section className="go-ethics">
-        <div className="go-ethics-icon"><ShieldCheck size={29}/></div>
-        <div><span className="go-section-label">06 / OUR COMMITMENT</span><h2>Advice you can <em>make decisions with.</em></h2><p>LumeaGo does not guarantee university admission, visa approval, scholarships or employment. Admission and immigration decisions are made by the relevant institutions and authorities. We focus on transparent guidance, realistic preparation and respectful handling of student information.</p></div>
-        <div className="go-ethics-stamp">STUDENT<br/>FIRST</div>
-      </section>
-
-      <section className="go-faq" id="faq">
-        <div className="go-faq-heading"><span className="go-section-label">07 / CLARITY & TRANSPARENCY</span><h2>Questions worth<br /><em>asking first.</em></h2><p>Understand the role of guidance and what to consider before beginning your international education journey.</p></div>
-        <div className="go-faq-content"><Accordion items={brand.faqs} accentColor="#38BDF8"/></div>
-      </section>
-
-      <section className="go-final-cta" id="contact">
-        <div className="go-cta-glow"/>
-        <span className="go-section-label">YOUR NEXT CHAPTER STARTS HERE</span>
-        <Globe2 size={30}/>
-        <h2>Make your next move<br /><em>with confidence.</em></h2>
-        <p>Tell us what you hope to study and where you hope to go. We can help you explore the questions, options and practical steps ahead.</p>
-        <Link href="/contact?brand=go" className="go-button">Talk to LumeaGo <ArrowRight size={17}/></Link>
-        <span className="go-cta-foot">LUMEAGO™ / STUDY BEYOND BORDERS</span>
-      </section>
-    </main>
-  );
+const steps=[
+ ['01','Assess','Evaluate your profile, goals and preferred destination.'],
+ ['02','Prepare','Build language readiness and organise the required foundations.'],
+ ['03','Plan','Compare pathways, timelines, costs and next steps.'],
+ ['04','Apply','Prepare applications and supporting documents for the chosen route.'],
+ ['05','Achieve','Move forward with informed decisions and practical preparation.'],
+];
+export default function LumeaGoPage(){
+ const brand=BRANDS.go;
+ return <main className="lg-page">
+ <style>{`
+ .lg-page{--navy:#102b5b;--blue:#1760c5;--sky:#38bdf8;--ink:#142b50;--muted:#5e6f85;--line:#dce7f3;background:#fff;color:var(--ink);overflow:hidden}
+ .lg-wrap{width:min(1160px,calc(100% - 44px));margin:auto}.lg-eyebrow{display:inline-flex;gap:9px;align-items:center;font-size:11px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:var(--blue)}.lg-eyebrow:before{content:'';height:2px;width:24px;background:var(--sky)}
+ .lg-hero{padding:76px 0 80px;background:linear-gradient(115deg,#edf6ff,#e4f1ff 58%,#f9fcff)}.lg-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.lg-logo{width:165px;height:auto;max-height:55px;object-fit:contain;object-position:left;margin-bottom:22px}.lg-hero h1{font-size:clamp(43px,5.4vw,68px);line-height:1.03;letter-spacing:-.045em;margin:18px 0;color:var(--navy)}.lg-hero h1 em{font-style:normal;color:var(--blue)}.lg-hero-copy{font-size:16px;line-height:1.8;color:var(--muted);max-width:570px}.lg-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.lg-btn{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:30px;background:var(--blue);color:white;font-size:13px;font-weight:850}.lg-btn.alt{background:white;color:var(--blue);border:1px solid #8fb8ed}.lg-hero-visual{position:relative;min-height:390px}.lg-hero-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px;box-shadow:0 22px 60px #153c7126}.lg-readiness{position:absolute;right:-18px;bottom:20px;background:white;border:1px solid var(--line);padding:17px 20px;border-radius:15px;box-shadow:0 14px 35px #173d6b1c;max-width:220px}.lg-readiness strong{display:block;font-size:16px;color:var(--navy);margin-bottom:4px}.lg-readiness span{font-size:11px;color:var(--muted);line-height:1.5}
+ .lg-trust{border-bottom:1px solid var(--line)}.lg-trust-row{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0}.lg-trust-row span{display:flex;justify-content:center;gap:9px;align-items:center;color:var(--navy);font-size:12px;font-weight:800;border-right:1px solid var(--line)}.lg-trust-row span:last-child{border:0}
+ .lg-section{padding:86px 0}.lg-alt{background:#f5f8fc}.lg-head{max-width:760px;margin:0 auto 38px;text-align:center}.lg-head h2{font-size:clamp(31px,4vw,46px);letter-spacing:-.035em;line-height:1.1;margin:13px 0;color:var(--navy)}.lg-head p{font-size:15px;line-height:1.75;color:var(--muted)}
+ .lg-track-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:19px}.lg-track{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white;display:grid;grid-template-columns:.9fr 1.1fr;box-shadow:0 9px 28px #153c710d;transition:.25s}.lg-track:hover{transform:translateY(-4px);box-shadow:0 18px 40px #153c7118}.lg-track-photo{position:relative;min-height:310px}.lg-track-photo img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}.lg-track-body{padding:24px}.lg-track-tag{font-size:9px;font-weight:900;letter-spacing:.12em;color:var(--blue)}.lg-track h3{font-size:21px;line-height:1.15;margin:12px 0 9px;color:var(--navy)}.lg-track p{font-size:13px;line-height:1.65;color:var(--muted)}.lg-track ul{list-style:none;padding:0;margin:14px 0}.lg-track li{display:flex;gap:8px;font-size:11px;line-height:1.55;color:#425a76;margin:8px 0}.lg-track li svg{color:#0a9b76;flex-shrink:0}.lg-text-link{display:inline-flex;gap:8px;align-items:center;color:var(--blue);font-size:12px;font-weight:900;margin-top:5px}
+ .lg-global-note{margin-top:22px;padding:18px 21px;border:1px solid #cfe2f8;background:#edf6ff;border-radius:13px;color:#425a76;font-size:13px;line-height:1.65}.lg-dest-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.lg-dest{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:white;transition:.25s}.lg-dest:hover{transform:translateY(-5px);box-shadow:0 14px 30px #153c7117}.lg-dest img{width:100%;height:135px;object-fit:cover;display:block}.lg-dest div{padding:16px}.lg-dest h3{font-size:16px;margin:0 0 7px;color:var(--navy)}.lg-dest p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+ .lg-language-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.lg-language{border:1px solid var(--line);border-radius:17px;overflow:hidden;display:grid;grid-template-columns:150px 1fr;background:white}.lg-language img{width:100%;height:100%;min-height:190px;object-fit:cover}.lg-language div{padding:22px}.lg-language small{font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--blue)}.lg-language h3{font-size:22px;margin:9px 0;color:var(--navy)}.lg-language p{font-size:12px;line-height:1.65;color:var(--muted)}
+ .lg-why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}.lg-panel{background:white;border:1px solid var(--line);border-radius:17px;padding:27px;box-shadow:0 8px 25px #153c710a}.lg-panel h3{font-size:20px;color:var(--navy);margin:0 0 20px}.lg-benefits{display:grid;grid-template-columns:1fr 1fr;gap:17px}.lg-benefit{padding:13px;background:#f6f9fd;border-radius:12px}.lg-benefit svg{color:var(--blue);margin-bottom:9px}.lg-benefit strong{display:block;font-size:13px;color:var(--navy)}.lg-benefit p{font-size:11px;line-height:1.55;color:var(--muted);margin:5px 0 0}
+ .lg-roadmap{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.lg-step{padding:20px 15px;background:white;border:1px solid var(--line);border-radius:14px}.lg-step b{font-size:11px;color:var(--blue)}.lg-step h3{font-size:15px;color:var(--navy);margin:12px 0 6px}.lg-step p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+ .lg-support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.lg-support{padding:22px;border:1px solid var(--line);border-radius:15px;background:white}.lg-support-icon{width:40px;height:40px;border-radius:12px;background:#eaf4ff;color:var(--blue);display:grid;place-items:center;margin-bottom:15px}.lg-support h3{font-size:15px;margin:0 0 7px}.lg-support p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+ .lg-cta{padding:78px 0;background:linear-gradient(110deg,#102b5b,#1458bb);color:white;text-align:center}.lg-cta h2{font-size:clamp(35px,4.5vw,55px);line-height:1.08;margin:16px auto;max-width:760px}.lg-cta p{max-width:650px;margin:0 auto;color:#dceaff;font-size:14px;line-height:1.75}.lg-cta .lg-btn{margin-top:24px;background:white;color:var(--blue)}
+ @media(max-width:950px){.lg-hero-grid{grid-template-columns:1fr;gap:35px}.lg-track-grid{grid-template-columns:1fr}.lg-dest-grid{grid-template-columns:repeat(3,1fr)}.lg-why-grid{grid-template-columns:1fr}.lg-roadmap{grid-template-columns:repeat(3,1fr)}}
+ @media(max-width:600px){.lg-wrap{width:calc(100% - 32px)}.lg-hero{padding:52px 0}.lg-hero h1{font-size:43px}.lg-hero-copy{font-size:14px}.lg-hero-visual{min-height:265px}.lg-readiness{right:7px;bottom:8px}.lg-trust-row{grid-template-columns:1fr 1fr;gap:14px;padding:16px 0}.lg-trust-row span{justify-content:flex-start;border:0;font-size:11px}.lg-section{padding:62px 0}.lg-track{grid-template-columns:1fr}.lg-track-photo{min-height:190px}.lg-track-body{padding:18px}.lg-dest-grid{grid-template-columns:1fr 1fr;gap:10px}.lg-dest img{height:105px}.lg-language-grid{grid-template-columns:1fr}.lg-language{grid-template-columns:110px 1fr}.lg-language img{min-height:180px}.lg-language div{padding:15px}.lg-benefits{gap:9px}.lg-panel{padding:18px}.lg-roadmap{grid-template-columns:1fr}.lg-support-grid{grid-template-columns:1fr 1fr;gap:10px}.lg-support{padding:16px}.lg-actions .lg-btn{width:100%;justify-content:center}}
+ @media(prefers-reduced-motion:reduce){.lg-page *{transition:none!important;scroll-behavior:auto!important}}
+ `}</style>
+ <section className="lg-hero"><div className="lg-wrap lg-hero-grid"><div><img className="lg-logo" src="/logos/lumea-go-white.png" alt="LumeaGo"/><span className="lg-eyebrow">Global education & career pathways</span><h1>Many paths. One destination — <em>your success.</em></h1><p className="lg-hero-copy">Explore international education and career options with informed guidance. From Ausbildung and Pflege pathways in Germany to IELTS, OET and opportunities across the UK, Canada, Australia and GCC, plan your next step with clarity.</p><div className="lg-actions"><Link className="lg-btn" href="/contact?brand=go">Book free counselling <ArrowRight size={16}/></Link><a className="lg-btn alt" href="#pathways">Explore pathways <ArrowRight size={16}/></a></div></div><div className="lg-hero-visual"><img src="/images/go-campus-hero.jpg" alt="International university campus"/><div className="lg-readiness"><strong>One profile. More possibilities.</strong><span>Understand your readiness, compare pathways and plan your next steps.</span></div></div></div></section>
+ <section className="lg-trust"><div className="lg-wrap lg-trust-row"><span><ShieldCheck size={18}/> Student-first guidance</span><span><Globe2 size={18}/> Multiple destinations</span><span><Users size={18}/> Personalised counselling</span><span><Compass size={18}/> Clear next steps</span></div></section>
+ <section className="lg-section" id="pathways"><div className="lg-wrap"><header className="lg-head"><span className="lg-eyebrow">Your international pathways</span><h2>Choose the route that fits your future.</h2><p>These are the key LumeaGo pathways shown across our learning and global guidance ecosystem. Each route has different eligibility, language and application requirements.</p></header><div className="lg-track-grid">{tracks.map(({title,tag,image,icon:Icon,copy,points,cta})=><article className="lg-track" key={title}><div className="lg-track-photo"><img src={image} alt={title}/></div><div className="lg-track-body"><span className="lg-track-tag">{tag}</span><h3>{title}</h3><p>{copy}</p><ul>{points.map(p=><li key={p}><CheckCircle2 size={14}/>{p}</li>)}</ul><Link className="lg-text-link" href={`/contact?brand=go&programme=${encodeURIComponent(title)}`}>{cta} <ArrowRight size={14}/></Link></div></article>)}</div><div className="lg-global-note"><strong>How the brands work together:</strong> LumeaSkill focuses on German language learning and skills. LumeaGo guides learners through international education and career pathways—including Ausbildung, Pflege and global destination planning.</div></div></section>
+ <section className="lg-section lg-alt" id="destinations"><div className="lg-wrap"><header className="lg-head"><span className="lg-eyebrow">Explore your global pathways</span><h2>Keep your destination options open.</h2><p>Compare opportunities based on your profile, goals, language readiness, budget and current destination requirements.</p></header><div className="lg-dest-grid">{destinations.map(d=><article className="lg-dest" key={d.name}><img src={d.image} alt={d.name}/><div><h3>{d.name}</h3><p>{d.copy}</p></div></article>)}</div></div></section>
+ <section className="lg-section" id="language-preparation"><div className="lg-wrap"><header className="lg-head"><span className="lg-eyebrow">Language readiness</span><h2>Prepare for the language requirements of your pathway.</h2><p>Language preparation can be an important part of international education and professional routes. LumeaGo connects destination planning with the relevant preparation journey.</p></header><div className="lg-language-grid"><article className="lg-language"><img src={img('photo-1456513080510-7bf3a84b82f8',500)} alt="IELTS preparation study materials"/><div><small>ENGLISH · ACADEMIC & GENERAL</small><h3>IELTS Preparation</h3><p>Build the four core skills—Listening, Reading, Writing and Speaking—with practice and mock assessments for Academic and General Training modules.</p><Link className="lg-text-link" href="/contact?brand=go&programme=IELTS">Enquire about IELTS <ArrowRight size={14}/></Link></div></article><article className="lg-language"><img src={img('photo-1576091160399-112ba8d25d1d',500)} alt="Healthcare professional preparing for OET"/><div><small>ENGLISH · HEALTHCARE</small><h3>OET Preparation</h3><p>Prepare for healthcare-focused English communication with role-specific practice for relevant clinical and professional contexts.</p><Link className="lg-text-link" href="/contact?brand=go&programme=OET">Enquire about OET <ArrowRight size={14}/></Link></div></article></div></div></section>
+ <section className="lg-section lg-alt"><div className="lg-wrap lg-why-grid"><article className="lg-panel"><h3>Why combine German with global backup options?</h3><div className="lg-benefits"><div className="lg-benefit"><Globe2 size={21}/><strong>More career options</strong><p>Explore more than one suitable destination.</p></div><div className="lg-benefit"><Sparkles size={21}/><strong>Stronger profile</strong><p>Build language and professional readiness.</p></div><div className="lg-benefit"><ShieldCheck size={21}/><strong>Future-proof planning</strong><p>Keep alternative pathways in view.</p></div><div className="lg-benefit"><Target size={21}/><strong>Informed decisions</strong><p>Compare requirements before committing.</p></div></div></article><article className="lg-panel"><h3>Your roadmap to global opportunity</h3><div className="lg-roadmap" style={{gridTemplateColumns:'1fr 1fr'}}>{steps.map(([n,t,p])=><div className="lg-step" key={n}><b>{n} / STEP</b><h3>{t}</h3><p>{p}</p></div>)}</div></article></div></section>
+ <section className="lg-section"><div className="lg-wrap"><header className="lg-head"><span className="lg-eyebrow">What you get with LumeaGo</span><h2>Practical support, from planning to preparation.</h2><p>Guidance and tools to help make a complex international process easier to understand.</p></header><div className="lg-support-grid">{support.map(({icon:Icon,title,copy})=><article className="lg-support" key={title}><span className="lg-support-icon"><Icon size={20}/></span><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
+ <section className="lg-cta"><div className="lg-wrap"><span className="lg-eyebrow" style={{color:'#c6e7ff'}}>Keep your global options open</span><h2>Build a plan for your next chapter.</h2><p>Tell us about your education, experience and destination interests. The LumeaGo team can help you understand the pathways and preparation to explore next.</p><Link className="lg-btn" href="/contact?brand=go">Talk to a LumeaGo counsellor <ArrowRight size={16}/></Link></div></section>
+ </main>;
 }
